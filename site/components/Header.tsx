@@ -1,0 +1,63 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { GITHUB } from '@/lib/site';
+import { Icon, NewTab } from './Icon';
+
+type Theme = 'light' | 'dark';
+const currentTheme = (): Theme =>
+  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(currentTheme);
+  const menuRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const setMenu = (next: boolean, refocus = true) => {
+    setOpen(next);
+    document.documentElement.classList.toggle('menu-open', next);
+    if (refocus) (next ? menuRef.current?.querySelector('a') : toggleRef.current)?.focus({ preventScroll: true });
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#faf9f7' : '#121110');
+    try { localStorage.setItem('theme', next); } catch { /* storage blocked: theme still applies for this visit */ }
+    setTheme(next);
+  };
+
+  return (
+    <header className="site-header">
+      <div className="wrap nav">
+        <Link className="brand" href="/">Sameer Acharya <span>Product designer</span></Link>
+        <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
+          onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
+          <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenu(false)}><Icon name="x" /></button>
+          <Link href="/#work">Works</Link>
+          <Link href="/#services">What I do</Link>
+          <Link href="/#builds">Builds</Link>
+          <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<NewTab /></a>
+        </nav>
+        <div className="header-tools">
+          <span className="availability mono">{"//Open to Problems"}</span>
+          {/* Server renders the dark label; the saved theme is only known in the browser. */}
+          <button className="theme-toggle" type="button" aria-pressed={theme === 'light'} onClick={toggleTheme} suppressHydrationWarning>
+            {theme === 'light' ? 'Dark mode' : 'Light mode'}
+          </button>
+          <button className="menu-toggle" type="button" aria-controls="site-menu" aria-expanded={open} aria-label="Open menu"
+            ref={toggleRef} onClick={() => setMenu(true)}><Icon name="menu" /></button>
+        </div>
+      </div>
+      <div className="menu-backdrop" hidden={!open} onClick={() => setMenu(false)} />
+    </header>
+  );
+}
