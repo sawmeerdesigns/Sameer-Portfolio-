@@ -31,6 +31,6 @@ Open `index.html` in a browser (or `python3 -m http.server 8000`).
 
 ## Hero and footer
 
-- Hero: the main buttons are **Copy email** (Clipboard API with a fallback; shows "Copied" with a check icon and announces it to screen readers) and **Resume** (`assets/resume.pdf`, **add the file**). 
+- Hero: the main buttons are **Copy email** (Clipboard API with a fallback; shows "Copied" with a check icon and announces it to screen readers) and **Resume** (`assets/SameerAcharyaCV.pdf`). 
 - Footer bottom left: live Kathmandu time (`Asia/Kathmandu`), updated on each minute boundary.
 
