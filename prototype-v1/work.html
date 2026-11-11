@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study — Sameer Acharya</title>
+  <meta name="description" content="Design case study by Sameer Acharya.">
+  <meta name="theme-color" content="#121110">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">Sameer Acharya</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span class="menu-button-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#work" aria-current="page">Work</a></li>
+          <li><a class="nav-link" href="index.html#process">Process</a></li>
+          <li><a class="nav-link" href="index.html#capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="index.html#code">Code</a></li>
+          <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+          <li data-github-slot></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study" data-render="case-study">
+    <noscript><div class="container"><p>This prototype renders case studies with JavaScript. <a href="index.html#work">Back to selected work</a>.</p></div></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year></span> Sameer Acharya. <span class="footer-note" data-footer-note></span></p>
+      <ul class="footer-links" data-footer-links>
+        <li><a href="#main">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

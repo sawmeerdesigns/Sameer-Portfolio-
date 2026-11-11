@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sameer Acharya — Product Designer, Design + Code</title>
+  <meta name="description" content="Sameer Acharya is a product, UI and UX designer who works close to code: flows, interaction design and token-driven design systems.">
+  <meta name="theme-color" content="#121110">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">Sameer Acharya</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <span class="menu-button-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#process">Process</a></li>
+          <li><a class="nav-link" href="#capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="#code">Code</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li data-github-slot></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Sameer Acharya · Product designer</p>
+        <h1 id="hero-title" class="title-1">Product, UI and UX design that holds up in code.</h1>
+        <p class="hero-lede">I design product interfaces — flows, interaction details and token-driven design systems — and stay close to implementation, so decisions survive the handoff to engineering.</p>
+        <div class="button-row">
+          <a class="button button-brand" href="#work">
+            View selected work
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </a>
+          <a class="button button-outline" href="#code">See code projects</a>
+        </div>
+      </div>
+
+      <figure class="token-card" aria-labelledby="token-card-caption">
+        <div class="token-card-head">
+          <span>Figma token</span>
+          <span>CSS variable</span>
+        </div>
+        <ul class="token-list">
+          <li><span class="swatch" style="background:#e4b64e"></span><span>Action/Primary</span><code>--color-primary</code></li>
+          <li><span class="swatch" style="background:#121110"></span><span>Surface/Primary</span><code>--color-bg</code></li>
+          <li><span class="swatch" style="background:#e4b64e"></span><span>Text/Link</span><code>--color-link</code></li>
+          <li><span class="swatch" style="background:#c9a24b"></span><span>Border/Focus</span><code>--color-focus</code></li>
+          <li><span class="swatch swatch-text">Aa</span><span>Title/Title-1</span><code>.title-1</code></li>
+        </ul>
+        <figcaption id="token-card-caption">From my design system. Every colour, size and radius on this page maps to a named token.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">01 / Selected work</p>
+          <h2 id="work-title" class="title-2">Case studies</h2>
+          <p class="section-intro">Product design and design system work, told through the decisions behind it.</p>
+        </header>
+        <div class="work-grid" data-render="projects"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process" aria-labelledby="process-title">
+      <div class="container process-layout">
+        <header class="section-head process-head">
+          <p class="section-index">02 / How I work</p>
+          <h2 id="process-title" class="title-2">A process shaped around the problem</h2>
+          <p class="section-intro">Not a fixed sequence. Steps get skipped, repeated or reordered depending on what the project needs.</p>
+        </header>
+        <ol class="process-list" data-render="process"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">03 / What I do</p>
+          <h2 id="capabilities-title" class="title-2">From framing the problem to reviewing the build</h2>
+        </header>
+        <ul class="capability-grid" data-render="capabilities"></ul>
+      </div>
+    </section>
+
+    <section class="section showcase-section" id="showcase" aria-labelledby="showcase-title">
+      <div class="container showcase-head">
+        <header class="section-head">
+          <p class="section-index">04 / In the details</p>
+          <h2 id="showcase-title" class="title-2">Pieces of the system</h2>
+          <p class="section-intro">Artifacts from my design system. Each opens the case study.</p>
+        </header>
+        <button class="button button-outline button-small showcase-toggle" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+          <span>Pause motion</span>
+        </button>
+      </div>
+      <div class="showcase-viewport" tabindex="0" role="region" aria-label="Design showcase, scrollable horizontally">
+        <ul class="showcase-track" data-render="showcase"></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="code" aria-labelledby="code-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-index">05 / Code</p>
+          <h2 id="code-title" class="title-2">Design that I can also build</h2>
+          <p class="section-intro">Each project states what I designed, what I built, and how far it got.</p>
+        </header>
+        <ul class="code-grid" data-render="code"></ul>
+        <div class="github-callout" data-github-callout></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <p class="section-index">06 / Contact</p>
+        <h2 id="contact-title" class="title-1 contact-title">Building something where design and engineering need to line up?</h2>
+        <p class="section-intro">I’m interested in product teams working on complex interfaces and design systems. Email is the best way to reach me.</p>
+        <div class="button-row" data-contact-links></div>
+        <p class="fine-print">There’s no contact form here — the email link opens your own mail app.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year></span> Sameer Acharya. <span class="footer-note" data-footer-note></span></p>
+      <ul class="footer-links" data-footer-links>
+        <li><a href="#main">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
