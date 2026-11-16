@@ -17,7 +17,12 @@ const find = async (params: Promise<{ slug: string }>) => {
 
 export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): Promise<Metadata> {
   const s = studies[await find(params)];
-  return { title: s.title, description: s.summary };
+  return {
+    title: s.title,
+    description: s.summary,
+    alternates: { canonical: `/work/${s.slug}` },
+    openGraph: { type: 'article', title: s.title, description: s.summary },
+  };
 }
 
 const num = (i: number) => String(i + 1).padStart(2, '0');

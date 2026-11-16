@@ -1,5 +1,5 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { EMAIL, LINKEDIN } from '@/lib/site';
 import { Icon, NewTab } from './Icon';
 
@@ -9,6 +9,8 @@ type Field = HTMLInputElement | HTMLTextAreaElement;
 // ponytail: mailto handoff; replace with an /api/contact route (validation, spam protection) if a real form is needed.
 export function Contact({ label }: { label: string }) {
   const [status, setStatus] = useState('');
+  // Unique ids: Next keeps the previous page mounted (hidden) after navigation, so fixed ids would collide.
+  const id = useId();
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,9 +50,9 @@ export function Contact({ label }: { label: string }) {
         </div>
       </div>
       <form className="contact-form" noValidate onSubmit={submit} onInput={clearValid}>
-        <div className="field"><label htmlFor="cf-name">Name</label><input id="cf-name" name="name" type="text" autoComplete="name" required /></div>
-        <div className="field"><label htmlFor="cf-email">Email</label><input id="cf-email" name="email" type="email" autoComplete="email" required /></div>
-        <div className="field field-full"><label htmlFor="cf-message">Message</label><textarea id="cf-message" name="message" required /></div>
+        <div className="field"><label htmlFor={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" type="text" autoComplete="name" required /></div>
+        <div className="field"><label htmlFor={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autoComplete="email" required /></div>
+        <div className="field field-full"><label htmlFor={`${id}-message`}>Message</label><textarea id={`${id}-message`} name="message" required /></div>
         <p className="form-status" role="status" aria-live="polite">{status}</p>
         <div className="form-actions"><button className="button" type="submit">Send message</button><p className="form-note">Opens your email app with this message filled in. Nothing is sent from this site.</p></div>
       </form>

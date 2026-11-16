@@ -1,16 +1,22 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { GITHUB } from '@/lib/site';
 import { Icon, NewTab } from './Icon';
 
 type Theme = 'light' | 'dark';
-const currentTheme = (): Theme =>
-  typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+// The theme lives on <html data-theme>; the server always renders the dark default, and React
+// re-renders with the saved theme right after hydration.
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+};
+const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>(currentTheme);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
   const menuRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -32,7 +38,6 @@ export function Header() {
     document.documentElement.dataset.theme = next;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#faf9f7' : '#121110');
     try { localStorage.setItem('theme', next); } catch { /* storage blocked: theme still applies for this visit */ }
-    setTheme(next);
   };
 
   return (
@@ -49,8 +54,7 @@ export function Header() {
         </nav>
         <div className="header-tools">
           <span className="availability mono">{"//Open to Problems"}</span>
-          {/* Server renders the dark label; the saved theme is only known in the browser. */}
-          <button className="theme-toggle" type="button" aria-pressed={theme === 'light'} onClick={toggleTheme} suppressHydrationWarning>
+          <button className="theme-toggle" type="button" aria-pressed={theme === 'light'} onClick={toggleTheme}>
             {theme === 'light' ? 'Dark mode' : 'Light mode'}
           </button>
           <button className="menu-toggle" type="button" aria-controls="site-menu" aria-expanded={open} aria-label="Open menu"

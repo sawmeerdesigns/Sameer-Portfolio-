@@ -1,5 +1,7 @@
 // ponytail: site settings as constants; move to the Sanity `siteSettings` document when Sanity is set up.
-export const EMAIL = 'sawmeeracharya@gmail.com';
+// Set NEXT_PUBLIC_SITE_URL to the real domain before deploying; share previews and the sitemap use it.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+export const EMAIL ='sawmeeracharya@gmail.com';
 export const GITHUB = 'https://github.com/sawmeerdesigns';
 export const LINKEDIN = 'https://www.linkedin.com/in/sameer-acharya-905136217/';
 export const RESUME = '/SameerAcharyaCV.pdf';
