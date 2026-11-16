@@ -1,6 +1,6 @@
 # Sameer Acharya portfolio, Phase 2
 
-Next.js 16 (App Router, TypeScript) port of the static prototype in the folder above. Runs locally.
+Next.js 16 (App Router, TypeScript) port of the static prototype (archived in `../prototype`). Runs locally.
 
 ```sh
 pnpm install
