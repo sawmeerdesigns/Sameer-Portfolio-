@@ -395,3 +395,6 @@ h1, h2, h3, p { margin: 0 }
   html { scroll-behavior: auto }
   * { transition: none !important }
 }
+
+/* Uploaded cover images (Sanity) fill the art frame like the coded mocks. */
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }

@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { GITHUB } from '@/lib/site';
 import { Icon, NewTab } from './Icon';
 
 type Theme = 'light' | 'dark';
@@ -14,7 +13,7 @@ const subscribe = (onChange: () => void) => {
 };
 const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
-export function Header() {
+export function Header({ availability, githubUrl }: { availability?: string | null; githubUrl?: string }) {
   const [open, setOpen] = useState(false);
   const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
   const menuRef = useRef<HTMLElement>(null);
@@ -50,10 +49,10 @@ export function Header() {
           <Link href="/#work">Works</Link>
           <Link href="/#services">What I do</Link>
           <Link href="/#builds">Builds</Link>
-          <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub<NewTab /></a>
+          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /></a>}
         </nav>
         <div className="header-tools">
-          <span className="availability mono">{"//Open to Problems"}</span>
+          {availability && <span className="availability mono">{availability}</span>}
           <button className="theme-toggle" type="button" aria-pressed={theme === 'light'} onClick={toggleTheme}>
             {theme === 'light' ? 'Dark mode' : 'Light mode'}
           </button>

@@ -1,6 +1,15 @@
-# Sameer Portfolio — Project Documentation
+# Sameer Portfolio
 
-This folder contains the requested planning documents:
+| Folder | What it is | Run |
+|---|---|---|
+| `web/` | Next.js site (reads content from Sanity) | `cd web && pnpm dev` → localhost:3000 |
+| `studio/` | Sanity Studio, standalone (project `svgtaqnl`, dataset `production`) | `cd studio && npm run dev` → localhost:3333 |
+| `prototype/` | Archived static HTML prototype | open `prototype/index.html` |
+
+After changing a schema in `studio/schemaTypes` or a query in `web/sanity/queries.ts`, run `cd studio && npm run typegen`
+(regenerates `web/sanity.types.ts`) and `npx sanity schemas deploy`.
+
+## Planning documents
 
 - `prd.md` — product requirements and acceptance criteria
 - `technical.md` — proposed architecture and implementation guidance

@@ -1,17 +1,30 @@
 import { expect, test } from '@playwright/test';
-import { studies } from '../content/studies';
 
 const EMAIL = 'sawmeeracharya@gmail.com';
 
+// Case studies come from Sanity, so read them off the homepage instead of hard-coding them.
+const homepageStudies = async (page: import('@playwright/test').Page) => {
+  await page.goto('/');
+  const cards = page.locator('#work .project');
+  return Promise.all((await cards.all()).map(async (card) => ({
+    href: (await card.locator('a').getAttribute('href'))!,
+    title: (await card.locator('.project-name').textContent())!,
+  })));
+};
+
 test('homepage cards open every case study, and each links to the next', async ({ page }) => {
+  const studies = await homepageStudies(page);
+  expect(studies.length).toBeGreaterThan(0);
   for (const [i, s] of studies.entries()) {
     await page.goto('/');
-    await page.locator(`a[href="/work/${s.slug}"]`).first().click();
-    await expect(page).toHaveURL(`/work/${s.slug}`);
+    await page.locator(`#work a[href="${s.href}"]`).click();
+    await expect(page).toHaveURL(s.href);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(s.title);
     await expect(page).toHaveTitle(`${s.title} · Sameer Acharya`);
-    const next = studies[(i + 1) % studies.length];
-    await expect(page.locator('.cs-next a')).toHaveAttribute('href', `/work/${next.slug}`);
+    await expect(page.locator('.cs-hero .section-label')).toHaveText(`Case study 0${i + 1} / 0${studies.length}`);
+    if (studies.length > 1) {
+      await expect(page.locator('.cs-next a')).toHaveAttribute('href', studies[(i + 1) % studies.length].href);
+    }
     await expect(page.locator('#contact:visible')).toBeVisible();
   }
 });
@@ -31,6 +44,11 @@ test('theme toggle switches to light and survives a reload', async ({ page }) =>
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(toggle).toHaveText('Dark mode');
+});
+
+test('resume links to the PDF in Sanity', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', /^https:\/\/cdn\.sanity\.io\/files\/.+\.pdf$/);
 });
 
 test('copy email puts the address on the clipboard', async ({ page, context, browserName }) => {
@@ -88,11 +106,12 @@ test.describe('mobile menu', () => {
   });
 });
 
-test('sitemap, robots and share images are served', async ({ request }) => {
+test('sitemap, robots and share images are served', async ({ page, request }) => {
+  const studies = await homepageStudies(page);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const s of studies) expect(sitemap).toContain(`/work/${s.slug}`);
+  for (const s of studies) expect(sitemap).toContain(s.href);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
-  for (const path of ['/opengraph-image', `/work/${studies[0].slug}/opengraph-image`]) {
+  for (const path of ['/opengraph-image', `${studies[0].href}/opengraph-image`]) {
     const res = await request.get(path);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toBe('image/png');

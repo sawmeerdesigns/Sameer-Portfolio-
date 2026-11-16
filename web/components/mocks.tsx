@@ -90,3 +90,41 @@ export const PhoneMock = () => (
     </div>
   </div>
 );
+
+export type IllustrationKey = 'payroll' | 'ai' | 'music' | 'phone';
+
+export const ILLUSTRATIONS: Record<IllustrationKey, () => React.JSX.Element> = {
+  payroll: PayrollMock,
+  ai: AiMock,
+  music: MusicMock,
+  phone: PhoneMock,
+};
+
+/** Close-up spec card for the "Key decisions" block, one per illustration. */
+export const DETAILS: Record<IllustrationKey, React.JSX.Element> = {
+  payroll: (
+    <div className="spec-card spec-light">
+      <div className="pr-label">Gross pay</div><div className="pr-fig">$84,210</div><div className="pr-delta">+3.1% vs September</div>
+      <SpecPad h={12} />
+    </div>
+  ),
+  ai: (
+    <div className="spec-card spec-dark">
+      <AiRow label="Review research findings" count="12 notes" />
+      <SpecPad h={12} />
+    </div>
+  ),
+  music: (
+    <div className="spec-card spec-paper">
+      <MuProgress />
+      <SpecPad h={24} />
+    </div>
+  ),
+  phone: (
+    <div className="spec-card spec-paper spec-wide">
+      <PhRow label="Saved ideas" count={14} />
+      <PhRow label="Recently viewed" count={6} />
+      <SpecPad t={8} h={44} />
+    </div>
+  ),
+};

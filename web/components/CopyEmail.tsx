@@ -1,6 +1,5 @@
 'use client';
 import { useRef, useState } from 'react';
-import { EMAIL } from '@/lib/site';
 import { Icon } from './Icon';
 
 function legacyCopy(text: string) {
@@ -14,7 +13,7 @@ function legacyCopy(text: string) {
 }
 
 // Hero "Copy email": Clipboard API, with a legacy fallback for older browsers.
-export function CopyEmail() {
+export function CopyEmail({ email: EMAIL }: { email: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [status, setStatus] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

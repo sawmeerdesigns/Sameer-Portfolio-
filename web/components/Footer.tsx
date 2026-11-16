@@ -1,11 +1,17 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { SOCIALS } from '@/lib/site';
 import { Icon } from './Icon';
 
 const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kathmandu', hour: 'numeric', minute: '2-digit' });
 
-export function Footer() {
+type Social = { _key: string; platform: string; url: string };
+
+export function Footer({ socials, email }: { socials: Social[]; email?: string }) {
+  const links = [
+    ...socials.map((s) => ({ label: s.platform, href: s.url, icon: s.platform.toLowerCase() })),
+    ...(email ? [{ label: 'Email', href: `mailto:${email}`, icon: 'mail' }] : []),
+  ];
+
   const [now, setNow] = useState<Date | null>(null);
 
   // Live Kathmandu time, re-rendered on each minute boundary.
@@ -28,7 +34,7 @@ export function Footer() {
       </span>
       <div className="footer-links">
         <ul className="socials" aria-label="Social links">
-          {SOCIALS.map((s) => {
+          {links.map((s) => {
             const external = !s.href.startsWith('mailto:');
             return (
               <li key={s.label}>

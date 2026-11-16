@@ -3,23 +3,9 @@ import type { CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon, NewTab } from '@/components/Icon';
-import { studies } from '@/content/studies';
-import { GITHUB, RESUME } from '@/lib/site';
-
-const PROCESS = [
-  ['Understand the real problem', 'Get close to users, business context and the friction behind the brief before jumping to solutions'],
-  ['Find the simplest path', 'Make the complexity visible, explore alternatives and turn the strongest direction into a clear flow'],
-  ['Design, test, refine', 'Prototype the important moments, validate assumptions and polish the details that build trust'],
-];
-
-const SERVICES = [
-  ['Product and UX design', 'Flows, journeys, wireframes'],
-  ['Interface design', 'Responsive, considered UI'],
-  ['Design systems', 'Tokens, components, governance'],
-  ['AI product experiences', 'Human-centred AI workflows'],
-  ['Prototyping and validation', 'Test ideas before they scale'],
-  ['Design collaboration', 'Clear handoff, shared decisions'],
-];
+import { Cover } from '@/components/Cover';
+import { cachedSanity } from '@/sanity/live';
+import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 
 // Illustrative heatmap levels (0–4), 26 weeks × 7 days. Not live data.
 const HEAT = '00201001010013002411403000020120100021011022011320401201022130211134120224301201000200130113230103400001100101421120323211020000000000031000003411000030041010143200021200243222010000';
@@ -27,16 +13,25 @@ const HEAT = '002010010100130024114030000201201000210110220113204012010221302111
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 
-export default function Home() {
+export default async function Home() {
+  const [{ data: home }, { data: settings }] = await Promise.all([
+    cachedSanity({ query: HOME_QUERY, perspective: 'published', stega: false }),
+    cachedSanity({ query: SETTINGS_QUERY, perspective: 'published', stega: false }),
+  ]);
+  if (!home) return null;
+  const githubUrl = settings?.socialLinks?.find((s) => s.platform === 'GitHub')?.url;
+
   return (
     <>
       <section className="wrap hero">
-        <p className="eyebrow">Product designer in Kathmandu</p>
-        <h1>Clear interfaces for complex products, <span>designed through to code</span></h1>
-        <p className="intro">I’m Sameer. I shape flows, interfaces and design systems for products with a lot going on, and I prototype in code so the handoff holds up.</p>
+        {home.heroEyebrow && <p className="eyebrow">{home.heroEyebrow}</p>}
+        <h1>{home.heroHeadline}{home.heroHighlight && <> <span>{home.heroHighlight}</span></>}</h1>
+        <p className="intro">{home.heroIntro}</p>
         <div className="hero-actions">
-          <CopyEmail />
-          <a className="button" href={RESUME} target="_blank" rel="noopener">Resume <Icon name="arrow" /><NewTab text=" (PDF, opens in a new tab)" /></a>
+          {settings?.contactEmail && <CopyEmail email={settings.contactEmail} />}
+          {settings?.resumeUrl && (
+            <a className="button" href={settings.resumeUrl} target="_blank" rel="noopener">Resume <Icon name="arrow" /><NewTab text=" (PDF, opens in a new tab)" /></a>
+          )}
         </div>
       </section>
 
@@ -46,12 +41,13 @@ export default function Home() {
           <p className="section-note">Product explorations and interface systems</p>
         </div>
         <div className="work-grid">
-          {studies.map((s) => (
-            <article key={s.slug} className={s.wide ? 'project project-wide' : 'project'}>
-              <Link href={`/work/${s.slug}`} aria-label={s.cardLabel}>
-                <div className="project-art" aria-hidden="true">{s.cover}</div>
+          {home.selectedWork?.map((s, i) => (
+            // Rows alternate wide, narrow, narrow, wide…
+            <article key={s._id} className={i % 3 === 0 ? 'project project-wide' : 'project'}>
+              <Link href={`/work/${s.slug}`} aria-label={`Read the ${s.title} case study`}>
+                <div className="project-art" aria-hidden="true"><Cover illustration={s.illustration} coverImage={s.coverImage} width={1200} /></div>
                 <div className="project-meta">
-                  <div><div className="project-name">{s.title}</div><div className="project-type">{s.tags}</div></div>
+                  <div><div className="project-name">{s.title}</div><div className="project-type">{s.disciplines?.join(' · ')}</div></div>
                   <span className="project-year">{s.year}</span>
                 </div>
               </Link>
@@ -66,8 +62,8 @@ export default function Home() {
           <p className="section-note">A process shaped around the problem</p>
         </div>
         <div className="process-grid">
-          {PROCESS.map(([t, d], i) => (
-            <article key={t} className="process"><div className="process-num">0{i + 1}</div><h3>{t}</h3><p>{d}</p></article>
+          {home.processSteps?.map((p, i) => (
+            <article key={p._key} className="process"><div className="process-num">{String(i + 1).padStart(2, '0')}</div><h3>{p.title}</h3><p>{p.description}</p></article>
           ))}
         </div>
       </section>
@@ -75,41 +71,37 @@ export default function Home() {
       <section className="wrap section" id="services">
         <div className="section-head"><div><p className="section-label">03 / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
         <div className="services">
-          {SERVICES.map(([t, d]) => <div key={t} className="service"><span>{t}</span><span>{d}</span></div>)}
+          {home.services?.map((x) => <div key={x._key} className="service"><span>{x.title}</span><span>{x.description}</span></div>)}
         </div>
       </section>
 
       <section className="wrap section" id="builds">
         <div className="section-head">
           <div><p className="section-label">04 / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
-          <p className="section-note">Two builds I designed and wrote, both open on GitHub</p>
+          <p className="section-note">Builds I designed and wrote, open on GitHub</p>
         </div>
         <div className="code-grid">
-          <article className="code-project">
-            <div className="code-top mono"><span>Open source · 2026</span><span>TypeScript</span></div>
-            <div className="heat" aria-hidden="true">{[...HEAT].map((l, i) => <i key={i} className={`l${l}`} />)}</div>
-            <h3>Figma Contributions</h3>
-            <p>GitHub’s contribution graph, for Figma. A local-first app that turns your files’ version history into a heatmap with streaks and per-project stats. Your token and data never leave your machine.</p>
-            <div className="stack mono">Next.js · TypeScript · Figma REST API</div>
-            <div className="code-links">
-              <a className="text-link" href="https://figma-contributions.vercel.app" {...ext}>Live demo<NewTab /></a>
-              <a className="text-link" href="https://github.com/sawmeerdesigns/Figma-Contributions" {...ext}>Repository<NewTab /></a>
-            </div>
-          </article>
-          <article className="code-project">
-            <div className="code-top mono"><span>Prototype · 2026</span><span>JavaScript</span></div>
-            <div className="roles" aria-label="Roles in the prototype">
-              {['Patient', 'Doctor', 'Reception', 'HR', 'Management'].map((r) => <span key={r}>{r}</span>)}
-            </div>
-            <h3>Clinica</h3>
-            <p>A clickable prototype of a patient appointment and hospital management system for City Hospital. One shared day plays out across every role: a visit the doctor completes shows up on the patient’s phone, and a walk-in the front desk registers lands in the doctor’s queue.</p>
-            <div className="stack mono">React 19 · Vite · Playwright flow checks</div>
-            <div className="code-links"><a className="text-link" href="https://github.com/sawmeerdesigns/Clinica" {...ext}>Repository<NewTab /></a></div>
-          </article>
+          {home.builds?.map((b) => (
+            <article key={b._id} className="code-project">
+              <div className="code-top mono"><span>{b.status} · {b.year}</span>{b.language && <span>{b.language}</span>}</div>
+              {b.roles?.length ? (
+                <div className="roles" aria-label="Roles in the product">{b.roles.map((r) => <span key={r}>{r}</span>)}</div>
+              ) : (
+                <div className="heat" aria-hidden="true">{[...HEAT].map((l, i) => <i key={i} className={`l${l}`} />)}</div>
+              )}
+              <h3>{b.title}</h3>
+              <p>{b.summary}</p>
+              {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
+              <div className="code-links">
+                {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo<NewTab /></a>}
+                {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository<NewTab /></a>}
+              </div>
+            </article>
+          ))}
         </div>
         <div className="code-foot">
           <p>More experiments and source on GitHub</p>
-          <a className="button" href={GITHUB} {...ext}>GitHub profile <Icon name="arrow" /><NewTab /></a>
+          {githubUrl && <a className="button" href={githubUrl} {...ext}>GitHub profile <Icon name="arrow" /><NewTab /></a>}
         </div>
       </section>
 
