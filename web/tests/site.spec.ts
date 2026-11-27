@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const EMAIL = 'sawmeeracharya@gmail.com';
@@ -116,4 +117,50 @@ test('sitemap, robots and share images are served', async ({ page, request }) =>
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toBe('image/png');
   }
+});
+
+test('no axe violations on home, a case study and the 404, in both themes', async ({ page }) => {
+  const [study] = await homepageStudies(page);
+  for (const theme of ['dark', 'light']) {
+    // Set the saved theme before load, as a returning visitor would, so no colour transition is mid-way.
+    await page.evaluate((t) => localStorage.setItem('theme', t), theme);
+    for (const path of ['/', study.href, '/work/does-not-exist']) {
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map((v) => `${theme} ${path}: ${v.id} (${v.nodes.length})`)).toEqual([]);
+    }
+  }
+});
+
+test('keyboard reaches every link and button on the homepage, with a visible focus ring', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Tab order is checked on desktop; the mobile menu has its own test');
+  await page.goto('/');
+  const targets = await page.locator('a:visible, button:visible').count();
+  const seen = new Set<string>();
+  for (let i = 0; i < targets + 5; i++) {
+    await page.keyboard.press('Tab');
+    const focus = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return null;
+      return { key: el.outerHTML.slice(0, 120), outline: getComputedStyle(el).outlineStyle };
+    });
+    if (!focus) continue;
+    expect(focus.outline, focus.key).not.toBe('none');
+    seen.add(focus.key);
+  }
+  expect(seen.size).toBeGreaterThanOrEqual(targets);
+});
+
+test('security headers are sent, and the CSP blocks nothing the site uses', async ({ page, request }) => {
+  const blocked: string[] = [];
+  page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) blocked.push(m.text()); });
+  const [study] = await homepageStudies(page);
+  await page.goto(study.href);
+  await page.waitForTimeout(1500); // give <SanityLive /> time to connect
+  expect(blocked).toEqual([]);
+  const headers = (await request.get('/')).headers();
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(headers['x-powered-by']).toBeUndefined();
 });
