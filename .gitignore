@@ -1,3 +1,15 @@
 .DS_Store
 .vercel
 node_modules
+
+# Secrets: never commit
+.env*
+!.env.example
+*.pem
+*.key
+*.local
+.claude/settings.local.json
+
+# Scratch and build output
+*.tmp.*
+*.log
