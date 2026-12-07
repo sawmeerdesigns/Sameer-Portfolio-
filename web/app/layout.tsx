@@ -13,7 +13,14 @@ import './globals.css';
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] });
 const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });
 
-const getSettings = async () => (await cachedSanity({ query: SETTINGS_QUERY, perspective: 'published', stega: false })).data;
+// A Sanity outage must not take down every page: header and footer fall back to their empty states.
+const getSettings = async () => {
+  try {
+    return (await cachedSanity({ query: SETTINGS_QUERY, perspective: 'published', stega: false })).data;
+  } catch {
+    return null;
+  }
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -21,7 +28,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: 'Sameer Acharya, product designer', template: '%s · Sameer Acharya' },
     description: settings?.seoDescription ?? undefined,
-    alternates: { canonical: '/' },
     openGraph: { type: 'website', siteName: 'Sameer Acharya', locale: 'en_US' },
     twitter: { card: 'summary_large_image' },
   };
@@ -30,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#121110' };
 
 // Apply the saved theme before first paint to avoid a flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;if(t==="light")document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#faf9f7")}}catch(e){}`;
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const settings = await getSettings();
@@ -42,6 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <a className="skip-link" href="#top">Skip to content</a>
         <IconSprite />
         <Header availability={settings?.availability} githubUrl={socials.find((s) => s.platform === 'GitHub')?.url} />
         <main id="top">{children}</main>

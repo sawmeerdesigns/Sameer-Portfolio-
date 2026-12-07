@@ -16,6 +16,8 @@ const HEAT = '002010010100130024114030000201201000210110220113204012010221302111
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default async function Home() {
   if ((await draftMode()).isEnabled) return <Suspense><DraftHome /></Suspense>;
   return <HomeContent perspective="published" />;
@@ -53,7 +55,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           <p className="section-note">Product explorations and interface systems</p>
         </div>
         <div className="work-grid">
-          {home.selectedWork?.map((s, i) => (
+          {home.selectedWork?.filter((s) => s?.slug).map((s, i) => (
             // Rows alternate wide, narrow, narrow, wide…
             <article key={s._id} className={i % 3 === 0 ? 'project project-wide' : 'project'}>
               <Link href={`/work/${s.slug}`} aria-label={`Read the ${s.title} case study`}>
@@ -97,7 +99,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
             <article key={b._id} className="code-project">
               <div className="code-top mono"><span>{b.status} · {b.year}</span>{b.language && <span>{b.language}</span>}</div>
               {b.roles?.length ? (
-                <div className="roles" aria-label="Roles in the product">{b.roles.map((r) => <span key={r}>{r}</span>)}</div>
+                <div className="roles" role="group" aria-label="Roles in the product">{b.roles.map((r) => <span key={r}>{r}</span>)}</div>
               ) : (
                 <div className="heat" aria-hidden="true">{[...HEAT].map((l, i) => <i key={i} className={`l${l}`} />)}</div>
               )}
@@ -122,36 +124,36 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           <div><p className="section-label">05 / In the details</p><h2 className="section-title" id="details-title">A few things in progress</h2></div>
           <p className="section-note">Interfaces, systems and small moments of craft</p>
         </div>
-        <div className="showcase" tabIndex={0} aria-label="UI details, scrolls sideways">
-          {home.showcase?.length ? home.showcase.map((x) => (
-            <figure key={x._key} className="tile tile-img">
+        <div className="showcase" role="region" tabIndex={0} aria-label="UI details, scrolls sideways">
+          {home.showcase?.some((x) => x.asset) ? home.showcase.filter((x) => x.asset).map((x) => (
+            <figure key={x._key} className={x.caption ? 'tile tile-img has-cap' : 'tile tile-img'}>
               {/* eslint-disable-next-line @next/next/no-img-element -- Sanity CDN resizes */}
               <img src={urlFor(x).width(576).height(304).url()} alt={x.alt ?? ''} loading="lazy" />
               {x.caption && <figcaption className="tile-cap">{x.caption}</figcaption>}
             </figure>
           )) : <>
-          <div className="tile" aria-label="Button states">
+          <div className="tile" role="img" aria-label="Button states">
             <div className="tile-states"><span className="st">Default</span><span className="st st-hover">Hover</span><span className="st st-focus">Focus</span></div>
             <div className="tile-cap">Button states</div>
           </div>
-          <div className="tile" aria-label="Brand colour ramp">
+          <div className="tile" role="img" aria-label="Brand colour ramp">
             <div className="tile-ramp">{['#f1cc70', '#e4b64e', '#c9a24b', '#9a7628', '#765a1b'].map((c) => <i key={c} style={{ background: c }} />)}</div>
             <div className="tile-hex mono">{['300', '400', '500', '700', '800'].map((n) => <span key={n}>{n}</span>)}</div>
             <div className="tile-cap">Brand ramp</div>
           </div>
-          <div className="tile" aria-label="Type scale">
+          <div className="tile" role="img" aria-label="Type scale">
             <div className="tile-type">{[40, 24, 16].map((s) => <span key={s} style={{ fontSize: s }}>Aa</span>)}</div>
             <div className="tile-cap">Manrope · 40 / 24 / 16</div>
           </div>
-          <div className="tile" aria-label="Form field error state">
+          <div className="tile" role="img" aria-label="Form field error state">
             <div className="tile-field"><span className="tf-label">Email</span><span className="tf-input">sameer@</span><span className="tf-error">Enter a full email address</span></div>
             <div className="tile-cap">Error state</div>
           </div>
-          <div className="tile" aria-label="Spacing scale">
+          <div className="tile" role="img" aria-label="Spacing scale">
             <div className="tile-space">{[4, 8, 12, 16, 24, 32, 48].map((px) => <i key={px} style={w(px)} />)}</div>
             <div className="tile-cap">Spacing · 4px grid</div>
           </div>
-          <div className="tile" aria-label="Segmented control">
+          <div className="tile" role="img" aria-label="Segmented control">
             <div className="tile-seg"><span>Day</span><span className="is-on">Week</span><span>Month</span></div>
             <div className="tile-cap">Segmented control</div>
           </div>

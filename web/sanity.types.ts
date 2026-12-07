@@ -54,7 +54,7 @@ export type Project = {
   title: string;
   slug: Slug;
   summary: string;
-  disciplines?: Array<string>;
+  disciplines: Array<string>;
   year: string;
   role?: string;
   projectType?: string;
@@ -64,7 +64,6 @@ export type Project = {
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
-    alt?: string;
     _type: "image";
   };
   illustration?: "payroll" | "ai" | "music" | "phone";
@@ -366,7 +365,7 @@ export type HOME_QUERY_RESULT =
         _id: string;
         title: string;
         slug: string;
-        disciplines: Array<string> | null;
+        disciplines: Array<string>;
         year: string;
         illustration: "ai" | "music" | "payroll" | "phone" | null;
         coverImage: {
@@ -374,7 +373,6 @@ export type HOME_QUERY_RESULT =
           media?: unknown;
           hotspot?: SanityImageHotspot;
           crop?: SanityImageCrop;
-          alt?: string;
           _type: "image";
         } | null;
       }> | null;
@@ -429,7 +427,6 @@ export type CASE_STUDY_QUERY_RESULT = {
       media?: unknown;
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
-      alt?: string;
       _type: "image";
     } | null;
     context: string | null;

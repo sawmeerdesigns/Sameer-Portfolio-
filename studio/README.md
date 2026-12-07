@@ -35,7 +35,7 @@ Open **Presentation** in the Studio sidebar. It shows the site with your unpubli
 ## Add a case study
 
 1. **Case studies → +**. Fill in the **Overview** tab: title, slug (press *Generate*), summary, disciplines, year.
-2. Add a **cover image** with alternative text that describes what the image shows. Without a cover, pick a coded **illustration** instead.
+2. Add a **cover image**, or pick a coded **illustration** instead. One of the two is required. Covers are decorative (the card link already names the study), so they need no alt text.
 3. Fill in the **Case study** tab. Context paragraphs are separated by a blank line. Leave **Concept project** on unless the work shipped with real results.
 4. **Publish**, then open **Homepage → Selected work**, add the study, drag it into place and publish the Homepage too. A study that isn't listed there has a page but no card.
 

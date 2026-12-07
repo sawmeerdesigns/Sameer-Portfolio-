@@ -45,6 +45,7 @@ export const homePage = defineType({
       of: [
         defineArrayMember({
           type: 'image',
+          validation: (rule) => rule.required(),
           fields: [
             defineField({name: 'alt', title: 'Alt text', type: 'string', validation: (rule) => rule.required()}),
             defineField({name: 'caption', type: 'string'}),

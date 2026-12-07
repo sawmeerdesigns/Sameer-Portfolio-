@@ -4,7 +4,7 @@ import { ILLUSTRATIONS } from './mocks';
 
 type Props = {
   illustration: keyof typeof ILLUSTRATIONS | null;
-  coverImage: (SanityImageSource & { alt?: string; asset?: unknown }) | null;
+  coverImage: (SanityImageSource & { asset?: unknown }) | null;
   width: number;
 };
 
@@ -12,7 +12,7 @@ type Props = {
 export function Cover({ illustration, coverImage, width }: Props) {
   if (coverImage?.asset) {
     // eslint-disable-next-line @next/next/no-img-element -- Sanity CDN already resizes and serves modern formats
-    return <img className="cover-img" src={urlFor(coverImage).width(width).url()} alt={coverImage.alt ?? ''} />;
+    return <img className="cover-img" src={urlFor(coverImage).width(width).url()} alt="" />;
   }
   const Mock = illustration ? ILLUSTRATIONS[illustration] : null;
   return Mock ? <Mock /> : null;

@@ -27,7 +27,15 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return setMenu(false);
+      // Keep Tab inside the open menu panel.
+      const items = menuRef.current?.querySelectorAll<HTMLElement>('a, button');
+      if (e.key !== 'Tab' || !items?.length || getComputedStyle(menuRef.current!).position !== 'fixed') return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);

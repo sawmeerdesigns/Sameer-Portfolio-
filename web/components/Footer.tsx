@@ -37,7 +37,7 @@ export function Footer({ socials, email }: { socials: Social[]; email?: string }
           {links.map((s) => {
             const external = !s.href.startsWith('mailto:');
             return (
-              <li key={s.label}>
+              <li key={s.href}>
                 <a href={s.href} title={s.label} aria-label={external ? `${s.label} (opens in a new tab)` : s.label}
                   {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
                   <Icon name={s.icon} />

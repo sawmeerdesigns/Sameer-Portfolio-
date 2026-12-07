@@ -39,7 +39,7 @@ export const project = defineType({
       group: 'overview',
       description: 'Shown under the title on the homepage card, e.g. SaaS, Product design',
       of: [defineArrayMember({type: 'string'})],
-      validation: (rule) => rule.min(1),
+      validation: (rule) => rule.required().min(1),
     }),
     defineField({name: 'year', type: 'string', group: 'overview', validation: (rule) => rule.required()}),
     defineField({name: 'role', type: 'string', group: 'overview'}),
@@ -49,9 +49,8 @@ export const project = defineType({
       name: 'coverImage',
       type: 'image',
       group: 'overview',
-      description: 'Optional. Without one, the coded illustration below is shown.',
+      description: 'Optional. Without one, the coded illustration below is shown. Covers are decorative, so no alt text is needed',
       options: {hotspot: true},
-      fields: [defineField({name: 'alt', title: 'Alternative text', type: 'string'})],
     }),
     defineField({
       name: 'illustration',
@@ -96,5 +95,8 @@ export const project = defineType({
       description: 'Adds a note that there are no shipped results yet',
     }),
   ],
+  // Without either, the card and case study show an empty art frame.
+  validation: (rule) =>
+    rule.custom((doc) => (doc?.coverImage as {asset?: unknown} | undefined)?.asset || doc?.illustration ? true : 'Add a cover image or pick an illustration'),
   preview: {select: {title: 'title', subtitle: 'year', media: 'coverImage'}},
 })

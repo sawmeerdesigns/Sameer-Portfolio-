@@ -22,7 +22,7 @@ test('homepage cards open every case study, and each links to the next', async (
     await expect(page).toHaveURL(s.href);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(s.title);
     await expect(page).toHaveTitle(`${s.title} · Sameer Acharya`);
-    await expect(page.locator('.cs-hero .section-label')).toHaveText(`Case study 0${i + 1} / 0${studies.length}`);
+    await expect(page.locator('.cs-hero .section-label')).toHaveText(`Case study ${String(i + 1).padStart(2, '0')} / ${String(studies.length).padStart(2, '0')}`);
     if (studies.length > 1) {
       await expect(page.locator('.cs-next a')).toHaveAttribute('href', studies[(i + 1) % studies.length].href);
     }
@@ -31,8 +31,10 @@ test('homepage cards open every case study, and each links to the next', async (
 });
 
 test('unknown case study shows the not-found page', async ({ page }) => {
+  // Cache Components streams the shell first, so the status stays 200; Next adds noindex instead.
   await page.goto('/work/does-not-exist');
   await expect(page.getByRole('heading', { name: 'This page doesn’t exist' })).toBeVisible();
+  await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
 });
 
 test('theme toggle switches to light and survives a reload', async ({ page }) => {
@@ -67,7 +69,7 @@ test('contact form flags empty and invalid fields', async ({ page }) => {
   const form = page.locator('.contact-form');
   const status = form.getByRole('status');
   await form.getByRole('button', { name: 'Send message' }).click();
-  await expect(status).toHaveText('Please fill in your name, email and message.');
+  await expect(status).toHaveText('Please fill in your name, email and message');
   await expect(form.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
   await expect(form.getByLabel('Name')).toBeFocused();
 
@@ -76,7 +78,7 @@ test('contact form flags empty and invalid fields', async ({ page }) => {
   await form.getByLabel('Email').fill('not-an-email');
   await form.getByLabel('Message').fill('Hello');
   await form.getByRole('button', { name: 'Send message' }).click();
-  await expect(status).toHaveText('Please enter a valid email address.');
+  await expect(status).toHaveText('Please enter a valid email address');
 });
 
 test.describe('mobile menu', () => {

@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { ogImage, ogSize } from '@/lib/og';
 import { cachedSanity } from '@/sanity/live';
 import { CASE_STUDY_META_QUERY, CASE_STUDY_SLUGS_QUERY } from '@/sanity/queries';
@@ -13,5 +14,6 @@ export async function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { data: study } = await cachedSanity({ query: CASE_STUDY_META_QUERY, params: { slug }, perspective: 'published', stega: false });
-  return ogImage('Case study', study?.title ?? 'Case study');
+  if (!study) notFound();
+  return ogImage('Case study', study.title);
 }

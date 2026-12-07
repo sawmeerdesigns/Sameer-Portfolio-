@@ -23,13 +23,14 @@ export function CopyEmail({ email: EMAIL }: { email: string }) {
       if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(EMAIL);
       else legacyCopy(EMAIL);
       setState('copied');
-      setStatus(`Email address ${EMAIL} copied to clipboard.`);
+      setStatus(`Email address ${EMAIL} copied to clipboard`);
     } catch {
       setState('failed');
       setStatus(`Couldn’t copy automatically. The address is ${EMAIL}.`);
     }
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setState('idle'), 2000);
+    // On failure the address stays visible so it can be copied by hand.
+    timer.current = setTimeout(() => setState((s) => (s === 'failed' ? s : 'idle')), 2000);
   };
 
   return (

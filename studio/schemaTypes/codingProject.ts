@@ -18,13 +18,14 @@ export const codingProject = defineType({
     }),
     defineField({name: 'year', type: 'string', validation: (rule) => rule.required()}),
     defineField({name: 'language', type: 'string', description: 'Main language, e.g. TypeScript'}),
-    defineField({name: 'stack', type: 'array', of: [defineArrayMember({type: 'string'})]}),
+    defineField({name: 'stack', type: 'array', of: [defineArrayMember({type: 'string'})], validation: (rule) => rule.unique()}),
     defineField({
       name: 'roles',
       title: 'User roles',
       type: 'array',
       description: 'Optional. Roles the product serves, shown as chips. Without them, a contribution graph illustration is shown.',
       of: [defineArrayMember({type: 'string'})],
+      validation: (rule) => rule.unique(),
     }),
     defineField({
       name: 'repositoryUrl',

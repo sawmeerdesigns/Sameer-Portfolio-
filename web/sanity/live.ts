@@ -2,7 +2,9 @@ import { cookies } from 'next/headers';
 import { defineLive, resolvePerspectiveFromCookies, type LivePerspective, type StrictDefinedFetchType } from 'next-sanity/live';
 import { client } from './client';
 
-// Server-only viewer token. Only used while draft mode is on; without it, the site serves published content as before.
+// Viewer-role read token (must stay Viewer: it can read drafts, never write).
+// Public visitors never get it. In draft mode, which only a signed-in Studio can switch on, <SanityLive />
+// receives it so the preview updates as the editor types. Without the token, the site serves published content only.
 export const token = process.env.SANITY_API_READ_TOKEN;
 
 export const { sanityFetch, SanityLive } = defineLive({ client, serverToken: token, browserToken: token, strict: true });

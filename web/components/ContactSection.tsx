@@ -19,8 +19,8 @@ export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: st
     const firstInvalid = fields.find((f) => !f.checkValidity());
     if (firstInvalid) {
       setStatus(firstInvalid.type === 'email' && firstInvalid.value
-        ? 'Please enter a valid email address.'
-        : 'Please fill in your name, email and message.');
+        ? 'Please enter a valid email address'
+        : 'Please fill in your name, email and message');
       firstInvalid.focus();
       return;
     }

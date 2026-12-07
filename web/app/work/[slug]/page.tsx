@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { draftMode } from 'next/headers';
 import { Suspense, type ReactNode } from 'react';
 import type { LivePerspective } from 'next-sanity/live';
+import Loading from '@/app/loading';
 import { Contact } from '@/components/Contact';
 import { Cover } from '@/components/Cover';
 import { Icon } from '@/components/Icon';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
     title: data.title,
     description: data.summary,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { type: 'article', title: data.title, description: data.summary },
+    openGraph: { type: 'article', siteName: 'Sameer Acharya', locale: 'en_US', title: data.title, description: data.summary },
   };
 }
 
@@ -35,13 +36,15 @@ const Block = ({ label, children }: { label: string; children: ReactNode }) => (
   <section className="cs-block"><h2 className="cs-label">{label}</h2><div className="cs-body">{children}</div></section>
 );
 
-export default async function CaseStudy({ params }: PageProps<'/work/[slug]'>) {
-  if ((await draftMode()).isEnabled) return <Suspense><DraftCaseStudy params={params} /></Suspense>;
-  return <CaseStudyContent slug={(await params).slug} perspective="published" />;
+// Reading the slug inside Suspense keeps client navigation instant; known slugs are still fully prerendered.
+export default function CaseStudy({ params }: PageProps<'/work/[slug]'>) {
+  return <Suspense fallback={<Loading />}><CaseStudyRoute params={params} /></Suspense>;
 }
 
-async function DraftCaseStudy({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>) {
-  return <CaseStudyContent slug={(await params).slug} perspective={await previewPerspective()} />;
+async function CaseStudyRoute({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>) {
+  const { slug } = await params;
+  const perspective = (await draftMode()).isEnabled ? await previewPerspective() : 'published';
+  return <CaseStudyContent slug={slug} perspective={perspective} />;
 }
 
 async function CaseStudyContent({ slug, perspective }: { slug: string; perspective: LivePerspective }) {
@@ -69,19 +72,19 @@ async function CaseStudyContent({ slug, perspective }: { slug: string; perspecti
       <div className="wrap"><div className="project-art cs-cover" aria-hidden="true"><Cover illustration={s.illustration} coverImage={s.coverImage} width={2400} /></div></div>
       <div className="wrap cs-content">
         {s.context && <Block label="Context">{s.context.split(/\n\s*\n/).map((p) => <p key={p}>{p}</p>)}</Block>}
-        {(s.goals?.length || s.constraints?.length) && (
+        {!!(s.goals?.length || s.constraints?.length) && (
           <Block label="Goals and constraints">
             <div className="cs-two"><div><h3>Goals</h3><List items={s.goals} /></div><div><h3>Constraints</h3><List items={s.constraints} /></div></div>
           </Block>
         )}
-        {s.process?.length && (
+        {!!s.process?.length && (
           <Block label="Process">
             <ol className="cs-steps">
               {s.process.map((p, i) => <li key={p._key}><span className="mono">{num(i)}</span><div><h3>{p.title}</h3><p>{p.description}</p></div></li>)}
             </ol>
           </Block>
         )}
-        {s.decisions?.length && (
+        {!!s.decisions?.length && (
           <Block label="Key decisions">
             {s.illustration && (
               <figure className="cs-detail">
@@ -94,18 +97,18 @@ async function CaseStudyContent({ slug, perspective }: { slug: string; perspecti
             </div>
           </Block>
         )}
-        {s.solution?.length && (
+        {!!s.solution?.length && (
           <Block label="The solution">
             <dl className="cs-screens">{s.solution.map((x) => <div key={x._key}><dt>{x.title}</dt><dd>{x.description}</dd></div>)}</dl>
           </Block>
         )}
-        {(s.measures?.length || s.learnings) && (
+        {!!(s.measures?.length || s.learnings) && (
           <Block label="Outcomes and learnings">
             <div className="cs-two">
               <div><h3>What I’d measure</h3><List items={s.measures} /></div>
               <div><h3>What I learned</h3><p>{s.learnings}</p></div>
             </div>
-            {s.isConcept && <p className="cs-note">This is a concept project, so there are no shipped results yet.</p>}
+            {s.isConcept && <p className="cs-note">This is a concept project, so there are no shipped results yet</p>}
           </Block>
         )}
       </div>
