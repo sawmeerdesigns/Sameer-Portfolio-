@@ -12,6 +12,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.sanity.io",
+  "media-src 'self' https://cdn.sanity.io",
   "font-src 'self'",
   // <SanityLive /> listens for published changes on the Sanity API.
   "connect-src 'self' https://*.api.sanity.io https://*.apicdn.sanity.io wss://*.api.sanity.io",

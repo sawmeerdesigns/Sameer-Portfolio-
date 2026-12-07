@@ -21,6 +21,20 @@ export type TitledItem = {
   description: string;
 };
 
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
 export type CodingProject = {
   _id: string;
   _type: "codingProject";
@@ -28,6 +42,7 @@ export type CodingProject = {
   _updatedAt: string;
   _rev: string;
   title: string;
+  slug?: Slug;
   summary: string;
   status: "Open source" | "Prototype" | "Experiment" | "Archived";
   year: string;
@@ -36,13 +51,44 @@ export type CodingProject = {
   roles?: Array<string>;
   repositoryUrl?: string;
   liveUrl?: string;
+  story?: string;
+  demoVideo?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  screenshots?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }>;
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
 };
 
 export type Project = {
@@ -89,28 +135,6 @@ export type Project = {
   measures?: Array<string>;
   learnings?: string;
   isConcept?: boolean;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
 };
 
 export type ProjectReference = {
@@ -167,13 +191,6 @@ export type HomePage = {
     _type: "image";
     _key: string;
   }>;
-};
-
-export type SanityFileAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
 };
 
 export type SiteSettings = {
@@ -297,16 +314,16 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | TitledItem
-  | CodingProject
+  | SanityFileAssetReference
   | SanityImageAssetReference
-  | Project
+  | CodingProject
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
+  | Project
   | ProjectReference
   | CodingProjectReference
   | HomePage
-  | SanityFileAssetReference
   | SiteSettings
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -343,7 +360,7 @@ export type SETTINGS_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
+// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
 export type HOME_QUERY_RESULT =
   | {
       heroEyebrow: null;
@@ -389,6 +406,7 @@ export type HOME_QUERY_RESULT =
       builds: Array<{
         _id: string;
         title: string;
+        slug: string | null;
         summary: string;
         status: "Archived" | "Experiment" | "Open source" | "Prototype";
         year: string;
@@ -473,14 +491,59 @@ export type CASE_STUDY_META_QUERY_RESULT = {
   summary: string;
 } | null;
 
+// Source: ../web/sanity/queries.ts
+// Variable: BUILD_QUERY
+// Query: *[_type == "codingProject" && slug.current == $slug][0]{  title, summary, status, year, language, stack, repositoryUrl, liveUrl, story,  "video": demoVideo.asset->{ url, mimeType },  screenshots[]{ _key, asset, hotspot, crop, alt, caption }}
+export type BUILD_QUERY_RESULT = {
+  title: string;
+  summary: string;
+  status: "Archived" | "Experiment" | "Open source" | "Prototype";
+  year: string;
+  language: string | null;
+  stack: Array<string> | null;
+  repositoryUrl: string | null;
+  liveUrl: string | null;
+  story: string | null;
+  video: {
+    url: string;
+    mimeType: string;
+  } | null;
+  screenshots: Array<{
+    _key: string;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string;
+    caption: string | null;
+  }> | null;
+} | null;
+
+// Source: ../web/sanity/queries.ts
+// Variable: BUILD_SLUGS_QUERY
+// Query: *[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current }
+export type BUILD_SLUGS_QUERY_RESULT = Array<{
+  slug: string;
+}>;
+
+// Source: ../web/sanity/queries.ts
+// Variable: BUILD_META_QUERY
+// Query: *[_type == "codingProject" && slug.current == $slug][0]{ title, summary }
+export type BUILD_META_QUERY_RESULT = {
+  title: string;
+  summary: string;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
     '{\n  "study": *[_type == "project" && slug.current == $slug][0]{\n    title, "slug": slug.current, summary, year, role, projectType, platform, illustration, coverImage,\n    context, goals, constraints,\n    process[]{ _key, title, description },\n    decisions[]{ _key, title, description },\n    detailCaption,\n    solution[]{ _key, title, description },\n    measures, learnings, isConcept\n  },\n  "order": *[_id == "homePage"][0].selectedWork[]->{ title, "slug": slug.current }\n}': CASE_STUDY_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current)]{ "slug": slug.current }': CASE_STUDY_SLUGS_QUERY_RESULT;
     '*[_type == "project" && slug.current == $slug][0]{ title, summary }': CASE_STUDY_META_QUERY_RESULT;
+    '*[_type == "codingProject" && slug.current == $slug][0]{\n  title, summary, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
+    '*[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;
+    '*[_type == "codingProject" && slug.current == $slug][0]{ title, summary }': BUILD_META_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

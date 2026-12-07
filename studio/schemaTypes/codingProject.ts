@@ -9,6 +9,12 @@ export const codingProject = defineType({
   icon: CodeIcon,
   fields: [
     defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
+    defineField({
+      name: 'slug',
+      type: 'slug',
+      description: 'Optional. With one, the homepage card links to a write-up page at /builds/your-slug',
+      options: {source: 'title'},
+    }),
     defineField({name: 'summary', type: 'text', rows: 4, validation: (rule) => rule.required()}),
     defineField({
       name: 'status',
@@ -37,6 +43,34 @@ export const codingProject = defineType({
       title: 'Live demo URL',
       type: 'url',
       validation: (rule) => rule.uri({scheme: ['https']}),
+    }),
+    defineField({
+      name: 'story',
+      title: 'Why I built it',
+      type: 'text',
+      rows: 10,
+      description: 'The write-up. Separate paragraphs with a blank line',
+    }),
+    defineField({
+      name: 'demoVideo',
+      type: 'file',
+      description: 'MP4 or WebM, kept short. Plays on the write-up page',
+      options: {accept: 'video/mp4,video/webm'},
+    }),
+    defineField({
+      name: 'screenshots',
+      title: 'What I built',
+      type: 'array',
+      description: 'Screenshots of the build, shown in order',
+      of: [
+        defineArrayMember({
+          type: 'image',
+          fields: [
+            defineField({name: 'alt', title: 'Alt text', type: 'string', validation: (rule) => rule.required()}),
+            defineField({name: 'caption', type: 'string'}),
+          ],
+        }),
+      ],
     }),
   ],
   preview: {select: {title: 'title', subtitle: 'status'}},

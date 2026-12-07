@@ -107,6 +107,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
               <p>{b.summary}</p>
               {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
               <div className="code-links">
+                {b.slug && <Link className="text-link" href={`/builds/${b.slug}`}>Read the story</Link>}
                 {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo<NewTab /></a>}
                 {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository<NewTab /></a>}
               </div>
