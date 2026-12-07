@@ -27,5 +27,5 @@
     "eslint-config-next": "16.4.6",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@11.13.0"
+  "packageManager": "pnpm@11.29.0"
 }
