@@ -404,14 +404,14 @@ Implement:
 
 ## 14. Security checklist
 
-- [ ] No write token shipped to the browser.
-- [ ] Preview route protected by secret and session.
-- [ ] Revalidation webhook authenticated.
-- [ ] Contact endpoint validated and rate-limited if implemented.
-- [ ] External URLs validated; safe target/rel behavior applied.
-- [ ] Draft content excluded from public queries.
-- [ ] Security headers reviewed for deployment.
-- [ ] Dependency audit and update process documented.
+- [x] No write token shipped to the browser. Only a Viewer-role read token exists, server-side, and the browser gets it only in draft mode.
+- [x] Preview route protected by secret and session. `defineEnableDraftMode` checks the Presentation tool's short-lived secret against Sanity.
+- [x] Revalidation webhook authenticated. Not applicable: there is no webhook; `<SanityLive />` revalidates cache tags on publish.
+- [x] Contact endpoint validated and rate-limited if implemented. Not applicable: the form validates in the browser and hands off to the visitor's mail app.
+- [x] External URLs validated; safe target/rel behavior applied. Studio URL fields accept https only; every `target="_blank"` link has `rel="noopener"`.
+- [x] Draft content excluded from public queries. Public pages, layout, sitemap and share images all fetch with `perspective: 'published'`.
+- [x] Security headers reviewed for deployment. CSP, HSTS, nosniff, referrer and permissions policies are set in `web/next.config.ts`; set `NEXT_PUBLIC_SANITY_STUDIO_URL` on deploy so `frame-ancestors` allows the real Studio.
+- [x] Dependency audit and update process documented. See "Before deploying" in `web/README.md`.
 
 ## 15. Testing plan
 

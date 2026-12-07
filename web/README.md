@@ -22,9 +22,10 @@ pnpm test:e2e     # build, then Playwright on desktop and mobile: flows, axe (bo
 
 ## Before deploying
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain. Canonical links, share images and the sitemap use it (defaults to localhost).
+- Set `SANITY_API_READ_TOKEN` (Viewer role) and `NEXT_PUBLIC_SANITY_STUDIO_URL` (the deployed Studio) on the host.
+- Run `pnpm audit --prod` in `web/` and `studio/`, then `pnpm update` / `npm update` and re-run `pnpm test:e2e`. Repeat monthly and before each release.
 
 Content editing is documented in `../studio/README.md`.
 
 ## Not done yet
 - Real case study text and images (edit in the Studio; a cover image replaces the coded mock).
-- Draft previews / Visual Editing: needs a read token and draft mode (see `sanity/live.ts`).
