@@ -1,3 +1,12 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+# Patched versions for vulnerable packages pulled in by Sanity's CLI (next-sanity > sanity > @sanity/cli).
+# Drop each line once `pnpm audit --prod` stays clean without it.
+overrides:
+  dompurify@<3.5.0: ^3.5.0
+  js-yaml@>=3 <3.15.2: ^3.15.2
+  smol-toml@<1.8.1: ^1.9.1
+  ws@>=8 <8.23.0: ^8.23.0
+  minimatch@>=7 <11.0.8: ^11.0.8
+  tar@<8.0.2: ^8.0.2

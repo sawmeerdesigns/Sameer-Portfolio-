@@ -34,5 +34,13 @@
     "printWidth": 100,
     "semi": false,
     "singleQuote": true
+  },
+  "overrides": {
+    "dompurify@<3.5.0": "^3.5.0",
+    "js-yaml@>=3 <3.15.2": "^3.15.2",
+    "smol-toml@<1.8.1": "^1.9.1",
+    "ws@>=8 <8.23.0": "^8.23.0",
+    "minimatch@>=7 <11.0.8": "^11.0.8",
+    "tar@<8.0.2": "^8.0.2"
   }
 }
