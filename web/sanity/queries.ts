@@ -15,7 +15,8 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   "selectedWork": selectedWork[]->{ ${CARD} },
   processSteps[]{ _key, title, description },
   services[]{ _key, title, description },
-  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl }
+  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },
+  showcase[]{ _key, asset, hotspot, crop, alt, caption }
 }`);
 
 // Case study plus the homepage order, which sets its number and the "next" link.

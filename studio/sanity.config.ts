@@ -1,6 +1,8 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {presentationTool} from 'sanity/presentation'
+import {resolve} from './presentation/resolve'
 import {schemaTypes, SINGLETONS} from './schemaTypes'
 import {structure} from './structure'
 
@@ -11,7 +13,18 @@ export default defineConfig({
   projectId: 'svgtaqnl',
   dataset: 'production',
 
-  plugins: [structureTool({structure}), visionTool()],
+  plugins: [
+    structureTool({structure}),
+    presentationTool({
+      resolve,
+      previewUrl: {
+        // Change to the real site URL when the site is deployed.
+        initial: 'http://localhost:3000',
+        previewMode: {enable: '/api/draft-mode/enable'},
+      },
+    }),
+    visionTool(),
+  ],
 
   schema: {
     types: schemaTypes,

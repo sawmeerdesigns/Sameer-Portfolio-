@@ -158,6 +158,16 @@ export type HomePage = {
       _key: string;
     } & CodingProjectReference
   >;
+  showcase?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }>;
 };
 
 export type SanityFileAssetReference = {
@@ -334,7 +344,7 @@ export type SETTINGS_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl }}
+// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
 export type HOME_QUERY_RESULT =
   | {
       heroEyebrow: null;
@@ -345,6 +355,7 @@ export type HOME_QUERY_RESULT =
       processSteps: null;
       services: null;
       builds: null;
+      showcase: null;
     }
   | {
       heroEyebrow: string | null;
@@ -388,6 +399,14 @@ export type HOME_QUERY_RESULT =
         roles: Array<string> | null;
         repositoryUrl: string | null;
         liveUrl: string | null;
+      }> | null;
+      showcase: Array<{
+        _key: string;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string;
+        caption: string | null;
       }> | null;
     }
   | null;
@@ -461,7 +480,7 @@ export type CASE_STUDY_META_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl }\n}': HOME_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  "selectedWork": selectedWork[]->{ _id, title, "slug": slug.current, disciplines, year, illustration, coverImage },\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
     '{\n  "study": *[_type == "project" && slug.current == $slug][0]{\n    title, "slug": slug.current, summary, year, role, projectType, platform, illustration, coverImage,\n    context, goals, constraints,\n    process[]{ _key, title, description },\n    decisions[]{ _key, title, description },\n    detailCaption,\n    solution[]{ _key, title, description },\n    measures, learnings, isConcept\n  },\n  "order": *[_id == "homePage"][0].selectedWork[]->{ title, "slug": slug.current }\n}': CASE_STUDY_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current)]{ "slug": slug.current }': CASE_STUDY_SLUGS_QUERY_RESULT;
     '*[_type == "project" && slug.current == $slug][0]{ title, summary }': CASE_STUDY_META_QUERY_RESULT;

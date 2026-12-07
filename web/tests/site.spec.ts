@@ -159,8 +159,14 @@ test('security headers are sent, and the CSP blocks nothing the site uses', asyn
   await page.waitForTimeout(1500); // give <SanityLive /> time to connect
   expect(blocked).toEqual([]);
   const headers = (await request.get('/')).headers();
-  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['content-security-policy']).toMatch(/frame-ancestors 'self' https?:\/\/\S+/);
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect(headers['x-powered-by']).toBeUndefined();
+});
+
+test('draft preview cannot be switched on without a valid secret', async ({ request }) => {
+  const res = await request.get('/api/draft-mode/enable?sanity-preview-secret=guess', { maxRedirects: 0 });
+  expect(res.status()).toBeGreaterThanOrEqual(400);
+  expect(res.headers()['set-cookie'] ?? '').not.toContain('__prerender_bypass');
 });

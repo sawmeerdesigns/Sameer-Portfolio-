@@ -1,11 +1,14 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { draftMode } from 'next/headers';
+import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon, NewTab } from '@/components/Icon';
 import { Cover } from '@/components/Cover';
-import { cachedSanity } from '@/sanity/live';
+import { cachedSanity, previewPerspective } from '@/sanity/live';
+import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
+import { urlFor } from '@/sanity/image';
 
 // Illustrative heatmap levels (0–4), 26 weeks × 7 days. Not live data.
 const HEAT = '00201001010013002411403000020120100021011022011320401201022130211134120224301201000200130113230103400001100101421120323211020000000000031000003411000030041010143200021200243222010000';
@@ -14,9 +17,18 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 
 export default async function Home() {
+  if ((await draftMode()).isEnabled) return <Suspense><DraftHome /></Suspense>;
+  return <HomeContent perspective="published" />;
+}
+
+async function DraftHome() {
+  return <HomeContent perspective={await previewPerspective()} />;
+}
+
+async function HomeContent({ perspective }: { perspective: LivePerspective }) {
   const [{ data: home }, { data: settings }] = await Promise.all([
-    cachedSanity({ query: HOME_QUERY, perspective: 'published', stega: false }),
-    cachedSanity({ query: SETTINGS_QUERY, perspective: 'published', stega: false }),
+    cachedSanity({ query: HOME_QUERY, perspective, stega: false }),
+    cachedSanity({ query: SETTINGS_QUERY, perspective, stega: false }),
   ]);
   if (!home) return null;
   const githubUrl = settings?.socialLinks?.find((s) => s.platform === 'GitHub')?.url;
@@ -111,6 +123,13 @@ export default async function Home() {
           <p className="section-note">Interfaces, systems and small moments of craft</p>
         </div>
         <div className="showcase" tabIndex={0} aria-label="UI details, scrolls sideways">
+          {home.showcase?.length ? home.showcase.map((x) => (
+            <figure key={x._key} className="tile tile-img">
+              {/* eslint-disable-next-line @next/next/no-img-element -- Sanity CDN resizes */}
+              <img src={urlFor(x).width(576).height(304).url()} alt={x.alt ?? ''} loading="lazy" />
+              {x.caption && <figcaption className="tile-cap">{x.caption}</figcaption>}
+            </figure>
+          )) : <>
           <div className="tile" aria-label="Button states">
             <div className="tile-states"><span className="st">Default</span><span className="st st-hover">Hover</span><span className="st st-focus">Focus</span></div>
             <div className="tile-cap">Button states</div>
@@ -136,6 +155,7 @@ export default async function Home() {
             <div className="tile-seg"><span>Day</span><span className="is-on">Week</span><span>Month</span></div>
             <div className="tile-cap">Segmented control</div>
           </div>
+          </>}
         </div>
         <div className="wrap showcase-caption mono"><span>Selected UI details, 2025–26</span><span>Scroll sideways</span></div>
       </section>

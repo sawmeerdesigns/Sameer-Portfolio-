@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { draftMode } from 'next/headers';
+import { Suspense, type ReactNode } from 'react';
+import type { LivePerspective } from 'next-sanity/live';
 import { Contact } from '@/components/Contact';
 import { Cover } from '@/components/Cover';
 import { Icon } from '@/components/Icon';
 import { DETAILS } from '@/components/mocks';
-import { cachedSanity } from '@/sanity/live';
+import { cachedSanity, previewPerspective } from '@/sanity/live';
 import { CASE_STUDY_META_QUERY, CASE_STUDY_QUERY, CASE_STUDY_SLUGS_QUERY } from '@/sanity/queries';
 
 // Prerender every published case study; unknown slugs render on request and hit notFound().
@@ -34,8 +36,16 @@ const Block = ({ label, children }: { label: string; children: ReactNode }) => (
 );
 
 export default async function CaseStudy({ params }: PageProps<'/work/[slug]'>) {
-  const { slug } = await params;
-  const { data } = await cachedSanity({ query: CASE_STUDY_QUERY, params: { slug }, perspective: 'published', stega: false });
+  if ((await draftMode()).isEnabled) return <Suspense><DraftCaseStudy params={params} /></Suspense>;
+  return <CaseStudyContent slug={(await params).slug} perspective="published" />;
+}
+
+async function DraftCaseStudy({ params }: Pick<PageProps<'/work/[slug]'>, 'params'>) {
+  return <CaseStudyContent slug={(await params).slug} perspective={await previewPerspective()} />;
+}
+
+async function CaseStudyContent({ slug, perspective }: { slug: string; perspective: LivePerspective }) {
+  const { data } = await cachedSanity({ query: CASE_STUDY_QUERY, params: { slug }, perspective, stega: false });
   const s = data.study;
   if (!s) notFound();
 

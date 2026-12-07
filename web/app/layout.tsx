@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope, Roboto_Mono } from 'next/font/google';
+import { draftMode } from 'next/headers';
+import { DraftBar } from '@/components/DraftBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { IconSprite } from '@/components/Icon';
@@ -33,6 +35,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const settings = await getSettings();
   const socials = settings?.socialLinks ?? [];
+  const { isEnabled: isDraft } = await draftMode();
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -43,7 +46,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <Header availability={settings?.availability} githubUrl={socials.find((s) => s.platform === 'GitHub')?.url} />
         <main id="top">{children}</main>
         <Footer socials={socials} email={settings?.contactEmail ?? undefined} />
-        <SanityLive includeDrafts={false} />
+        <SanityLive includeDrafts={isDraft} />
+        {isDraft && <DraftBar />}
       </body>
     </html>
   );

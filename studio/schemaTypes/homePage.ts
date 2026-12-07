@@ -37,6 +37,21 @@ export const homePage = defineType({
       of: [defineArrayMember({type: 'reference', to: [{type: 'codingProject'}]})],
       validation: (rule) => rule.unique(),
     }),
+    defineField({
+      name: 'showcase',
+      title: 'In the details',
+      type: 'array',
+      description: 'UI detail images for the sideways strip. Leave empty to show the built-in coded tiles',
+      of: [
+        defineArrayMember({
+          type: 'image',
+          fields: [
+            defineField({name: 'alt', title: 'Alt text', type: 'string', validation: (rule) => rule.required()}),
+            defineField({name: 'caption', type: 'string'}),
+          ],
+        }),
+      ],
+    }),
   ],
   preview: {prepare: () => ({title: 'Homepage'})},
 })
