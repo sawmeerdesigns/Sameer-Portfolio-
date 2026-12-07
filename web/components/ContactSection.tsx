@@ -4,17 +4,17 @@ import { Icon, NewTab } from './Icon';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
-// No backend yet: the form validates, then hands off to the visitor's mail app.
-// ponytail: mailto handoff; replace with an /api/contact route (validation, spam protection) if a real form is needed.
+// Sends through /api/contact; if that fails, falls back to the visitor's mail app.
 export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: string; email: string; linkedinUrl?: string }) {
   const [status, setStatus] = useState('');
+  const [sending, setSending] = useState(false);
   // Unique ids: Next keeps the previous page mounted (hidden) after navigation, so fixed ids would collide.
   const id = useId();
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const fields = [...form.querySelectorAll<Field>('input, textarea')];
+    const fields = [...form.querySelectorAll<Field>('input:not(.hp), textarea')];
     fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
     const firstInvalid = fields.find((f) => !f.checkValidity());
     if (firstInvalid) {
@@ -26,10 +26,23 @@ export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: st
     }
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k)).trim();
+    setSending(true);
+    setStatus('Sending…');
+    const ok = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: get('name'), email: get('email'), message: get('message'), website: get('website') }),
+    }).then((r) => r.ok, () => false);
+    setSending(false);
+    if (ok) {
+      form.reset();
+      setStatus('Thanks, your message is on its way. I’ll reply by email.');
+      return;
+    }
     const subject = `Portfolio enquiry from ${get('name')}`;
     const body = `${get('message')}\n\n${get('name')}\n${get('email')}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus(`Your email app should open with the message ready to send. If it doesn’t, write to ${EMAIL}.`);
+    setStatus(`The message couldn’t be sent from here, so your email app should open with it filled in. If it doesn’t, write to ${EMAIL}.`);
   };
 
   const clearValid = (e: FormEvent<HTMLFormElement>) => {
@@ -51,9 +64,10 @@ export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: st
       <form className="contact-form" noValidate onSubmit={submit} onInput={clearValid}>
         <div className="field"><label htmlFor={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" type="text" autoComplete="name" required /></div>
         <div className="field"><label htmlFor={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autoComplete="email" required /></div>
-        <div className="field field-full"><label htmlFor={`${id}-message`}>Message</label><textarea id={`${id}-message`} name="message" required /></div>
+        <div className="field field-full"><label htmlFor={`${id}-message`}>Message</label><textarea id={`${id}-message`} name="message" maxLength={5000} required /></div>
+        <input className="hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <p className="form-status" role="status" aria-live="polite">{status}</p>
-        <div className="form-actions"><button className="button" type="submit">Send message</button><p className="form-note">Opens your email app with this message filled in. Nothing is sent from this site.</p></div>
+        <div className="form-actions"><button className="button" type="submit" disabled={sending}>Send message</button><p className="form-note">Goes straight to my inbox. I’ll reply to the email you give.</p></div>
       </form>
     </section>
   );
