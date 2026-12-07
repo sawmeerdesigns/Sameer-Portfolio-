@@ -18,8 +18,8 @@ export default defineConfig({
     presentationTool({
       resolve,
       previewUrl: {
-        // Change to the real site URL when the site is deployed.
-        initial: 'http://localhost:3000',
+        // Deploy with SANITY_STUDIO_PREVIEW_URL=https://sameeracharya.com.np so the hosted Studio previews the live site.
+        initial: process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:3000',
         previewMode: {enable: '/api/draft-mode/enable'},
       },
     }),
