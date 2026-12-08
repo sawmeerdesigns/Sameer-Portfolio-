@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="section-label">404</p>
       <h1>This page doesn’t exist</h1>
       <p>It may have moved or been renamed.</p>
-      <Link className="button" href="/#work">Back to selected work</Link>
+      <Link className="button" href="/">Back to home</Link>
     </section>
   );
 }

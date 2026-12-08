@@ -54,7 +54,6 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
         <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
           <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenu(false)}><Icon name="x" /></button>
-          <Link href="/#work">Works</Link>
           <Link href="/#services">What I do</Link>
           <Link href="/#builds">Builds</Link>
           {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /></a>}

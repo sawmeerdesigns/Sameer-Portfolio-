@@ -3,36 +3,38 @@ import { expect, test } from '@playwright/test';
 
 const EMAIL = 'sawmeeracharya@gmail.com';
 
-// Case studies come from Sanity, so read them off the homepage instead of hard-coding them.
-const homepageStudies = async (page: import('@playwright/test').Page) => {
+// Builds come from Sanity, so read the ones with a write-up off the homepage instead of hard-coding them.
+const homepageBuilds = async (page: import('@playwright/test').Page) => {
   await page.goto('/');
-  const cards = page.locator('#work .project');
-  return Promise.all((await cards.all()).map(async (card) => ({
-    href: (await card.locator('a').getAttribute('href'))!,
-    title: (await card.locator('.project-name').textContent())!,
+  const links = page.locator('#builds .card-link');
+  return Promise.all((await links.all()).map(async (a) => ({
+    href: (await a.getAttribute('href'))!,
+    title: (await a.textContent())!,
   })));
 };
 
-test('homepage cards open every case study, and each links to the next', async ({ page }) => {
-  const studies = await homepageStudies(page);
-  expect(studies.length).toBeGreaterThan(0);
-  for (const [i, s] of studies.entries()) {
+test('clicking anywhere on a build card opens its write-up; its own links stay separate', async ({ page }) => {
+  const builds = await homepageBuilds(page);
+  expect(builds.length).toBeGreaterThan(0);
+  for (const b of builds) {
     await page.goto('/');
-    await page.locator(`#work a[href="${s.href}"]`).click();
-    await expect(page).toHaveURL(s.href);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(s.title);
-    await expect(page).toHaveTitle(`${s.title} · Sameer Acharya`);
-    await expect(page.locator('.cs-hero .section-label')).toHaveText(`Case study ${String(i + 1).padStart(2, '0')} / ${String(studies.length).padStart(2, '0')}`);
-    if (studies.length > 1) {
-      await expect(page.locator('.cs-next a')).toHaveAttribute('href', studies[(i + 1) % studies.length].href);
+    const card = page.locator('.code-project', { has: page.locator(`a[href="${b.href}"]`) });
+    const repo = card.getByRole('link', { name: /Repository/ });
+    await card.scrollIntoViewIfNeeded();
+    if (await repo.count()) {
+      const box = (await repo.boundingBox())!;
+      expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a')?.textContent, [box.x + 4, box.y + box.height / 2])).toContain('Repository');
     }
-    await expect(page.locator('#contact:visible')).toBeVisible();
+    const box = (await card.boundingBox())!;
+    await page.mouse.click(box.x + box.width - 16, box.y + box.height / 2);
+    await expect(page).toHaveURL(b.href);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(b.title);
   }
 });
 
-test('unknown case study shows the not-found page', async ({ page }) => {
+test('unknown build shows the not-found page', async ({ page }) => {
   // Cache Components streams the shell first, so the status stays 200; Next adds noindex instead.
-  await page.goto('/work/does-not-exist');
+  await page.goto('/builds/does-not-exist');
   await expect(page.getByRole('heading', { name: 'This page doesn’t exist' })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
 });
@@ -91,7 +93,7 @@ test.describe('mobile menu', () => {
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(menu.getByRole('link', { name: 'Works' })).toBeFocused();
+    await expect(menu.getByRole('link', { name: 'What I do' })).toBeFocused();
     await expect(page.locator('html')).toHaveClass(/menu-open/);
 
     await page.keyboard.press('Escape');
@@ -110,23 +112,23 @@ test.describe('mobile menu', () => {
 });
 
 test('sitemap, robots and share images are served', async ({ page, request }) => {
-  const studies = await homepageStudies(page);
+  const builds = await homepageBuilds(page);
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const s of studies) expect(sitemap).toContain(s.href);
+  for (const b of builds) expect(sitemap).toContain(b.href);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
-  for (const path of ['/opengraph-image', `${studies[0].href}/opengraph-image`]) {
+  for (const path of ['/opengraph-image']) {
     const res = await request.get(path);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toBe('image/png');
   }
 });
 
-test('no axe violations on home, a case study and the 404, in both themes', async ({ page }) => {
-  const [study] = await homepageStudies(page);
+test('no axe violations on home, a build write-up and the 404, in both themes', async ({ page }) => {
+  const [build] = await homepageBuilds(page);
   for (const theme of ['dark', 'light']) {
     // Set the saved theme before load, as a returning visitor would, so no colour transition is mid-way.
     await page.evaluate((t) => localStorage.setItem('theme', t), theme);
-    for (const path of ['/', study.href, '/work/does-not-exist']) {
+    for (const path of ['/', build.href, '/builds/does-not-exist']) {
       await page.goto(path);
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(violations.map((v) => `${theme} ${path}: ${v.id} (${v.nodes.length})`)).toEqual([]);
@@ -144,7 +146,9 @@ test('keyboard reaches every link and button on the homepage, with a visible foc
     const focus = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
-      return { key: el.outerHTML.slice(0, 120), outline: getComputedStyle(el).outlineStyle };
+      // A link that covers its card draws the ring on its ::after overlay.
+      const ring = [getComputedStyle(el).outlineStyle, getComputedStyle(el, '::after').outlineStyle].find((o) => o !== 'none') ?? 'none';
+      return { key: el.outerHTML.slice(0, 120), outline: ring };
     });
     if (!focus) continue;
     expect(focus.outline, focus.key).not.toBe('none');
@@ -156,8 +160,8 @@ test('keyboard reaches every link and button on the homepage, with a visible foc
 test('security headers are sent, and the CSP blocks nothing the site uses', async ({ page, request }) => {
   const blocked: string[] = [];
   page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) blocked.push(m.text()); });
-  const [study] = await homepageStudies(page);
-  await page.goto(study.href);
+  const [build] = await homepageBuilds(page);
+  await page.goto(build.href);
   await page.waitForTimeout(1500); // give <SanityLive /> time to connect
   expect(blocked).toEqual([]);
   const headers = (await request.get('/')).headers();

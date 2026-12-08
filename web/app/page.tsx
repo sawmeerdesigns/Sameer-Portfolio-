@@ -4,7 +4,6 @@ import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon, NewTab } from '@/components/Icon';
-import { Cover } from '@/components/Cover';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
@@ -49,30 +48,9 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         </div>
       </section>
 
-      <section className="wrap section" id="work">
-        <div className="section-head">
-          <div><p className="section-label">01 / Selected work</p><h2 className="section-title">A few things I’ve shaped</h2></div>
-          <p className="section-note">Product explorations and interface systems</p>
-        </div>
-        <div className="work-grid">
-          {home.selectedWork?.filter((s) => s?.slug).map((s, i) => (
-            // Rows alternate wide, narrow, narrow, wide…
-            <article key={s._id} className={i % 3 === 0 ? 'project project-wide' : 'project'}>
-              <Link href={`/work/${s.slug}`} aria-label={`Read the ${s.title} case study`}>
-                <div className="project-art" aria-hidden="true"><Cover illustration={s.illustration} coverImage={s.coverImage} width={1200} /></div>
-                <div className="project-meta">
-                  <div><div className="project-name">{s.title}</div><div className="project-type">{s.disciplines?.join(' · ')}</div></div>
-                  <span className="project-year">{s.year}</span>
-                </div>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="wrap section" id="process">
         <div className="section-head">
-          <div><p className="section-label">02 / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
+          <div><p className="section-label">01 / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
           <p className="section-note">A process shaped around the problem</p>
         </div>
         <div className="process-grid">
@@ -83,7 +61,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
       </section>
 
       <section className="wrap section" id="services">
-        <div className="section-head"><div><p className="section-label">03 / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
+        <div className="section-head"><div><p className="section-label">02 / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
         <div className="services">
           {home.services?.map((x) => <div key={x._key} className="service"><span>{x.title}</span><span>{x.description}</span></div>)}
         </div>
@@ -91,7 +69,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
 
       <section className="wrap section" id="builds">
         <div className="section-head">
-          <div><p className="section-label">04 / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
+          <div><p className="section-label">03 / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
           <p className="section-note">Builds I designed and wrote, open on GitHub</p>
         </div>
         <div className="code-grid">
@@ -103,7 +81,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
               ) : (
                 <div className="heat" aria-hidden="true">{[...HEAT].map((l, i) => <i key={i} className={`l${l}`} />)}</div>
               )}
-              <h3>{b.title}</h3>
+              <h3>{b.slug ? <Link className="card-link" href={`/builds/${b.slug}`}>{b.title}</Link> : b.title}</h3>
               <p>{b.summary}</p>
               {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
               <div className="code-links">
@@ -122,7 +100,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
 
       <section className="section" aria-labelledby="details-title">
         <div className="wrap section-head">
-          <div><p className="section-label">05 / In the details</p><h2 className="section-title" id="details-title">A few things in progress</h2></div>
+          <div><p className="section-label">04 / In the details</p><h2 className="section-title" id="details-title">A few things in progress</h2></div>
           <p className="section-note">Interfaces, systems and small moments of craft</p>
         </div>
         <div className="showcase" role="region" tabIndex={0} aria-label="UI details, scrolls sideways">
@@ -163,7 +141,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         <div className="wrap showcase-caption mono"><span>Selected UI details, 2025–26</span><span>Scroll sideways</span></div>
       </section>
 
-      <Contact label="06 / Contact" />
+      <Contact label="05 / Contact" />
     </>
   );
 }

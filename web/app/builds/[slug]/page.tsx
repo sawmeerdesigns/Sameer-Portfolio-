@@ -63,7 +63,7 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
   return (
     <>
       <section className="wrap cs-hero">
-        <Link className="cs-back" href="/#code"><Icon name="back" />Builds</Link>
+        <Link className="cs-back" href="/#builds"><Icon name="back" />Builds</Link>
         <h1>{b.title}</h1>
         <p className="cs-summary">{b.summary}</p>
         <dl className="cs-meta">{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
