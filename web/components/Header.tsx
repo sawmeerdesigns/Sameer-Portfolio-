@@ -54,14 +54,16 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
         <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
           <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenu(false)}><Icon name="x" /></button>
-          <Link href="/#services">What I do</Link>
-          <Link href="/#builds">Builds</Link>
-          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /></a>}
+          <Link href="/#services">What I do<Icon name="right" /></Link>
+          <Link href="/#builds">Builds<Icon name="right" /></Link>
+          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /><Icon name="arrow" /></a>}
         </nav>
         <div className="header-tools">
           {availability && <span className="availability mono">{availability}</span>}
           <button className="theme-toggle" type="button" aria-pressed={theme === 'light'} onClick={toggleTheme}>
-            {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            {/* Small screens show only the icon; the label stays as the button's name */}
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} />
+            <span className="theme-label">{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
           </button>
           <button className="menu-toggle" type="button" aria-controls="site-menu" aria-expanded={open} aria-label="Open menu"
             ref={toggleRef} onClick={() => setMenu(true)}><Icon name="menu" /></button>
