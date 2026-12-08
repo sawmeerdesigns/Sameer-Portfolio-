@@ -13,6 +13,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   processSteps[]{ _key, title, description },
   services[]{ _key, title, description },
   "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },
+  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,
   showcase[]{ _key, asset, hotspot, crop, alt, caption }
 }`);
 

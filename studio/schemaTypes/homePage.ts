@@ -37,6 +37,10 @@ export const homePage = defineType({
       of: [defineArrayMember({type: 'reference', to: [{type: 'codingProject'}]})],
       validation: (rule) => rule.unique(),
     }),
+    defineField({name: 'showcaseLabel', title: 'Designs strip: label', type: 'string', description: 'Small label above the heading, e.g. Designed by me', initialValue: 'Designed by me'}),
+    defineField({name: 'showcaseTitle', title: 'Designs strip: heading', type: 'string', initialValue: 'A few things I designed'}),
+    defineField({name: 'showcaseNote', title: 'Designs strip: note', type: 'string', description: 'Short line beside the heading'}),
+    defineField({name: 'showcaseCaption', title: 'Designs strip: caption', type: 'string', description: 'Small line under the strip, e.g. Selected UI details, 2025–26'}),
     defineField({
       name: 'showcase',
       title: 'In the details',

@@ -181,6 +181,10 @@ export type HomePage = {
       _key: string;
     } & CodingProjectReference
   >;
+  showcaseLabel?: string;
+  showcaseTitle?: string;
+  showcaseNote?: string;
+  showcaseCaption?: string;
   showcase?: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -360,7 +364,7 @@ export type SETTINGS_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
+// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
 export type HOME_QUERY_RESULT =
   | {
       heroEyebrow: null;
@@ -370,6 +374,10 @@ export type HOME_QUERY_RESULT =
       processSteps: null;
       services: null;
       builds: null;
+      showcaseLabel: null;
+      showcaseTitle: null;
+      showcaseNote: null;
+      showcaseCaption: null;
       showcase: null;
     }
   | {
@@ -399,6 +407,10 @@ export type HOME_QUERY_RESULT =
         repositoryUrl: string | null;
         liveUrl: string | null;
       }> | null;
+      showcaseLabel: string | null;
+      showcaseTitle: string | null;
+      showcaseNote: string | null;
+      showcaseCaption: string | null;
       showcase: Array<{
         _key: string;
         asset: SanityImageAssetReference | null;
@@ -456,7 +468,7 @@ export type BUILD_META_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
     '*[_type == "codingProject" && slug.current == $slug][0]{\n  title, summary, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
     '*[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;
     '*[_type == "codingProject" && slug.current == $slug][0]{ title, summary }': BUILD_META_QUERY_RESULT;
