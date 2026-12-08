@@ -86,9 +86,9 @@ test('contact form flags empty and invalid fields', async ({ page }) => {
 test.describe('mobile menu', () => {
   test.beforeEach(({ isMobile }) => test.skip(!isMobile, 'the menu button only shows on small screens'));
 
-  test('opens from the right, closes with Escape, close button and links', async ({ page }) => {
+  test('opens with the bar still showing; closes with Escape, the same button and links', async ({ page }) => {
     await page.goto('/');
-    const toggle = page.getByRole('button', { name: 'Open menu' });
+    const toggle = page.locator('.menu-toggle');
     const menu = page.locator('#site-menu');
 
     await toggle.click();
@@ -101,13 +101,25 @@ test.describe('mobile menu', () => {
     await expect(toggle).toBeFocused();
 
     await toggle.click();
-    await page.getByRole('button', { name: 'Close menu' }).click();
+    await expect(page.locator('.brand')).toBeVisible();
+    await expect(toggle).toHaveAccessibleName('Close menu');
+    await toggle.click();
     await expect(menu).toBeHidden();
+    await expect(toggle).toHaveAccessibleName('Open menu');
 
     await toggle.click();
     await menu.getByRole('link', { name: 'Builds' }).click();
     await expect(page).toHaveURL(/#builds$/);
     await expect(page.locator('html')).not.toHaveClass(/menu-open/);
+  });
+
+  test('the bar moves to the bottom after scrolling', async ({ page }) => {
+    await page.goto('/');
+    const bar = page.locator('.site-header');
+    expect((await bar.boundingBox())!.y).toBe(0);
+    await page.mouse.wheel(0, 800);
+    await expect(page.locator('html')).toHaveClass(/nav-bottom/);
+    await expect.poll(async () => { const b = (await bar.boundingBox())!; return Math.round(b.y + b.height); }).toBe(page.viewportSize()!.height);
   });
 });
 

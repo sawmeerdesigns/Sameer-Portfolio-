@@ -17,6 +17,7 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
   const [open, setOpen] = useState(false);
   const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
   const menuRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   const setMenu = (next: boolean, refocus = true) => {
@@ -25,12 +26,20 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
     if (refocus) (next ? menuRef.current?.querySelector('a') : toggleRef.current)?.focus({ preventScroll: true });
   };
 
+  // Small screens: once the visitor scrolls past the hero, the bar moves to the bottom, within thumb reach (CSS decides when it applies).
+  useEffect(() => {
+    const onScroll = () => document.documentElement.classList.toggle('nav-bottom', scrollY > 160);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return setMenu(false);
-      // Keep Tab inside the open menu panel.
-      const items = menuRef.current?.querySelectorAll<HTMLElement>('a, button');
+      // Keep Tab inside the header while the menu is open: the bar and the menu panel.
+      const items = headerRef.current?.querySelectorAll<HTMLElement>('a, button');
       if (e.key !== 'Tab' || !items?.length || getComputedStyle(menuRef.current!).position !== 'fixed') return;
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -48,12 +57,11 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
   };
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="wrap nav">
         <Link className="brand" href="/">Sameer Acharya <span>Product designer</span></Link>
         <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
-          <button className="menu-close" type="button" aria-label="Close menu" onClick={() => setMenu(false)}><Icon name="x" /></button>
           <Link href="/#services">What I do<Icon name="right" /></Link>
           <Link href="/#builds">Builds<Icon name="right" /></Link>
           {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /><Icon name="arrow" /></a>}
@@ -65,11 +73,10 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
             <Icon name={theme === 'light' ? 'moon' : 'sun'} />
             <span className="theme-label">{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
           </button>
-          <button className="menu-toggle" type="button" aria-controls="site-menu" aria-expanded={open} aria-label="Open menu"
-            ref={toggleRef} onClick={() => setMenu(true)}><Icon name="menu" /></button>
+          <button className="menu-toggle" type="button" aria-controls="site-menu" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}
+            ref={toggleRef} onClick={() => setMenu(!open)}><Icon name={open ? 'x' : 'menu'} /></button>
         </div>
       </div>
-      <div className="menu-backdrop" hidden={!open} onClick={() => setMenu(false)} />
     </header>
   );
 }

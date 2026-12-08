@@ -65,9 +65,9 @@ h1, h2, h3, p { margin: 0 }
 .nav-links a { white-space: nowrap; transition: color .15s var(--ease) }
 .nav-links a > .icon, .theme-toggle .icon { display: none }
 .nav-links a:hover, .text-link:hover, .footer a:hover { color: var(--text) }
-.menu-toggle, .menu-close { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; transition: background-color .15s var(--ease) }
-.menu-toggle:hover, .menu-close:hover { background: var(--surface) }
-.menu-toggle .icon, .menu-close .icon { width: 20px; height: 20px }
+.menu-toggle { display: none; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; transition: background-color .15s var(--ease) }
+.menu-toggle:hover { background: var(--surface) }
+.menu-toggle .icon { width: 20px; height: 20px }
 .header-tools { display: flex; align-items: center; gap: 16px }
 .availability { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2) }
 .theme-toggle { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; color: var(--text-2); font-size: 14px; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease) }
@@ -207,22 +207,26 @@ h1, h2, h3, p { margin: 0 }
 
 /* Responsive */
 @media (max-width: 900px) {
-  /* Hamburger: the links move into a panel that slides in from the right */
-  .menu-toggle { display: inline-grid }
-  /* Full-screen menu: large links with an arrow, divided by hairlines */
-  .nav-links { position: fixed; z-index: 20; inset: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 104px 16px 24px; overflow-y: auto; background: var(--bg); font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--text); transform: translateX(100%); visibility: hidden; transition: transform .25s var(--ease), visibility 0s linear .25s }
+  /* Bar: fixed at the top, then at the bottom once scrolled (html.nav-bottom), within thumb reach */
+  body { padding: 72px 0 72px }
+  .site-header { position: fixed; inset: 0 0 auto; border-bottom: 1px solid var(--line) }
+  .nav { border-bottom: 0 }
+  .nav-bottom .site-header { inset: auto 0 0; border-bottom: 0; border-top: 1px solid var(--line); animation: bar-in .25s var(--ease) }
+  @keyframes bar-in { from { transform: translateY(100%) } }
+  .menu-toggle { display: inline-grid; width: 48px; height: 48px; margin-right: -8px }
+  .menu-toggle .icon { width: 28px; height: 28px }
+  /* Menu: fills the screen apart from the bar, links stacked at the bottom near the thumb */
+  .nav-links { position: fixed; inset: 73px 0 0; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; padding: 24px 16px 32px; overflow-y: auto; background: var(--bg); font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--text); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s linear .2s }
+  .nav-bottom .nav-links { inset: 0 0 73px }
   .nav-links a { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line) }
+  .nav-links a:last-child { border-bottom: 0 }
   .nav-links a .icon { width: 28px; height: 28px; color: var(--text-2) }
   .nav-links a:hover .icon { color: var(--accent-text) }
-  .menu-close { display: inline-grid; position: absolute; top: 12px; right: 12px; width: 48px; height: 48px }
-  .menu-close .icon { width: 28px; height: 28px }
   .nav-links a > .icon, .theme-toggle .icon { display: block }
-  .menu-toggle .icon { width: 24px; height: 24px }
   /* Theme switch becomes an icon button */
   .theme-toggle { width: 40px; min-height: 40px; padding: 0; display: inline-grid; place-items: center }
   .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-  .menu-open .nav-links { transform: none; visibility: visible; transition: transform .25s var(--ease), visibility 0s }
-  .menu-backdrop { position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, .4) }
+  .menu-open .nav-links { opacity: 1; visibility: visible; transition: opacity .2s var(--ease), visibility 0s }
   .menu-open body { overflow: hidden }
   .contact { grid-template-columns: 1fr; gap: 48px }
 }
@@ -290,6 +294,7 @@ h1, h2, h3, p { margin: 0 }
   }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  .nav-bottom .site-header { animation: none }
   /* No loop: one set of tiles that scrolls sideways */
   .showcase { overflow-x: auto; scrollbar-width: none; mask-image: none; padding-inline: max(32px, calc((100% - var(--max)) / 2)) }
   .showcase-track { animation: none }
@@ -303,8 +308,8 @@ h1, h2, h3, p { margin: 0 }
 
 /* Touch screens: grow small controls' hit area to about 44px without changing how anything looks. */
 @media (pointer: coarse) {
-  .socials a, .footer-links > a, .text-link, .cs-back, .theme-toggle, .menu-toggle, .menu-close { position: relative }
-  .socials a::after, .menu-toggle::after, .menu-close::after { content: ""; position: absolute; inset: -4px }
+  .socials a, .footer-links > a, .text-link, .cs-back, .theme-toggle { position: relative }
+  .socials a::after { content: ""; position: absolute; inset: -4px }
   .theme-toggle::after { content: ""; position: absolute; inset: -6px -2px }
   .footer-links > a::after, .text-link::after, .cs-back::after { content: ""; position: absolute; inset: -12px -4px }
 }
