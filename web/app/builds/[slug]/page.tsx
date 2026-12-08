@@ -31,6 +31,16 @@ export async function generateMetadata({ params }: PageProps<'/builds/[slug]'>):
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
+// The story is plain text: blank lines split blocks, "## " starts a heading, lines starting "- " form a list.
+function Story({ text }: { text: string }) {
+  return text.split(/\n\s*\n/).map((block, i) => {
+    if (block.startsWith('## ')) return <h2 key={i}>{block.slice(3).trim()}</h2>;
+    const lines = block.split('\n');
+    if (lines.every((l) => l.startsWith('- '))) return <ul key={i}>{lines.map((l) => <li key={l}>{l.slice(2)}</li>)}</ul>;
+    return <p key={i}>{block}</p>;
+  });
+}
+
 export default function Build({ params }: PageProps<'/builds/[slug]'>) {
   return <Suspense fallback={<Loading />}><BuildRoute params={params} /></Suspense>;
 }
@@ -74,8 +84,8 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
         )}
         {b.story && (
           <section>
-            <h2>Why I built it</h2>
-            {b.story.split(/\n\s*\n/).map((p) => <p key={p}>{p}</p>)}
+            {!b.story.trimStart().startsWith('## ') && <h2>Why I built it</h2>}
+            <Story text={b.story} />
           </section>
         )}
         {shots.length > 0 && (

@@ -49,7 +49,7 @@ export const codingProject = defineType({
       title: 'Why I built it',
       type: 'text',
       rows: 10,
-      description: 'The write-up. Separate paragraphs with a blank line',
+      description: 'The write-up. Separate blocks with a blank line. Start a line with "## " for a section heading and "- " for a bullet',
     }),
     defineField({
       name: 'demoVideo',
