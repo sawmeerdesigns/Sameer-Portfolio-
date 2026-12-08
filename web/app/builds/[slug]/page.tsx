@@ -66,13 +66,13 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
         <Link className="cs-back" href="/#builds"><Icon name="back" />Builds</Link>
         <h1>{b.title}</h1>
         <p className="cs-summary">{b.summary}</p>
-        <dl className="cs-meta">{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {(b.liveUrl || b.repositoryUrl) && (
           <div className="code-links">
             {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo</a>}
             {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository</a>}
           </div>
         )}
+        <dl className="cs-meta">{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
       <article className="wrap build-post">
         {b.video?.url && (

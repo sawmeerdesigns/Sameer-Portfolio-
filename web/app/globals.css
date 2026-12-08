@@ -247,7 +247,7 @@ h1, h2, h3, p { margin: 0 }
 .cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line) }
 .cs-meta dt { font: 13px var(--mono); color: var(--muted) }
 .cs-meta dd { margin: 8px 0 0; font-size: 15px }
-.cs-hero .code-links { margin-top: 32px }
+.cs-hero .code-links { margin-top: 24px }
 .build-post { max-width: 760px; padding: 16px 0 64px; font-size: 17px; line-height: 1.7; color: var(--text-2) }
 .build-post section { padding-top: 48px }
 .build-post h2 { font-size: 24px; font-weight: 500; line-height: 1.3; color: var(--text); margin: 0 0 16px }
