@@ -33,7 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: '#121110' };
+// viewportFit cover exposes the iPhone home-indicator inset, which the bottom bar pads for.
+export const viewport: Viewport = { themeColor: '#121110', viewportFit: 'cover' };
 
 // Apply the saved theme before first paint to avoid a flash.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;if(t==="light")document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#faf9f7")}}catch(e){}`;
