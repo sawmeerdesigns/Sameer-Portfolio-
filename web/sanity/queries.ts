@@ -12,7 +12,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   heroEyebrow, heroHeadline, heroHighlight, heroIntro,
   processSteps[]{ _key, title, description },
   services[]{ _key, title, description },
-  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, roles, repositoryUrl, liveUrl },
+  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },
   showcase[]{ _key, asset, hotspot, crop, alt, caption }
 }`);
 

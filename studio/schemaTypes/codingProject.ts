@@ -29,7 +29,7 @@ export const codingProject = defineType({
       name: 'roles',
       title: 'User roles',
       type: 'array',
-      description: 'Optional. Roles the product serves, shown as chips. Without them, a contribution graph illustration is shown.',
+      description: 'Optional. Roles the product serves. Not shown on the site at the moment.',
       of: [defineArrayMember({type: 'string'})],
       validation: (rule) => rule.unique(),
     }),

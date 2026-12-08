@@ -9,9 +9,6 @@ import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 import { urlFor } from '@/sanity/image';
 
-// Illustrative heatmap levels (0–4), 26 weeks × 7 days. Not live data.
-const HEAT = '00201001010013002411403000020120100021011022011320401201022130211134120224301201000200130113230103400001100101421120323211020000000000031000003411000030041010143200021200243222010000';
-
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 
@@ -76,16 +73,10 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           {home.builds?.map((b) => (
             <article key={b._id} className="code-project">
               <div className="code-top mono"><span>{b.status} · {b.year}</span>{b.language && <span>{b.language}</span>}</div>
-              {b.roles?.length ? (
-                <div className="roles" role="group" aria-label="Roles in the product">{b.roles.map((r) => <span key={r}>{r}</span>)}</div>
-              ) : (
-                <div className="heat" aria-hidden="true">{[...HEAT].map((l, i) => <i key={i} className={`l${l}`} />)}</div>
-              )}
               <h3>{b.slug ? <Link className="card-link" href={`/builds/${b.slug}`}>{b.title}</Link> : b.title}</h3>
               <p>{b.summary}</p>
               {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
               <div className="code-links">
-                {b.slug && <Link className="text-link" href={`/builds/${b.slug}`}>Read the story</Link>}
                 {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo<NewTab /></a>}
                 {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository<NewTab /></a>}
               </div>

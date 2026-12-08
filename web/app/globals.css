@@ -119,14 +119,10 @@ h1, h2, h3, p { margin: 0 }
 .code-project .card-link:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: 2px }
 .code-links a { position: relative; z-index: 1 }
 .code-top { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted) }
-.heat { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: 32px; height: 96px }
-.heat i { border-radius: 2px; background: var(--surface) }
-.heat .l1 { background: #57400f } .heat .l2 { background: #9a7628 } .heat .l3 { background: #c9a24b } .heat .l4 { background: #f1cc70 }
-[data-theme="light"] .heat .l1 { background: #f8e0a0 } [data-theme="light"] .heat .l2 { background: #e4b64e } [data-theme="light"] .heat .l3 { background: #b68f39 } [data-theme="light"] .heat .l4 { background: #765a1b }
-.roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; min-height: 96px; align-content: flex-start }
-.roles span { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--surface); font-size: 13px; color: var(--text-2) }
 .code-links { display: flex; gap: 24px; margin-top: 16px }
 .code-project h3 { font-size: 20px; font-weight: 500; margin: 32px 0 8px }
+/* Summary grows so stack and links line up at the bottom of each card */
+.code-project p { flex: 1 }
 .code-project p { font-size: 15px; color: var(--text-2); margin-bottom: 24px }
 .stack { margin-top: auto; font-size: 12px; color: var(--muted) }
 .code-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px }
