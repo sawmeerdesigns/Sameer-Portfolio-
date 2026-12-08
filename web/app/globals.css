@@ -208,10 +208,10 @@ h1, h2, h3, p { margin: 0 }
 /* Responsive */
 @media (max-width: 900px) {
   /* Bar: fixed at the top, then at the bottom once scrolled (html.nav-bottom), within thumb reach.
-     Bottom-nav spec: 56px tall, 24px icons in 48px targets (4px inset), 4px between targets */
-  html { scroll-padding-top: 56px }
-  body { padding: 56px 0 calc(56px + env(safe-area-inset-bottom)) }
-  .nav { height: 56px }
+     80px tall, 24px icons in 48px targets, 4px between targets */
+  html { scroll-padding-top: 80px }
+  body { padding: 80px 0 calc(80px + env(safe-area-inset-bottom)) }
+  .nav { height: 80px }
   .header-tools { gap: 4px; margin-right: -4px }
   .site-header { position: fixed; inset: 0 0 auto; border-bottom: 1px solid var(--line) }
   .nav { border-bottom: 0 }
@@ -220,8 +220,8 @@ h1, h2, h3, p { margin: 0 }
   .menu-toggle { display: inline-grid; width: 48px; height: 48px }
   .menu-toggle .icon, .theme-toggle .icon { width: 24px; height: 24px }
   /* Menu: fills the screen apart from the bar, links stacked at the bottom near the thumb */
-  .nav-links { position: fixed; inset: 57px 0 0; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; padding: 24px 16px 32px; overflow-y: auto; background: var(--bg); font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--text); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s linear .2s }
-  .nav-bottom .nav-links { inset: 0 0 calc(57px + env(safe-area-inset-bottom)) }
+  .nav-links { position: fixed; inset: 81px 0 0; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; padding: 24px 16px 32px; overflow-y: auto; background: var(--bg); font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--text); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility 0s linear .2s }
+  .nav-bottom .nav-links { inset: 0 0 calc(81px + env(safe-area-inset-bottom)) }
   .nav-links a { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line) }
   .nav-links a:last-child { border-bottom: 0 }
   .nav-links a .icon { width: 28px; height: 28px; color: var(--text-2) }
