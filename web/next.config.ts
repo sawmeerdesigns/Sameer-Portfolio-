@@ -37,6 +37,16 @@ const nextConfig: NextConfig = {
   cacheLife: { default: sanity },
   poweredByHeader: false,
   headers: async () => [{ source: '/(.*)', headers: securityHeaders }],
+  // One public hostname: the project's default vercel.app address sends visitors and crawlers to the
+  // real domain, keeping the path and query. Preview and dev URLs use other hostnames and are untouched.
+  redirects: async () => [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'sawmeeracharya.vercel.app' }],
+      destination: 'https://sameeracharya.com.np/:path*',
+      permanent: true,
+    },
+  ],
 };
 
 export default nextConfig;

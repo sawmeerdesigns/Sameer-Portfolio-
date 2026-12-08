@@ -3,7 +3,12 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 
 // Manrope as static TTFs (the image renderer can't read the site's woff2 files). OFL licensed.
-const font = (weight: 400 | 500) => readFile(join(process.cwd(), `assets/Manrope-${weight}.ttf`));
+// Cached so routes that prerender their image (builds) can read the files at build time.
+async function font(weight: 400 | 500) {
+  'use cache';
+  const b = await readFile(join(process.cwd(), `assets/Manrope-${weight}.ttf`));
+  return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+}
 
 export const ogSize = { width: 1200, height: 630 };
 

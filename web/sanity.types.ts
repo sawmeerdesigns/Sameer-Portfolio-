@@ -44,6 +44,7 @@ export type CodingProject = {
   title: string;
   slug?: Slug;
   summary: string;
+  seoDescription?: string;
   status: "Open source" | "Prototype" | "Experiment" | "Archived";
   year: string;
   language?: string;
@@ -340,7 +341,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/sanity/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription}
+// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription,  _updatedAt}
 export type SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
@@ -348,6 +349,15 @@ export type SETTINGS_QUERY_RESULT =
       resumeUrl: null;
       socialLinks: null;
       seoDescription: null;
+      _updatedAt: string;
+    }
+  | {
+      contactEmail: null;
+      availability: null;
+      resumeUrl: null;
+      socialLinks: null;
+      seoDescription: string | null;
+      _updatedAt: string;
     }
   | {
       contactEmail: string;
@@ -359,12 +369,13 @@ export type SETTINGS_QUERY_RESULT =
         url: string;
       }> | null;
       seoDescription: string | null;
+      _updatedAt: string;
     }
   | null;
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,  showcase[]{ _key, asset, hotspot, crop, alt, caption }}
+// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,  showcase[]{ _key, asset, hotspot, crop, alt, caption },  _updatedAt}
 export type HOME_QUERY_RESULT =
   | {
       heroEyebrow: null;
@@ -379,6 +390,7 @@ export type HOME_QUERY_RESULT =
       showcaseNote: null;
       showcaseCaption: null;
       showcase: null;
+      _updatedAt: string;
     }
   | {
       heroEyebrow: string | null;
@@ -419,15 +431,17 @@ export type HOME_QUERY_RESULT =
         alt: string;
         caption: string | null;
       }> | null;
+      _updatedAt: string;
     }
   | null;
 
 // Source: ../web/sanity/queries.ts
 // Variable: BUILD_QUERY
-// Query: *[_type == "codingProject" && slug.current == $slug][0]{  title, summary, status, year, language, stack, repositoryUrl, liveUrl, story,  "video": demoVideo.asset->{ url, mimeType },  screenshots[]{ _key, asset, hotspot, crop, alt, caption }}
+// Query: *[_type == "codingProject" && slug.current == $slug][0]{  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,  "video": demoVideo.asset->{ url, mimeType, _createdAt },  screenshots[]{ _key, asset, hotspot, crop, alt, caption }}
 export type BUILD_QUERY_RESULT = {
   title: string;
   summary: string;
+  seoDescription: string | null;
   status: "Archived" | "Experiment" | "Open source" | "Prototype";
   year: string;
   language: string | null;
@@ -438,6 +452,7 @@ export type BUILD_QUERY_RESULT = {
   video: {
     url: string;
     mimeType: string;
+    _createdAt: string;
   } | null;
   screenshots: Array<{
     _key: string;
@@ -457,21 +472,88 @@ export type BUILD_SLUGS_QUERY_RESULT = Array<{
 }>;
 
 // Source: ../web/sanity/queries.ts
+// Variable: SITEMAP_QUERY
+// Query: {  "home": *[_id in ["homePage", "siteSettings"] || _id in *[_id == "homePage"][0].builds[]._ref]._updatedAt,  "builds": *[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current, _updatedAt }}
+export type SITEMAP_QUERY_RESULT = {
+  home: Array<string>;
+  builds: Array<{
+    slug: string;
+    _updatedAt: string;
+  }>;
+};
+
+// Source: ../web/sanity/queries.ts
 // Variable: BUILD_META_QUERY
-// Query: *[_type == "codingProject" && slug.current == $slug][0]{ title, summary }
+// Query: *[_type == "codingProject" && slug.current == $slug][0]{ title, summary, seoDescription, status, year }
 export type BUILD_META_QUERY_RESULT = {
   title: string;
   summary: string;
+  seoDescription: string | null;
+  status: "Archived" | "Experiment" | "Open source" | "Prototype";
+  year: string;
 } | null;
+
+// Source: ../web/sanity/queries.ts
+// Variable: LLMS_QUERY
+// Query: {  "settings": *[_id == "siteSettings"][0]{ seoDescription, contactEmail, socialLinks[]{ platform, url } },  "home": *[_id == "homePage"][0]{ heroEyebrow, heroIntro, services[]{ title, description },    "builds": builds[]->{ title, "slug": slug.current, summary, status, year, repositoryUrl, liveUrl } }}
+export type LLMS_QUERY_RESULT = {
+  settings:
+    | {
+        seoDescription: null;
+        contactEmail: null;
+        socialLinks: null;
+      }
+    | {
+        seoDescription: string | null;
+        contactEmail: null;
+        socialLinks: null;
+      }
+    | {
+        seoDescription: string | null;
+        contactEmail: string;
+        socialLinks: Array<{
+          platform: "Facebook" | "GitHub" | "Instagram" | "LinkedIn";
+          url: string;
+        }> | null;
+      }
+    | null;
+  home:
+    | {
+        heroEyebrow: null;
+        heroIntro: null;
+        services: null;
+        builds: null;
+      }
+    | {
+        heroEyebrow: string | null;
+        heroIntro: string;
+        services: Array<{
+          title: string;
+          description: string;
+        }> | null;
+        builds: Array<{
+          title: string;
+          slug: string | null;
+          summary: string;
+          status: "Archived" | "Experiment" | "Open source" | "Prototype";
+          year: string;
+          repositoryUrl: string | null;
+          liveUrl: string | null;
+        }> | null;
+      }
+    | null;
+};
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption }\n}': HOME_QUERY_RESULT;
-    '*[_type == "codingProject" && slug.current == $slug][0]{\n  title, summary, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption },\n  _updatedAt\n}': HOME_QUERY_RESULT;
+    '*[_type == "codingProject" && slug.current == $slug][0]{\n  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType, _createdAt },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
     '*[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;
-    '*[_type == "codingProject" && slug.current == $slug][0]{ title, summary }': BUILD_META_QUERY_RESULT;
+    '{\n  "home": *[_id in ["homePage", "siteSettings"] || _id in *[_id == "homePage"][0].builds[]._ref]._updatedAt,\n  "builds": *[_type == "codingProject" && defined(slug.current)]{ "slug": slug.current, _updatedAt }\n}': SITEMAP_QUERY_RESULT;
+    '*[_type == "codingProject" && slug.current == $slug][0]{ title, summary, seoDescription, status, year }': BUILD_META_QUERY_RESULT;
+    '{\n  "settings": *[_id == "siteSettings"][0]{ seoDescription, contactEmail, socialLinks[]{ platform, url } },\n  "home": *[_id == "homePage"][0]{ heroEyebrow, heroIntro, services[]{ title, description },\n    "builds": builds[]->{ title, "slug": slug.current, summary, status, year, repositoryUrl, liveUrl } }\n}': LLMS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -7,6 +7,8 @@ import type { LivePerspective } from 'next-sanity/live';
 import Loading from '@/app/loading';
 import { Contact } from '@/components/Contact';
 import { Icon } from '@/components/Icon';
+import { JsonLd } from '@/components/JsonLd';
+import { buildGraph } from '@/lib/schema';
 import { urlFor } from '@/sanity/image';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY } from '@/sanity/queries';
@@ -21,12 +23,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/builds/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const { data } = await cachedSanity({ query: BUILD_META_QUERY, params: { slug }, perspective: 'published', stega: false });
-  if (!data) return {};
+  // Unknown slug: 404 here, before the page streams, so the response status is a real 404 (not a 200 "soft 404").
+  if (!data) notFound();
+  // Search results show about 160 characters: the optional SEO description, else the summary.
+  const description = data.seoDescription ?? data.summary;
   return {
     title: data.title,
-    description: data.summary,
+    description,
     alternates: { canonical: `/builds/${slug}` },
-    openGraph: { type: 'article', siteName: 'Sameer Acharya', locale: 'en_US', title: data.title ?? undefined, description: data.summary ?? undefined },
+    openGraph: { type: 'article', siteName: 'Sameer Acharya', locale: 'en_US', title: data.title, description },
+    twitter: { card: 'summary_large_image', title: data.title, description },
   };
 }
 
@@ -71,11 +77,23 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
     (m): m is [string, string] => Boolean(m[1]),
   );
   const shots = b.screenshots?.filter((s) => s.asset) ?? [];
+  const graph = buildGraph({
+    slug,
+    title: b.title,
+    description: b.seoDescription ?? b.summary,
+    year: b.year,
+    language: b.language,
+    repositoryUrl: b.repositoryUrl,
+    liveUrl: b.liveUrl,
+    images: shots.map((s) => urlFor(s).width(1600).url()),
+    video: b.video?.url ? { url: b.video.url, mimeType: b.video.mimeType, uploadDate: b.video._createdAt } : null,
+  });
   // Without a demo video, the first screenshot takes its place at the top.
   const preview = b.video?.url ? null : shots.shift();
 
   return (
     <>
+      <JsonLd data={graph} />
       <section className="wrap cs-hero">
         <Link className="cs-back" href="/#builds"><Icon name="back" />Builds</Link>
         <h1>{b.title}</h1>
@@ -99,7 +117,8 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
         {preview && <Shot s={preview} eager />}
         {b.story && (
           <section>
-            {!b.story.trimStart().startsWith('## ') && <h2>Why I built it</h2>}
+            {/* A story without its own headings gets one; a story with headings may open with a lead paragraph. */}
+            {!/^## /m.test(b.story) && <h2>Why I built it</h2>}
             <Story text={b.story} />
           </section>
         )}

@@ -17,6 +17,14 @@ export const codingProject = defineType({
     }),
     defineField({name: 'summary', type: 'text', rows: 4, validation: (rule) => rule.required()}),
     defineField({
+      name: 'seoDescription',
+      title: 'SEO description',
+      type: 'text',
+      rows: 2,
+      description: 'Optional. Shorter text for search results and share previews (up to 160 characters). Without it, the summary is used',
+      validation: (rule) => rule.max(160),
+    }),
+    defineField({
       name: 'status',
       type: 'string',
       options: {list: ['Open source', 'Prototype', 'Experiment', 'Archived']},

@@ -4,6 +4,8 @@ import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Icon, NewTab } from '@/components/Icon';
+import { JsonLd } from '@/components/JsonLd';
+import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
@@ -65,8 +67,15 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           </div>
           </>;
 
+  const graph = homeGraph({
+    description: settings?.seoDescription,
+    socials: settings?.socialLinks ?? [],
+    expertise: (home.services ?? []).map((x) => x.title).filter((t): t is string => Boolean(t)),
+  });
+
   return (
     <>
+      <JsonLd data={graph} />
       <section className="wrap hero">
         {home.heroEyebrow && <p className="eyebrow">{home.heroEyebrow}</p>}
         <h1>{home.heroHeadline}{home.heroHighlight && <> <span>{home.heroHighlight}</span></>}</h1>

@@ -1,0 +1,111 @@
+import { PERSON, SITE_URL } from './site';
+
+// JSON-LD (schema.org) for the homepage and build pages. Entities link by @id, so the
+// person, the site and each build form one graph. Only facts shown on the site go in.
+export const ids = {
+  person: `${SITE_URL}/#person`,
+  website: `${SITE_URL}/#website`,
+  profile: `${SITE_URL}/#profilepage`,
+};
+
+type Social = { platform: string; url: string };
+
+export function homeGraph({ description, socials, expertise }: { description?: string | null; socials: Social[]; expertise: string[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': ids.person,
+        name: PERSON.name,
+        url: `${SITE_URL}/`,
+        jobTitle: PERSON.jobTitle,
+        ...(description && { description }),
+        worksFor: { '@type': 'Organization', name: PERSON.employer },
+        address: { '@type': 'PostalAddress', addressLocality: PERSON.locality, addressCountry: PERSON.country },
+        ...(expertise.length && { knowsAbout: expertise }),
+        ...(socials.length && { sameAs: socials.map((s) => s.url) }),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': ids.website,
+        name: PERSON.name,
+        url: `${SITE_URL}/`,
+        inLanguage: 'en',
+        publisher: { '@id': ids.person },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': ids.profile,
+        url: `${SITE_URL}/`,
+        name: `${PERSON.name}, product designer`,
+        ...(description && { description }),
+        inLanguage: 'en',
+        isPartOf: { '@id': ids.website },
+        mainEntity: { '@id': ids.person },
+        about: { '@id': ids.person },
+      },
+    ],
+  };
+}
+
+type Build = {
+  slug: string;
+  title: string;
+  description: string;
+  year?: string | null;
+  language?: string | null;
+  repositoryUrl?: string | null;
+  liveUrl?: string | null;
+  images: string[];
+  video?: { url: string; mimeType?: string | null; uploadDate?: string | null } | null;
+};
+
+export function buildGraph(b: Build) {
+  const url = `${SITE_URL}/builds/${b.slug}`;
+  const image = `${url}/opengraph-image/og`; // the id set in app/builds/[slug]/opengraph-image.tsx
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        // A source-code project when it has a public repository; otherwise a general creative work.
+        '@type': b.repositoryUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+        '@id': `${url}#build`,
+        name: b.title,
+        description: b.description,
+        url,
+        author: { '@id': ids.person },
+        creator: { '@id': ids.person },
+        ...(b.year && { dateCreated: b.year }),
+        ...(b.repositoryUrl && { codeRepository: b.repositoryUrl }),
+        ...(b.language && b.repositoryUrl && { programmingLanguage: b.language }),
+        // The running app the source builds (its live demo), not the same thing as the code, so not sameAs.
+        ...(b.liveUrl && { targetProduct: { '@type': 'SoftwareApplication', name: b.title, url: b.liveUrl } }),
+        image: [image, ...b.images],
+        isPartOf: { '@id': ids.website },
+        ...(b.video && { video: { '@id': `${url}#video` } }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Builds', item: `${SITE_URL}/#builds` },
+          { '@type': 'ListItem', position: 3, name: b.title, item: url },
+        ],
+      },
+      ...(b.video
+        ? [{
+            '@type': 'VideoObject',
+            '@id': `${url}#video`,
+            name: `${b.title} demo`,
+            description: `A demo of ${b.title}. ${b.description}`,
+            contentUrl: b.video.url,
+            ...(b.video.mimeType && { encodingFormat: b.video.mimeType }),
+            thumbnailUrl: image,
+            ...(b.video.uploadDate && { uploadDate: b.video.uploadDate }),
+            author: { '@id': ids.person },
+          }]
+        : []),
+    ],
+  };
+}

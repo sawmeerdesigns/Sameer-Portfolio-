@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope, Roboto_Mono } from 'next/font/google';
 import { draftMode } from 'next/headers';
+import { cacheLife } from 'next/cache';
 import { DraftBar } from '@/components/DraftBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -21,6 +22,13 @@ const getSettings = async () => {
     return null;
   }
 };
+
+// The year for the footer's copyright, in the server HTML so crawlers see it. Rechecked daily.
+async function currentYear() {
+  'use cache';
+  cacheLife('days');
+  return new Date().getFullYear();
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -43,6 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const settings = await getSettings();
   const socials = settings?.socialLinks ?? [];
   const { isEnabled: isDraft } = await draftMode();
+  const year = await currentYear();
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -53,7 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <IconSprite />
         <Header availability={settings?.availability} githubUrl={socials.find((s) => s.platform === 'GitHub')?.url} />
         <main id="top">{children}</main>
-        <Footer socials={socials} email={settings?.contactEmail ?? undefined} />
+        <Footer socials={socials} email={settings?.contactEmail ?? undefined} year={year} />
         <SanityLive includeDrafts={isDraft} />
         {isDraft && <DraftBar />}
       </body>

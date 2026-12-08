@@ -6,7 +6,7 @@ const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kathmandu', ho
 
 type Social = { _key: string; platform: string; url: string };
 
-export function Footer({ socials, email }: { socials: Social[]; email?: string }) {
+export function Footer({ socials, email, year }: { socials: Social[]; email?: string; year: number }) {
   const links = [
     ...socials.map((s) => ({ label: s.platform, href: s.url, icon: s.platform.toLowerCase() })),
     ...(email ? [{ label: 'Email', href: `mailto:${email}`, icon: 'mail' }] : []),
@@ -30,7 +30,7 @@ export function Footer({ socials, email }: { socials: Social[]; email?: string }
     <footer className="wrap footer">
       <span className="footer-left">
         <span className="local-time">Kathmandu<time dateTime={now?.toISOString()}>{now && format.format(now)}</time></span>
-        <span>© {now?.getFullYear()} Sameer Acharya</span>
+        <span>© {now?.getFullYear() ?? year} Sameer Acharya</span>
       </span>
       <div className="footer-links">
         <ul className="socials" aria-label="Social links">

@@ -128,11 +128,55 @@ test('sitemap, robots and share images are served', async ({ page, request }) =>
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const b of builds) expect(sitemap).toContain(b.href);
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
-  for (const path of ['/opengraph-image']) {
+  for (const path of ['/opengraph-image', ...builds.map((b) => `${b.href}/opengraph-image/og`)]) {
     const res = await request.get(path);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toBe('image/png');
   }
+  // lastmod comes from Sanity edit dates
+  expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}T/);
+  for (const path of ['/manifest.webmanifest', '/apple-icon.png']) expect((await request.get(path)).status()).toBe(200);
+});
+
+const jsonLd = async (page: import('@playwright/test').Page) =>
+  (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap((t) => JSON.parse(t)['@graph']);
+
+test('structured data: the homepage describes Sameer, builds link back to the same person', async ({ page }) => {
+  await page.goto('/');
+  const home = await jsonLd(page);
+  const person = home.find((n) => n['@type'] === 'Person');
+  expect(person).toMatchObject({ name: 'Sameer Acharya', jobTitle: 'Product Designer' });
+  expect(person.sameAs.length).toBeGreaterThan(0);
+  expect(home.find((n) => n['@type'] === 'ProfilePage').mainEntity['@id']).toBe(person['@id']);
+
+  const [build] = await homepageBuilds(page);
+  await page.goto(build.href);
+  const graph = await jsonLd(page);
+  const work = graph.find((n) => ['SoftwareSourceCode', 'CreativeWork'].includes(n['@type']));
+  expect(work.author['@id']).toBe(person['@id']);
+  expect(work.name).toBe(build.title);
+  expect(graph.some((n) => n['@type'] === 'BreadcrumbList')).toBe(true);
+  // A share image for every build page
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /opengraph-image/);
+});
+
+test('llms.txt summarises the site in plain Markdown', async ({ request }) => {
+  const res = await request.get('/llms.txt');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('text/plain');
+  const text = await res.text();
+  expect(text).toMatch(/^# Sameer Acharya/);
+  expect(text).toContain('/builds/');
+});
+
+test('the project\'s vercel.app address redirects to the real domain', async ({ request }) => {
+  const res = await request.get('/builds/x?y=1', { headers: { host: 'sawmeeracharya.vercel.app' }, maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()['location']).toBe('https://sameeracharya.com.np/builds/x?y=1');
+});
+
+test('crawlers get a real 404 for an unknown build', async ({ request }) => {
+  expect((await request.get('/builds/does-not-exist', { headers: { 'user-agent': 'Googlebot/2.1' } })).status()).toBe(404);
 });
 
 test('no axe violations on home, a build write-up and the 404, in both themes', async ({ page }) => {
