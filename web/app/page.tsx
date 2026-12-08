@@ -119,7 +119,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         </div>
         <div className="code-foot">
           <p>More experiments and source on GitHub</p>
-          {githubUrl && <a className="button" href={githubUrl} {...ext}>GitHub profile <Icon name="arrow" /><NewTab /></a>}
+          {githubUrl && <a className="button" href={`${githubUrl.replace(/\/$/, '')}?tab=repositories`} aria-label="View all repositories on GitHub (opens in a new tab)" {...ext}>View all <Icon name="arrow" /></a>}
         </div>
       </section>
 
