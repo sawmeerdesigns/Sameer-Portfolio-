@@ -13,7 +13,7 @@ const subscribe = (onChange: () => void) => {
 };
 const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
-export function Header({ availability, githubUrl }: { availability?: string | null; githubUrl?: string }) {
+export function Header({ availability, githubUrl, showServices = true, showBuilds = true }: { availability?: string | null; githubUrl?: string; showServices?: boolean; showBuilds?: boolean }) {
   const [open, setOpen] = useState(false);
   const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
   const menuRef = useRef<HTMLElement>(null);
@@ -62,8 +62,8 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
         <Link className="brand" href="/">Sameer Acharya <span>Product designer</span></Link>
         <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
-          <Link href="/#services">What I do<Icon name="right" /></Link>
-          <Link href="/#builds">Builds<Icon name="right" /></Link>
+          {showServices && <Link href="/#services">What I do<Icon name="right" /></Link>}
+          {showBuilds && <Link href="/#builds">Builds<Icon name="right" /></Link>}
           {githubUrl && <a href={githubUrl} {...externalLink}>GitHub<NewTab /><Icon name="arrow" /></a>}
         </nav>
         <div className="header-tools">

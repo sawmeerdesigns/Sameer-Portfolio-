@@ -21,10 +21,10 @@ async function llms() {
     `- Website: ${SITE_URL}/`,
     '',
   ];
-  if (home?.services?.length) {
+  if (home?.showServices !== false && home?.services?.length) {
     lines.push('## What I do', '', ...home.services.map((s) => `- ${s.title}${s.description ? `: ${s.description}` : ''}`), '');
   }
-  if (home?.builds?.length) {
+  if (home?.showBuilds !== false && home?.builds?.length) {
     lines.push('## Builds', '');
     for (const b of home.builds) {
       const page = b.slug ? `${SITE_URL}/builds/${b.slug}` : b.repositoryUrl;

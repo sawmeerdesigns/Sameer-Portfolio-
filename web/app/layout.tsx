@@ -8,7 +8,7 @@ import { Footer } from '@/components/Footer';
 import { IconSprite } from '@/components/Icon';
 import { OG_BASE, SITE_URL } from '@/lib/site';
 import { cachedSanity, SanityLive, PUBLISHED } from '@/sanity/live';
-import { SETTINGS_QUERY } from '@/sanity/queries';
+import { NAV_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 import './globals.css';
 
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] });
@@ -18,6 +18,13 @@ const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });
 const getSettings = async () => {
   try {
     return (await cachedSanity({ query: SETTINGS_QUERY, ...PUBLISHED })).data;
+  } catch {
+    return null;
+  }
+};
+const getNav = async () => {
+  try {
+    return (await cachedSanity({ query: NAV_QUERY, ...PUBLISHED })).data;
   } catch {
     return null;
   }
@@ -48,7 +55,7 @@ export const viewport: Viewport = { themeColor: '#121110', viewportFit: 'cover' 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;if(t==="light")document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#faf9f7")}}catch(e){}`;
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const settings = await getSettings();
+  const [settings, nav] = await Promise.all([getSettings(), getNav()]);
   const socials = settings?.socialLinks ?? [];
   const { isEnabled: isDraft } = await draftMode();
   const year = await currentYear();
@@ -60,7 +67,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       <body>
         <a className="skip-link" href="#top">Skip to content</a>
         <IconSprite />
-        <Header availability={settings?.availability} githubUrl={socials.find((s) => s.platform === 'GitHub')?.url} />
+        <Header availability={settings?.availability} githubUrl={socials.find((s) => s.platform === 'GitHub')?.url}
+          showServices={nav?.showServices !== false} showBuilds={nav?.showBuilds !== false} />
         <main id="top">{children}</main>
         <Footer socials={socials} email={settings?.contactEmail ?? undefined} year={year} />
         <SanityLive includeDrafts={isDraft} />

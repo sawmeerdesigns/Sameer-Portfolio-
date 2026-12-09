@@ -7,7 +7,14 @@ export const homePage = defineType({
   title: 'Homepage',
   type: 'document',
   icon: HomeIcon,
+  // Switches to take a whole section off the homepage (and out of the menu) without deleting its content.
+  fieldsets: [{name: 'sections', title: 'Show or hide sections', description: 'Turn a section off to hide it; its content stays here. Section numbers adjust', options: {collapsible: true, collapsed: true}}],
   fields: [
+    defineField({name: 'showProcess', title: 'How I work', type: 'boolean', fieldset: 'sections', initialValue: true}),
+    defineField({name: 'showServices', title: 'What I do', type: 'boolean', fieldset: 'sections', initialValue: true}),
+    defineField({name: 'showBuilds', title: 'Design meets code (builds)', type: 'boolean', fieldset: 'sections', initialValue: true}),
+    defineField({name: 'showShowcase', title: 'A few things I designed', type: 'boolean', fieldset: 'sections', initialValue: true}),
+    defineField({name: 'showContact', title: 'Contact', type: 'boolean', fieldset: 'sections', initialValue: true}),
     defineField({name: 'heroEyebrow', title: 'Hero eyebrow', type: 'string'}),
     defineField({
       name: 'heroHeadline',

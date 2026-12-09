@@ -10,6 +10,13 @@ export const codingProject = defineType({
   fields: [
     defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
     defineField({
+      name: 'hidden',
+      title: 'Hide from site',
+      type: 'boolean',
+      description: 'On: the build leaves the homepage, its page returns 404, and it drops out of the sitemap. Content is kept',
+      initialValue: false,
+    }),
+    defineField({
       name: 'slug',
       type: 'slug',
       description: 'Optional. With one, the homepage card links to a write-up page at /builds/your-slug',

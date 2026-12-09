@@ -31,6 +31,10 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
   ]);
   if (!home) return null;
   const githubUrl = settings?.socialLinks?.find((s) => s.platform === 'GitHub')?.url;
+  // Sections switched off in Studio (Homepage → Show or hide sections) are skipped; the rest number 01, 02… in order.
+  const shown = { process: home.showProcess !== false, services: home.showServices !== false, builds: home.showBuilds !== false, showcase: home.showShowcase !== false, contact: home.showContact !== false };
+  const order = (Object.keys(shown) as (keyof typeof shown)[]).filter((k) => shown[k]);
+  const num = (k: keyof typeof shown) => String(order.indexOf(k) + 1).padStart(2, '0');
 
   const showcaseTiles = home.showcase?.some((x) => x.asset) ? home.showcase.filter((x) => x.asset).map((x) => (
             <figure key={x._key} className={x.caption ? 'tile tile-img has-cap' : 'tile tile-img'}>
@@ -69,7 +73,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
   const graph = homeGraph({
     description: settings?.seoDescription,
     socials: settings?.socialLinks ?? [],
-    expertise: (home.services ?? []).map((x) => x.title).filter((t): t is string => Boolean(t)),
+    expertise: (shown.services ? home.services ?? [] : []).map((x) => x.title).filter((t): t is string => Boolean(t)),
   });
 
   return (
@@ -87,9 +91,10 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         </div>
       </section>
 
+      {shown.process && (
       <section className="wrap section" id="process">
         <div className="section-head">
-          <div><p className="section-label">01 / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
+          <div><p className="section-label">{num('process')} / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
           <p className="section-note">A process shaped around the problem</p>
         </div>
         <div className="process-grid">
@@ -98,17 +103,21 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           ))}
         </div>
       </section>
+      )}
 
+      {shown.services && (
       <section className="wrap section" id="services">
-        <div className="section-head"><div><p className="section-label">02 / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
+        <div className="section-head"><div><p className="section-label">{num('services')} / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
         <div className="services">
           {home.services?.map((x) => <div key={x._key} className="service"><span>{x.title}</span><span>{x.description}</span></div>)}
         </div>
       </section>
+      )}
 
+      {shown.builds && (
       <section className="wrap section" id="builds">
         <div className="section-head">
-          <div><p className="section-label">03 / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
+          <div><p className="section-label">{num('builds')} / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
           <p className="section-note">Builds I designed and wrote, open on GitHub</p>
         </div>
         <div className="code-grid">
@@ -130,10 +139,12 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
           {githubUrl && <a className="button" href={`${githubUrl.replace(/\/$/, '')}?tab=repositories`} aria-label="View all repositories on GitHub (opens in a new tab)" {...externalLink}>View all <Icon name="arrow" /></a>}
         </div>
       </section>
+      )}
 
+      {shown.showcase && (
       <section className="section" aria-labelledby="details-title">
         <div className="wrap section-head">
-          <div><p className="section-label">04 / {home.showcaseLabel ?? 'Designed by me'}</p><h2 className="section-title" id="details-title">{home.showcaseTitle ?? 'A few things I designed'}</h2></div>
+          <div><p className="section-label">{num('showcase')} / {home.showcaseLabel ?? 'Designed by me'}</p><h2 className="section-title" id="details-title">{home.showcaseTitle ?? 'A few things I designed'}</h2></div>
           {home.showcaseNote && <p className="section-note">{home.showcaseNote}</p>}
         </div>
         {/* Endless strip: the tiles run twice so the loop is seamless; the copy is hidden from assistive tech.
@@ -146,8 +157,9 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         </div>
         {home.showcaseCaption && <div className="wrap showcase-caption mono"><span>{home.showcaseCaption}</span></div>}
       </section>
+      )}
 
-      <Contact label="05 / Contact" />
+      {shown.contact && <Contact label={`${num('contact')} / Contact`} />}
     </>
   );
 }
