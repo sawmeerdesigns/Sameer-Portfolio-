@@ -16,6 +16,9 @@ export const cachedSanity: StrictDefinedFetchType = async (options) => {
   return sanityFetch(options);
 };
 
+// Options for every public read: published content, no Visual Editing markers.
+export const PUBLISHED = { perspective: 'published', stega: false } as const;
+
 // Draft mode only: the perspective the Presentation tool picked (drafts by default). Reads cookies, so call outside 'use cache'.
 export async function previewPerspective(): Promise<LivePerspective> {
   return (await resolvePerspectiveFromCookies({ cookies: await cookies() })) ?? 'drafts';

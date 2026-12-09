@@ -26,5 +26,8 @@ export function Icon({ name }: { name: string }) {
   return <svg className="icon" aria-hidden="true"><use href={`#i-${name}`} /></svg>;
 }
 
+// Props for links that open a new tab.
+export const externalLink = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
 // Visually hidden note for links that open a new tab.
 export const NewTab = ({ text = ' (opens in a new tab)' }: { text?: string }) => <span className="visually-hidden">{text}</span>;

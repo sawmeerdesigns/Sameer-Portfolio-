@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Icon, NewTab } from './Icon';
+import { externalLink, Icon, NewTab } from './Icon';
 
 type Theme = 'light' | 'dark';
 // The theme lives on <html data-theme>; the server always renders the dark default, and React
@@ -64,7 +64,7 @@ export function Header({ availability, githubUrl }: { availability?: string | nu
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
           <Link href="/#services">What I do<Icon name="right" /></Link>
           <Link href="/#builds">Builds<Icon name="right" /></Link>
-          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub<NewTab /><Icon name="arrow" /></a>}
+          {githubUrl && <a href={githubUrl} {...externalLink}>GitHub<NewTab /><Icon name="arrow" /></a>}
         </nav>
         <div className="header-tools">
           {availability && <span className="availability mono">{availability}</span>}

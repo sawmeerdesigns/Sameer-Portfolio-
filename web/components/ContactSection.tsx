@@ -1,6 +1,6 @@
 'use client';
 import { useId, useState, type FormEvent } from 'react';
-import { Icon, NewTab } from './Icon';
+import { externalLink, Icon, NewTab } from './Icon';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
@@ -58,7 +58,7 @@ export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: st
         <p>I’m interested in thoughtful teams, ambitious products and conversations about making digital products easier to use.</p>
         <div className="hero-actions">
           <a className="button button-primary" href={`mailto:${EMAIL}`}>Say hello <Icon name="arrow" /></a>
-          {linkedinUrl && <a className="text-link" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn<NewTab /></a>}
+          {linkedinUrl && <a className="text-link" href={linkedinUrl} {...externalLink}>LinkedIn<NewTab /></a>}
         </div>
       </div>
       <form className="contact-form" noValidate onSubmit={submit} onInput={clearValid}>

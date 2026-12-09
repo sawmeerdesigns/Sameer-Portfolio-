@@ -2,7 +2,7 @@ import { PERSON, SITE_URL } from './site';
 
 // JSON-LD (schema.org) for the homepage and build pages. Entities link by @id, so the
 // person, the site and each build form one graph. Only facts shown on the site go in.
-export const ids = {
+const ids = {
   person: `${SITE_URL}/#person`,
   website: `${SITE_URL}/#website`,
   profile: `${SITE_URL}/#profilepage`,

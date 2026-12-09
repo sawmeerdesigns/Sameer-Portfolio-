@@ -6,23 +6,24 @@ import { Suspense } from 'react';
 import type { LivePerspective } from 'next-sanity/live';
 import Loading from '@/app/loading';
 import { Contact } from '@/components/Contact';
-import { Icon } from '@/components/Icon';
+import { externalLink, Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { buildGraph } from '@/lib/schema';
+import { OG_BASE } from '@/lib/site';
 import { urlFor } from '@/sanity/image';
-import { cachedSanity, previewPerspective } from '@/sanity/live';
+import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';
 import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY } from '@/sanity/queries';
 import type { BUILD_QUERY_RESULT } from '@/sanity.types';
 
 export async function generateStaticParams() {
-  const { data } = await cachedSanity({ query: BUILD_SLUGS_QUERY, perspective: 'published', stega: false });
+  const { data } = await cachedSanity({ query: BUILD_SLUGS_QUERY, ...PUBLISHED });
   // Cache Components needs at least one param; until a build has a slug, prerender a 404 placeholder.
   return data.length ? data : [{ slug: 'none' }];
 }
 
 export async function generateMetadata({ params }: PageProps<'/builds/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
-  const { data } = await cachedSanity({ query: BUILD_META_QUERY, params: { slug }, perspective: 'published', stega: false });
+  const { data } = await cachedSanity({ query: BUILD_META_QUERY, params: { slug }, ...PUBLISHED });
   // Unknown slug: 404 here, before the page streams, so the response status is a real 404 (not a 200 "soft 404").
   if (!data) notFound();
   // Search results show about 160 characters: the optional SEO description, else the summary.
@@ -31,12 +32,10 @@ export async function generateMetadata({ params }: PageProps<'/builds/[slug]'>):
     title: data.title,
     description,
     alternates: { canonical: `/builds/${slug}` },
-    openGraph: { type: 'article', siteName: 'Sameer Acharya', locale: 'en_US', title: data.title, description },
+    openGraph: { ...OG_BASE, type: 'article', title: data.title, description },
     twitter: { card: 'summary_large_image', title: data.title, description },
   };
 }
-
-const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 type Screenshot = NonNullable<NonNullable<BUILD_QUERY_RESULT>['screenshots']>[number];
 function Shot({ s, eager }: { s: Screenshot; eager?: boolean }) {
@@ -100,8 +99,8 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
         <p className="cs-summary">{b.summary}</p>
         {(b.liveUrl || b.repositoryUrl) && (
           <div className="code-links">
-            {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo</a>}
-            {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository</a>}
+            {b.liveUrl && <a className="text-link" href={b.liveUrl} {...externalLink}>Live demo</a>}
+            {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...externalLink}>Repository</a>}
           </div>
         )}
         <dl className="cs-meta">{meta.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

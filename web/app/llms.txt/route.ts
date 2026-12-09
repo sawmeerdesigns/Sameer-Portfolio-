@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache';
 import { PERSON, SITE_URL } from '@/lib/site';
-import { sanityFetch } from '@/sanity/live';
+import { sanityFetch, PUBLISHED } from '@/sanity/live';
 import { LLMS_QUERY } from '@/sanity/queries';
 
 // /llms.txt: a plain Markdown summary for AI tools (llmstxt.org). Built from the same Sanity content as the site,
@@ -8,7 +8,7 @@ import { LLMS_QUERY } from '@/sanity/queries';
 async function llms() {
   'use cache';
   cacheLife('hours');
-  const { data } = await sanityFetch({ query: LLMS_QUERY, perspective: 'published', stega: false });
+  const { data } = await sanityFetch({ query: LLMS_QUERY, ...PUBLISHED });
   const { settings, home } = data;
   const lines = [
     `# ${PERSON.name}`,

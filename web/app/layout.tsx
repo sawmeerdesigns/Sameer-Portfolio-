@@ -6,8 +6,8 @@ import { DraftBar } from '@/components/DraftBar';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { IconSprite } from '@/components/Icon';
-import { SITE_URL } from '@/lib/site';
-import { cachedSanity, SanityLive } from '@/sanity/live';
+import { OG_BASE, SITE_URL } from '@/lib/site';
+import { cachedSanity, SanityLive, PUBLISHED } from '@/sanity/live';
 import { SETTINGS_QUERY } from '@/sanity/queries';
 import './globals.css';
 
@@ -17,7 +17,7 @@ const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });
 // A Sanity outage must not take down every page: header and footer fall back to their empty states.
 const getSettings = async () => {
   try {
-    return (await cachedSanity({ query: SETTINGS_QUERY, perspective: 'published', stega: false })).data;
+    return (await cachedSanity({ query: SETTINGS_QUERY, ...PUBLISHED })).data;
   } catch {
     return null;
   }
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: 'Sameer Acharya, product designer', template: '%s · Sameer Acharya' },
     description: settings?.seoDescription ?? undefined,
-    openGraph: { type: 'website', siteName: 'Sameer Acharya', locale: 'en_US' },
+    openGraph: { ...OG_BASE, type: 'website' },
     twitter: { card: 'summary_large_image' },
   };
 }

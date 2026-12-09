@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Icon } from './Icon';
+import { externalLink, Icon } from './Icon';
 
 const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kathmandu', hour: 'numeric', minute: '2-digit' });
 
@@ -39,7 +39,7 @@ export function Footer({ socials, email, year }: { socials: Social[]; email?: st
             return (
               <li key={s.href}>
                 <a href={s.href} title={s.label} aria-label={external ? `${s.label} (opens in a new tab)` : s.label}
-                  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+                  {...(external && externalLink)}>
                   <Icon name={s.icon} />
                 </a>
               </li>

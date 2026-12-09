@@ -1,11 +1,11 @@
 import { ogImage, ogSize } from '@/lib/og';
-import { cachedSanity } from '@/sanity/live';
+import { cachedSanity, PUBLISHED } from '@/sanity/live';
 import { BUILD_META_QUERY } from '@/sanity/queries';
 
 // Share image per build, in the same layout as the homepage's: status and year top right, the build's name large.
 // The build collects image metadata once without a slug, so a missing slug reads nothing.
 const meta = async (slug?: string) =>
-  slug ? (await cachedSanity({ query: BUILD_META_QUERY, params: { slug }, perspective: 'published', stega: false })).data : null;
+  slug ? (await cachedSanity({ query: BUILD_META_QUERY, params: { slug }, ...PUBLISHED })).data : null;
 
 // Next 16: generateImageMetadata gets params as a plain object; the image function gets a promise.
 export async function generateImageMetadata({ params }: { params: { slug?: string } }) {

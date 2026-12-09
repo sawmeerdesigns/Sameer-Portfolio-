@@ -3,7 +3,7 @@ import { draftMode } from 'next/headers';
 import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
 import { CopyEmail } from '@/components/CopyEmail';
-import { Icon, NewTab } from '@/components/Icon';
+import { externalLink, Icon, NewTab } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
@@ -11,7 +11,6 @@ import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 import { urlFor } from '@/sanity/image';
 
-const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -83,7 +82,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
         <div className="hero-actions">
           {settings?.contactEmail && <CopyEmail email={settings.contactEmail} />}
           {settings?.resumeUrl && (
-            <a className="button" href={settings.resumeUrl} target="_blank" rel="noopener">Resume <Icon name="arrow" /><NewTab text=" (PDF, opens in a new tab)" /></a>
+            <a className="button" href={settings.resumeUrl} {...externalLink}>Resume <Icon name="arrow" /><NewTab text=" (PDF, opens in a new tab)" /></a>
           )}
         </div>
       </section>
@@ -120,15 +119,15 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
               <p>{b.summary}</p>
               {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
               <div className="code-links">
-                {b.liveUrl && <a className="text-link" href={b.liveUrl} {...ext}>Live demo<NewTab /></a>}
-                {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...ext}>Repository<NewTab /></a>}
+                {b.liveUrl && <a className="text-link" href={b.liveUrl} {...externalLink}>Live demo<NewTab /></a>}
+                {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...externalLink}>Repository<NewTab /></a>}
               </div>
             </article>
           ))}
         </div>
         <div className="code-foot">
           <p>More experiments and source on GitHub</p>
-          {githubUrl && <a className="button" href={`${githubUrl.replace(/\/$/, '')}?tab=repositories`} aria-label="View all repositories on GitHub (opens in a new tab)" {...ext}>View all <Icon name="arrow" /></a>}
+          {githubUrl && <a className="button" href={`${githubUrl.replace(/\/$/, '')}?tab=repositories`} aria-label="View all repositories on GitHub (opens in a new tab)" {...externalLink}>View all <Icon name="arrow" /></a>}
         </div>
       </section>
 

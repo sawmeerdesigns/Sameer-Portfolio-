@@ -11,3 +11,6 @@ export const PERSON = {
   locality: 'Kathmandu',
   country: 'NP',
 };
+
+// Shared Open Graph fields: a page's own openGraph object replaces the layout's, so each repeats these.
+export const OG_BASE = { siteName: PERSON.name, locale: 'en_US' } as const;

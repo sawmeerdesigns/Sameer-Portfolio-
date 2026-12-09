@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { cacheLife } from 'next/cache';
 import { SITE_URL } from '@/lib/site';
-import { sanityFetch } from '@/sanity/live';
+import { sanityFetch, PUBLISHED } from '@/sanity/live';
 import { SITEMAP_QUERY } from '@/sanity/queries';
 
 // Live updates only refresh cached results for documents already in them, so a build that gets
@@ -9,7 +9,7 @@ import { SITEMAP_QUERY } from '@/sanity/queries';
 async function sitemapData() {
   'use cache';
   cacheLife('hours');
-  const { data } = await sanityFetch({ query: SITEMAP_QUERY, perspective: 'published', stega: false });
+  const { data } = await sanityFetch({ query: SITEMAP_QUERY, ...PUBLISHED });
   return data;
 }
 
