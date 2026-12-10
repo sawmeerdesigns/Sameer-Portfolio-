@@ -151,15 +151,24 @@ Compare later runs against these numbers, using the same setup.
 11. **The plan's root `test` script** maps to `web`'s `test:e2e`, which builds first. There is no `test` or `test:visual` script yet.
 12. **Port 3100 is busy** on this machine (K-012), so `pnpm test:e2e` reuses the wrong server. Before relying on the tests, either free the port or move the Playwright port.
 
-## Decisions needed before Phase 1
-- Package manager and workspaces: npm workspaces as planned, a pnpm workspace, or no root workspace.
-- Vercel: keep CLI deploys from `web/`, or connect GitHub and set Root Directory = `web`.
-- Section list: follow the real sections (item 1).
-- `AGENTS.md`: what gets committed (item 7).
-- Figma variables: does a source exist (item 6)?
-- Phase 6 (schema renames): do it, skip it, or decide later (item 9).
-- Files marked `?` above.
+## Decisions (owner, 2026-12-10)
+- **D1 Package managers:** no root workspace. pnpm in `web/`, npm in `studio/`. Lockfiles and `web/pnpm-workspace.yaml` stay exactly as they are. TypeGen keeps running from `studio/`.
+- **D2 Vercel:** keep CLI deploys from `web/`. No Vercel setting changes.
+- **D3 Sections:** Hero, Process, Services, Builds, Showcase, Contact.
+- **D4 Schema renames skipped.** `codingProject` = builds, `project` = designs. Documented in the plan, `README.md` and `studio/README.md`. Phase 6 dropped (résumé and videos are already in Sanity).
+- **D5 AGENTS.md** stays uncommitted. The rules live in `folder-structure.md`; the owner's local `AGENTS.md` links to it. `web/AGENTS.md` unchanged.
+- **D6 Figma:** the owner's reply left this choice unfilled. Went with **NO**: `tokens.css` is the source of truth for now; rules 7–8 reworded; "sync tokens with Figma" is a follow-up. Switch to YES if a Figma file is named.
+- **D7 CSS:** no CSS Modules. Each section gets a plain co-located `.css` file with the same class names and values.
+- **D8 Fonts:** `web/assets/Manrope-*.ttf` → `web/assets/fonts/`. Never in `public/`.
+- **D9 Contact:** its Sanity fetch moves out of the component; the data comes in as props. Own commit.
+- **D10 No CI** (no pull requests). Visual tests stay local on macOS.
+- **D11 Content freeze:** no Studio edits until the restructure is finished.
+- **Phases to run:** 1, 2, 3, 4, then 7. Phase 5 deferred, Phase 6 dropped.
+
+**Extra check added (agent's call):** a computed-style comparison of every element and its `::before`/`::after`. It covers 3 widths (the 375 px one with touch), both themes, both motion settings, and the mobile scrolled and menu-open states: 56 states, run against `next start`. It verified identical on two runs of the baseline. Screenshots cover only dark mode with reduced motion; this covers the rest. Light mode and normal motion are where moving CSS is most likely to break something unseen.
 
 ## Follow-ups found
+- Sync `tokens.css` with Figma variables (D6).
+- Switch tests to role-based selectors, then consider CSS Modules (D7).
 - `components/Contact.tsx` fetches from Sanity directly (rule 11).
 - Clinica has no slug, so it has no write-up page. That may be intentional.
