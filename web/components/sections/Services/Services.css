@@ -1,0 +1,11 @@
+/* Services */
+.services { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px }
+.service { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line) }
+.service:nth-last-child(-n+2) { border-bottom: 0 }
+.service span:first-child { font-size: 17px; font-weight: 500 }
+.service span:last-child { font-size: 15px; color: var(--muted); text-align: right }
+
+@media (max-width: 700px) {
+  .services { grid-template-columns: 1fr }
+  .service:nth-last-child(2) { border-bottom: 1px solid var(--line) }
+}

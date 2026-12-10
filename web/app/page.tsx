@@ -6,6 +6,7 @@ import { externalLink, Icon, NewTab } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero } from '@/components/sections/Hero/Hero';
 import { Process } from '@/components/sections/Process/Process';
+import { Services } from '@/components/sections/Services/Services';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
@@ -87,12 +88,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
       )}
 
       {shown.services && (
-      <section className="wrap section" id="services">
-        <div className="section-head"><div><p className="section-label">{num('services')} / What I do</p><h2 className="section-title">From first question to final detail</h2></div></div>
-        <div className="services">
-          {home.services?.map((x) => <div key={x._key} className="service"><span>{x.title}</span><span>{x.description}</span></div>)}
-        </div>
-      </section>
+      <Services home={home} n={num('services')} />
       )}
 
       {shown.builds && (

@@ -21,13 +21,6 @@
 .theme-toggle { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; color: var(--text-2); font-size: 14px; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease) }
 .theme-toggle:hover { color: var(--text); background: var(--surface) }
 
-/* Services */
-.services { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px }
-.service { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line) }
-.service:nth-last-child(-n+2) { border-bottom: 0 }
-.service span:first-child { font-size: 17px; font-weight: 500 }
-.service span:last-child { font-size: 15px; color: var(--muted); text-align: right }
-
 /* Builds */
 .code-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px }
 .code-project { position: relative; display: flex; flex-direction: column; min-height: 264px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; transition: border-color .15s var(--ease), background-color .15s var(--ease) }
@@ -144,8 +137,6 @@
 }
 @media (max-width: 700px) {
   .availability { display: none }
-  .services { grid-template-columns: 1fr }
-  .service:nth-last-child(2) { border-bottom: 1px solid var(--line) }
   .code-grid { grid-template-columns: 1fr }
   .code-project { min-height: 0 }
   .code-project h3 { margin-top: 24px }
