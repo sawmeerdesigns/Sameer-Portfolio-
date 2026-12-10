@@ -167,10 +167,8 @@ Compare later runs against these numbers, using the same setup.
 
 **Extra check added (agent's call):** a computed-style comparison of every element and its `::before`/`::after`. It covers 3 widths (the 375 px one with touch), both themes, both motion settings, and the mobile scrolled and menu-open states: 56 states, run against `next start`. It verified identical on two runs of the baseline. Screenshots cover only dark mode with reduced motion; this covers the rest. Light mode and normal motion are where moving CSS is most likely to break something unseen.
 
-## Follow-ups found
-- Sync `tokens.css` with Figma variables (D6).
-- Switch tests to role-based selectors, then consider CSS Modules (D7).
-- `components/Contact.tsx` fetches from Sanity directly (rule 11).
+## Follow-ups found in Phase 0
+- `components/Contact.tsx` fetches from Sanity directly (rule 11). Done in Phase 4.
 - Clinica has no slug, so it has no write-up page. That may be intentional.
 
 ## Phase 1: Docs and prototype (2026-12-10)
@@ -225,3 +223,35 @@ One commit per section, each passing every check: Hero (6f5d6eb), Process (70e4f
 - The build route table (static/dynamic per route and its revalidate times) is identical to Phase 0.
 - Checks after each commit: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
 - **Not covered by automated checks:** hover colours (reasoned through specificity: every moved hover rule wins on specificity, not order) and draft-mode rendering (needs the Studio; part of the owner's preview check).
+
+## Phase 7: Finish (2026-12-10)
+- Root `README.md` rewritten: what's where, where everyday changes happen, Sanity naming, checks and deploy, docs index.
+- `studio/README.md`: a "Naming" section (`codingProject` = builds, `project` = designs).
+- `web/README.md`: "Where things live" updated to the new layout.
+- `docs/decisions/0001-folder-structure.md` added.
+
+### Final checks against the Phase 0 baseline
+| Check | Phase 0 | Now |
+|---|---|---|
+| Lint / typecheck / build | pass | pass |
+| Behaviour tests | 31 passed, 3 skipped | 31 passed, 3 skipped |
+| Visual (12 screenshots) | baseline | zero difference |
+| SEO (`seo-baseline.json`) | baseline | identical |
+| Computed styles (56 states) | baseline | identical |
+| Build route table | baseline | identical |
+| Share images (3, md5) | baseline | identical |
+| Lighthouse `/` (mobile) | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| Lighthouse build page (mobile) | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| Sanity documents | 18 (3 codingProject, 4 project, 1 homePage, 1 siteSettings, 7 images, 2 files) | 18, same per type |
+| `web/sanity.types.ts` vs fresh `npm run typegen` | n/a | unchanged |
+
+Lighthouse timings on the local server moved by 0.1–0.2 s (FCP/LCP 0.8→0.9 s and 0.9→1.1 s). The scores are unchanged, and this size of difference is normal between runs.
+
+## Follow-ups (all phases)
+- Sync `tokens.css` with Figma variables (D6).
+- Switch tests to role-based selectors, then consider CSS Modules (D7).
+- Spacing and radius tokens: none exist yet, so px values stay raw.
+- `app/builds/[slug]/page.tsx` still holds its own markup (`Shot`, `Story`, hero, article). Rule 1 would move it into a component; that wasn't in the scheduled phases.
+- `project` documents ("Case studies", 4 in the dataset) are not rendered anywhere on the site, and `studio/README.md` still describes a `/work/<slug>` page that doesn't exist. Decide whether to keep, show or remove them.
+- Clinica (a build) has no slug, so it has no write-up page.
+- Port 3100 conflict on the owner's machine (K-012): `pnpm test:e2e` reuses whatever is on 3100.

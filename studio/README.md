@@ -13,6 +13,10 @@ npm run dev      # http://localhost:3333, sign in with your Sanity account
 - Once published, the site updates within a few seconds. There's no rebuild or deploy step.
 - Drafts never appear on the public site, only in the Studio preview (below). To roll back, open the document's history (the clock icon) and restore an earlier version.
 
+## Naming
+
+The schema type `codingProject` holds the **builds** (listed as "Builds"), and the schema type `project` holds the **designs** (listed as "Case studies"). The type names stay as they are: renaming a type would mean recreating every document (see `../docs/decisions/0001-folder-structure.md`).
+
 ## What's in the Studio
 
 | Studio item | Where it shows on the site |
