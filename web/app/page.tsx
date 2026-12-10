@@ -1,12 +1,12 @@
 import { draftMode } from 'next/headers';
 import { Suspense } from 'react';
-import { Contact } from '@/components/Contact';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero } from '@/components/sections/Hero/Hero';
 import { Process } from '@/components/sections/Process/Process';
 import { Services } from '@/components/sections/Services/Services';
 import { Builds } from '@/components/sections/Builds/Builds';
 import { Showcase } from '@/components/sections/Showcase/Showcase';
+import { Contact } from '@/components/sections/Contact/Contact';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';

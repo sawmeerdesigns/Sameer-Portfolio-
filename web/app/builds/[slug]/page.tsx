@@ -5,7 +5,7 @@ import { draftMode } from 'next/headers';
 import { Suspense } from 'react';
 import type { LivePerspective } from 'next-sanity/live';
 import Loading from '@/app/loading';
-import { Contact } from '@/components/Contact';
+import { Contact } from '@/components/sections/Contact/Contact';
 import { externalLink, Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { buildGraph } from '@/lib/schema';

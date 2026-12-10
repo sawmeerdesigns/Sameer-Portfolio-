@@ -21,26 +21,6 @@
 .theme-toggle { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; color: var(--text-2); font-size: 14px; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease) }
 .theme-toggle:hover { color: var(--text); background: var(--surface) }
 
-/* Contact */
-.contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; padding: 128px 0 96px; border-top: 1px solid var(--line-section) }
-.contact h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1.06; letter-spacing: -.03em; font-weight: 500; margin: 16px 0 24px }
-.contact h2 span { color: var(--muted) }
-.contact-copy > p:not(.section-label) { max-width: 400px; font-size: 17px; color: var(--text-2) }
-.contact .hero-actions { margin-top: 32px }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px }
-.field { display: flex; flex-direction: column; gap: 8px }
-.field-full { grid-column: 1 / -1 }
-.field label { font-size: 15px; color: var(--text-2) }
-.field input, .field textarea { font: inherit; font-size: 16px; color: var(--text); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 16px; transition: border-color .15s var(--ease) }
-.field textarea { min-height: 160px; resize: vertical }
-.field input:hover, .field textarea:hover { border-color: var(--muted) }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 10px; border-color: var(--accent-text) }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
-.field [aria-invalid="true"] { border-color: var(--error) }
-.form-actions { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px }
-.form-note { font-size: 14px; color: var(--muted) }
-.form-status { grid-column: 1 / -1; font-size: 15px; color: var(--text-2) }
-.form-status:empty { display: none }
 .button-copy.is-copied:not(:hover) { color: var(--btn-text) }
 
 /* Footer */
@@ -81,12 +61,9 @@
   .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
   .menu-open .nav-links { opacity: 1; visibility: visible; transition: opacity .2s var(--ease), visibility 0s }
   .menu-open body { overflow: hidden }
-  .contact { grid-template-columns: 1fr; gap: 48px }
 }
 @media (max-width: 700px) {
   .availability { display: none }
-  .contact { padding: 80px 0 64px }
-  .contact-form { grid-template-columns: 1fr }
   .footer { flex-direction: column; align-items: flex-start }
   .socials { margin-left: -8px }
 }

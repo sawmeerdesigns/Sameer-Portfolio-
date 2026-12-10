@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState, type FormEvent } from 'react';
-import { externalLink, Icon, NewTab } from './Icon';
+import { externalLink, Icon, NewTab } from '@/components/Icon';
+import './Contact.css';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
