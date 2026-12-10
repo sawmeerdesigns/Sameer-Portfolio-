@@ -190,3 +190,17 @@ Compare later runs against these numbers, using the same setup.
 - **Token reuse:** no replacements. Every colour in base and layout already uses a variable. The remaining raw values (px sizes, `calc(100% - 64px)`, the font stack) match no token. Follow-up: consider spacing and radius tokens (there are none today).
 - `.nav-links a:hover, .text-link:hover, .footer a:hover` and the `pointer: coarse` block mix header, base and footer selectors. They stay in `globals.css` until Phase 4.
 - Checks: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
+
+## Phase 3: Sections (2026-12-10)
+One commit per section, each passing every check: Hero (6f5d6eb), Process (70e4f8a), Services (b8cf45a), Builds (d44a175), Showcase (6823e4c), Contact (763b737), then `sections/index.ts`.
+- Each section is now `components/sections/<Name>/<Name>.tsx` plus `<Name>.css`, which the component imports. Class names and values are unchanged. Each section's `@media` rules moved with it: the 700 px rules, Contact's 900 px rule, and Showcase's reduced-motion rules.
+- **Shared classes went to `base.css`**, not to a section, because a section's CSS only loads on routes that render it:
+  - `.hero-actions` is used by the Hero, Contact and the error pages;
+  - `.code-links` is used by the build cards and the build page.
+
+  Both had no earlier rule of equal specificity on the same elements.
+- Contact: `components/Contact.tsx` and `ContactSection.tsx` → `components/sections/Contact/`. The build page also renders Contact, and its import was updated.
+- `sections/index.ts` holds the list of numbered sections and `visibleSections(home)`: the same `!== false` show/hide test and 01, 02… numbering as before. Sections are imported in page order, so their CSS order matches the page. `page.tsx` now only fetches, builds the JSON-LD and maps the sections.
+- Section props: `{ home, n }`, plus `settings` for Hero and Builds. Contact keeps its `label` prop until Phase 4.
+- **Check tooling fix:** Chrome sometimes reports `auto` horizontal margins as 0 before layout settles (seen on `article.build-post`). The style dump now records each element's box (left, width, top, height) instead of `margin-left/right/inline-*`. The baseline was regenerated with the same script from a clean build of e64502b in a separate worktree, and verified identical on two runs.
+- Checks after every step: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
