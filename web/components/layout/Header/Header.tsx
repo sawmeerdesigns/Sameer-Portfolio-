@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
-import './Header.css';
 
 type Theme = 'light' | 'dark';
 // The theme lives on <html data-theme>; the server always renders the dark default, and React

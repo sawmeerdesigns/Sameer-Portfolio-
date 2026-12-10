@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { externalLink, Icon } from '@/components/ui/Icon/Icon';
-import './Footer.css';
 
 const format = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kathmandu', hour: 'numeric', minute: '2-digit' });
 

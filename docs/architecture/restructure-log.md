@@ -84,7 +84,7 @@ Compare later runs against these numbers, using the same setup.
 | app/page.tsx | stays; markup moves to components/sections/* |
 | components/Header.tsx, Footer.tsx, DraftBar.tsx | components/layout/Header/, Footer/, DraftBar/ |
 | components/Icon.tsx | components/ui/Icon/ |
-| components/CopyEmail.tsx | components/ui/CopyEmail/ (used by the hero and Contact) |
+| components/CopyEmail.tsx | components/sections/Hero/ (used only by the Hero; corrected after review, it was first placed in `ui/` on the wrong assumption that Contact used it too) |
 | components/ContactSection.tsx | components/sections/Contact/ (the form) |
 | components/Contact.tsx | components/sections/Contact/ **?** It fetches from Sanity itself, which conflicts with rule 11 |
 | components/JsonLd.tsx | components/seo/JsonLd.tsx |
@@ -132,7 +132,7 @@ Compare later runs against these numbers, using the same setup.
    - A root lockfile isn't uploaded when deploying from `web/`.
    - Workspaces would mean deploying from the root with Root Directory = `web` (a Vercel setting the owner changes).
    - CI would only gate merges if the GitHub repo is connected, or if pull requests are actually used. Today branches are merged locally.
-4. **TypeGen already works.** It is configured in `studio/sanity.cli.ts` and writes `web/sanity.types.ts`. All 9 queries already use `defineQuery`. The studio script is `typegen`, not `schema:extract`. A root `sanity-typegen.json` would replace a setup that already works.
+4. **TypeGen already works.** It is configured in `studio/sanity.cli.ts` and writes `web/sanity.types.ts`. All 8 queries already use `defineQuery` (corrected from "9", which counted the import line). The studio script is `typegen`, not `schema:extract`. A root `sanity-typegen.json` would replace a setup that already works.
 5. **Résumé and videos are already in Sanity.** The résumé is a file field on `siteSettings`, and the videos are file assets on `codingProject`. `public/` holds only 2 icons. That part of Phase 6 is already done.
 6. **Tokens already exist** as CSS variables in `:root` of `globals.css` (`--bg`, `--surface`, `--text`, `--line`, `--ease`, …). Rules 7–8 need a Figma variables source. **Unknown:** whether a Figma file with matching variables exists. Without one, "mirror Figma" can't be checked.
 7. **Root `AGENTS.md` is local-only.** Owner rule: it is never committed, and it's listed in `.git/info/exclude`. The plan wants a committed `AGENTS.md` that contains Parts 3 and 4. Options:
@@ -215,6 +215,7 @@ One commit per section, each passing every check: Hero (6f5d6eb), Process (70e4f
   - `lib/schema.ts` → `lib/structured-data.ts`; `lib/og.tsx` → `lib/share-image.tsx`.
   - `assets/Manrope-*.ttf` → `assets/fonts/`, and the read path was updated.
   - Path mentions updated in `docs/seo/SEO-IMPLEMENTATION.md` and `STRUCTURED-DATA.md`.
+  - **Accepted (owner):** the `og:image` / `twitter:image` URLs carry a cache-busting query that changed (home `?89174a2d7fa3fe8f` → `?b66b6d707893e92a`, build pages `?4adc7677c72565e1` → `?7c085d2636ee87b3`) because the image route files changed by an import line. The image bytes are identical; share caches may fetch them once more.
   - The 3 share images are byte-identical to the Phase 0 build (md5).
 - **Contact data (own commit).**
   - `Contact` no longer fetches. It takes the Site settings as a prop, and both routes (homepage, build page) fetch them with `SETTINGS_QUERY` and `PUBLISHED`.
@@ -245,7 +246,7 @@ One commit per section, each passing every check: Hero (6f5d6eb), Process (70e4f
 | Sanity documents | 18 (3 codingProject, 4 project, 1 homePage, 1 siteSettings, 7 images, 2 files) | 18, same per type |
 | `web/sanity.types.ts` vs fresh `npm run typegen` | n/a | unchanged |
 
-Lighthouse timings on the local server moved by 0.1–0.2 s (FCP/LCP 0.8→0.9 s and 0.9→1.1 s). The scores are unchanged, and this size of difference is normal between runs.
+Lighthouse timings on the local server moved by 0.1–0.2 s (FCP/LCP 0.8→0.9 s and 0.9→1.1 s). I first called this run-to-run variation; **the review showed it was a steady +150 ms** (751 → 903 ms in 3 of 3 runs), caused by pages loading 4 CSS files instead of 1. Fixed in "Post-review" below.
 
 ## Follow-ups (all phases)
 - Sync `tokens.css` with Figma variables (D6).
@@ -255,3 +256,34 @@ Lighthouse timings on the local server moved by 0.1–0.2 s (FCP/LCP 0.8→0.9 s
 - `project` documents ("Case studies", 4 in the dataset) are not rendered anywhere on the site, and `studio/README.md` still describes a `/work/<slug>` page that doesn't exist. Decide whether to keep, show or remove them.
 - Clinica (a build) has no slug, so it has no write-up page.
 - Port 3100 conflict on the owner's machine (K-012): `pnpm test:e2e` reuses whatever is on 3100.
+- After merge (owner, post-review):
+  - Move the build-page markup and `build.css` into `components/build/` (rules 1, 9).
+  - Read the root OG image text from Sanity (`homePage` hero fields) instead of hard-coding it.
+  - Decide whether the section headings should become Sanity fields.
+  - Showcase swatch: `'#e4b64e'` → `var(--accent)` if it's meant to follow the theme.
+  - Optional: try Next's inline-CSS option for an even faster first paint, measured against the new baseline.
+- `studio/README.md` "Add a case study" still says an unlisted study "has a page but no card"; no case study page exists.
+- Publishing in the Studio doesn't refresh the site unless a browser is open (K-011). Add a Sanity webhook → revalidate route.
+
+## Content change during the restructure (2026-12-10 11:22)
+The owner hid Clinica in the Studio ("Hide from site", published). Two consequences:
+- **Live site:** the homepage kept showing Clinica (K-011: publishing only revalidates while a browser is connected). Purging the CDN and data cache was not enough. Invalidating the Sanity sync tags on Vercel (`vercel cache invalidate --tag s1:…,sanity:s1:…`) fixed it; Clinica is gone from the live homepage. No code was deployed.
+- **Baselines:** the 3 homepage screenshots, `sitemap.xml` (lastmod) and `llms.txt` (Clinica line) changed. All were re-captured from a clean build of the Phase 0 code (e64502b, with `.next` removed because the build cache served stale content), and committed in 29fae4e. The branch matched them exactly before any further change. The computed-style baseline was re-captured the same way.
+
+## Post-review (2026-12-10)
+- **One stylesheet again.** Components no longer import CSS. `styles/globals.css` `@import`s tokens → base → layout → Header, Footer, DraftBar → Hero, CopyEmail, Process, Services, Builds, Showcase, Contact → build page. Rules 2 and 9 (and Part 4) were updated to match.
+  | Check | Baseline (Phase 0 code) | Branch |
+  |---|---|---|
+  | (a) CSS files per page (`/`, build page, 404) | 1 (21,138 B per review) | 1, 21,775 B (+637 B; likely the `@media` wrappers now repeated per file) |
+  | (b) 12 committed screenshots | baseline | zero difference |
+  | (b) 24 extra screenshots (4 pages × 3 widths × dark/light, reduced motion), byte comparison vs the baseline server | baseline | 24/24 identical |
+  | (c) Lighthouse `/`, ×3: FCP / LCP | 755, 754, 754 ms | 757, 755, 754 ms |
+  | (c) Lighthouse `/builds/figma-contributions`, ×6: FCP / LCP | 753–756 ms | 753–756 ms |
+  | (c) Scores | 100 / 100 / 96 / 100 | 100 / 100 / 96 / 100 (one run scored Performance 90 from a 12.1 s speed-index glitch with normal FCP; 3 re-runs scored 100 on both builds) |
+  | (d) CSS declarations (selector groups split, `@media` context kept) | 734 | 734; none only in old, none only in new |
+- `CopyEmail` moved from `components/ui/CopyEmail/` to `components/sections/Hero/` (rule 3). `ui/` now holds only `Icon`.
+- Fixed: the stale comment in `styles/layout.css`, the "9 queries" note (8), and the `/work/<slug>` line in `studio/README.md`.
+- `REFACTOR_PLAN.md`, `REFACTOR_REPORT.md` and `.refactor-baseline/` moved out of the repo to `~/sanity-backups/refactor-notes/`. They describe the earlier overnight refactor (f43e9ba), not this restructure. Not recorded anywhere in this log, and still open:
+  - Add a rate limit on `/api/contact` (e.g. a Vercel firewall rule); today it has only a honeypot.
+  - The CSP allows `'unsafe-inline'` for the theme script; a nonce or hash would be stricter.
+  - (For reference: audits then found 0 vulnerabilities; the homepage loads ~480 KB of JS, almost all Next/React runtime.)

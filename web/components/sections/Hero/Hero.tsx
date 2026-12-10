@@ -1,7 +1,6 @@
-import { CopyEmail } from '@/components/ui/CopyEmail/CopyEmail';
+import { CopyEmail } from './CopyEmail';
 import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
 import type { HOME_QUERY_RESULT, SETTINGS_QUERY_RESULT } from '@/sanity.types';
-import './Hero.css';
 
 export function Hero({ home, settings }: { home: NonNullable<HOME_QUERY_RESULT>; settings: SETTINGS_QUERY_RESULT }) {
   return (

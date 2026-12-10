@@ -1,7 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon/Icon';
-import './CopyEmail.css';
 
 function legacyCopy(text: string) {
   const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });

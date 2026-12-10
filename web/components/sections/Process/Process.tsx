@@ -1,5 +1,4 @@
 import type { HOME_QUERY_RESULT } from '@/sanity.types';
-import './Process.css';
 
 // "How I work". n is the section number shown in the label (01, 02…).
 export function Process({ home, n }: { home: NonNullable<HOME_QUERY_RESULT>; n: string }) {

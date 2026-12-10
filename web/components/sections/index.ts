@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { createElement } from 'react';
 import type { HOME_QUERY_RESULT, SETTINGS_QUERY_RESULT } from '@/sanity.types';
-// Imported in page order, so each section's CSS loads in the same order as before.
+// Sections in page order. Their CSS is registered in styles/globals.css.
 export { Hero } from './Hero/Hero';
 import { Process } from './Process/Process';
 import { Services } from './Services/Services';

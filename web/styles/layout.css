@@ -18,7 +18,7 @@
 .cs-missing .hero-actions { margin-top: 0; gap: 12px }
 
 @media (max-width: 900px) {
-  /* Room for the fixed header bar (see the header rules in globals.css) */
+  /* Room for the fixed header bar (see components/layout/Header/Header.css) */
   html { scroll-padding-top: 80px }
   body { padding: 80px 0 calc(80px + env(safe-area-inset-bottom)) }
 }

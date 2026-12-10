@@ -70,7 +70,8 @@ sameer-portfolio/
 │   │   ├── sections/               # One folder per homepage section: component + its own plain CSS file
 │   │   │   ├── Hero/
 │   │   │   │   ├── Hero.tsx
-│   │   │   │   └── Hero.css          Imported by Hero.tsx. Same class names and values as before
+│   │   │   │   ├── Hero.css          Registered in styles/globals.css. Same class names and values as before
+│   │   │   │   └── CopyEmail.tsx/.css  The copy-email button (used only by the Hero)
 │   │   │   ├── Process/              "How I work"
 │   │   │   ├── Services/             "What I do"
 │   │   │   ├── Builds/               Coding projects (Sanity: codingProject)
@@ -78,7 +79,7 @@ sameer-portfolio/
 │   │   │   ├── Contact/              Section + contact form
 │   │   │   └── index.ts              Which sections show, in what order, and their 01/02… numbers
 │   │   ├── layout/                 # Site chrome: Header/, Footer/, DraftBar/
-│   │   ├── ui/                     # Small pieces used by 2+ places: Icon/, CopyEmail/
+│   │   ├── ui/                     # Small pieces used by 2+ places: Icon/
 │   │   └── seo/
 │   │       └── JsonLd.tsx
 │   │
@@ -86,7 +87,7 @@ sameer-portfolio/
 │   │   ├── tokens.css                Colour, type, spacing, radius, motion (source of truth for now)
 │   │   ├── base.css                  Reset, element defaults, typography, shared primitives (.button, .text-link)
 │   │   ├── layout.css                Container, section spacing, section heading
-│   │   └── globals.css               Imports the three files above. Nothing else
+│   │   └── globals.css               @imports the three files above, then every co-located component CSS file in cascade order. Nothing else
 │   │
 │   ├── lib/
 │   │   ├── site.ts                   Site constants (name, URL, socials)
@@ -174,7 +175,7 @@ There is no CI workflow for now (no pull requests). Every check runs locally bef
 ### Structure
 
 1. `app/` files only fetch content and render components. Section markup lives in `components/sections/`.
-2. Each homepage section is one folder in `components/sections/`, holding its component and a plain `.css` file it imports. Keep the existing class names.
+2. Each homepage section is one folder in `components/sections/`, holding its component and a plain `.css` file. The CSS file is registered in `styles/globals.css` (not imported by the component), so the site ships one stylesheet. Keep the existing class names.
 3. `ui/` is only for pieces used by two or more places. A piece used by one section lives in that section's folder.
 4. A hook or helper lives next to the component that uses it, or in `lib/` once two or more files use it.
 5. Planning, design, SEO and quality docs live in `docs/`. Only `README.md` sits in the root (plus the owner's local, uncommitted files).
@@ -184,7 +185,7 @@ There is no CI workflow for now (no pull requests). Every check runs locally bef
 6. `prototype/current/` is the visual truth. Match it, and never import from it or deploy it. `prototype/archive/` is history only.
 7. Use tokens from `styles/tokens.css` for colour, type, spacing, radius and motion. No new raw hex values or one-off pixel values in components when a token exists.
 8. `tokens.css` is the source of truth until it is synced with Figma variables (follow-up). Add a new token there first, then use it.
-9. `styles/` holds only tokens, base and layout. Everything else belongs to a component.
+9. `styles/` holds only tokens, base and layout, plus `globals.css`, which only `@import`s them and then every co-located component CSS file in cascade order (layout components → sections → build page). Every other rule lives in a CSS file next to its component.
 
 ### Content and Sanity
 
@@ -213,7 +214,8 @@ There is no CI workflow for now (no pull requests). Every check runs locally bef
 - ✗ a root `package.json` / workspace: each app keeps its own package manager and lockfile
 
 **Styling**
-- ✗ adding styles to `globals.css`
+- ✗ adding style rules to `globals.css` (it only holds `@import`s)
+- ✗ importing a CSS file from a component: register it in `globals.css` so there is one stylesheet
 - ✗ raw hex, rgb or pixel values in component CSS when a token exists
 - ✗ CSS Modules, until the tests use role-based selectors (follow-up)
 - ✗ renaming CSS classes during the restructure

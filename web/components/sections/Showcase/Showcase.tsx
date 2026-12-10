@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { HOME_QUERY_RESULT } from '@/sanity.types';
 import { urlFor } from '@/sanity/image';
-import './Showcase.css';
 
 const w = (px: number) => ({ width: `${px}px` }) as CSSProperties;
 

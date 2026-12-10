@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
 import type { HOME_QUERY_RESULT, SETTINGS_QUERY_RESULT } from '@/sanity.types';
-import './Builds.css';
 
 // "Design meets code": the build cards. n is the section number shown in the label (01, 02…).
 export function Builds({ home, settings, n }: { home: NonNullable<HOME_QUERY_RESULT>; settings: SETTINGS_QUERY_RESULT; n: string }) {

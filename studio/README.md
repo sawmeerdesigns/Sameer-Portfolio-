@@ -23,7 +23,7 @@ The schema type `codingProject` holds the **builds** (listed as "Builds"), and t
 |---|---|
 | **Homepage** | Hero text, the order of selected work and builds, "How I work" steps, "What I do" services, "In the details" images |
 | **Site settings** | Contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
-| **Case studies** | A card in selected work and a page at `/work/<slug>` |
+| **Case studies** | Not shown on the site at the moment: there is no case study page or card. The documents are kept |
 | **Builds** | A card in the builds section |
 
 Homepage and Site settings exist once each. Case studies and builds are lists.

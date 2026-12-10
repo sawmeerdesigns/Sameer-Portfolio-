@@ -1,3 +1,22 @@
+/* Component CSS lives next to its component and is registered here so the site ships one stylesheet.
+   Add new component CSS to this list. The order is the cascade order: keep it. */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';
+
+/* Layout components */
+@import '../components/layout/Header/Header.css';
+@import '../components/layout/Footer/Footer.css';
+@import '../components/layout/DraftBar/DraftBar.css';
+
+/* Homepage sections, in page order */
+@import '../components/sections/Hero/Hero.css';
+@import '../components/sections/Hero/CopyEmail.css';
+@import '../components/sections/Process/Process.css';
+@import '../components/sections/Services/Services.css';
+@import '../components/sections/Builds/Builds.css';
+@import '../components/sections/Showcase/Showcase.css';
+@import '../components/sections/Contact/Contact.css';
+
+/* Build write-up page */
+@import '../app/builds/[slug]/build.css';

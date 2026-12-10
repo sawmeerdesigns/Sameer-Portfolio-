@@ -14,7 +14,6 @@ import { urlFor } from '@/sanity/image';
 import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';
 import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 import type { BUILD_QUERY_RESULT } from '@/sanity.types';
-import './build.css';
 
 export async function generateStaticParams() {
   const { data } = await cachedSanity({ query: BUILD_SLUGS_QUERY, ...PUBLISHED });
