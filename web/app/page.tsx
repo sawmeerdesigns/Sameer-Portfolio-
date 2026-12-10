@@ -1,12 +1,11 @@
-import Link from 'next/link';
 import { draftMode } from 'next/headers';
 import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
-import { externalLink, Icon, NewTab } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero } from '@/components/sections/Hero/Hero';
 import { Process } from '@/components/sections/Process/Process';
 import { Services } from '@/components/sections/Services/Services';
+import { Builds } from '@/components/sections/Builds/Builds';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
@@ -32,7 +31,6 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
     cachedSanity({ query: SETTINGS_QUERY, perspective, stega: false }),
   ]);
   if (!home) return null;
-  const githubUrl = settings?.socialLinks?.find((s) => s.platform === 'GitHub')?.url;
   // Sections switched off in Studio (Homepage → Show or hide sections) are skipped; the rest number 01, 02… in order.
   const shown = { process: home.showProcess !== false, services: home.showServices !== false, builds: home.showBuilds !== false, showcase: home.showShowcase !== false, contact: home.showContact !== false };
   const order = (Object.keys(shown) as (keyof typeof shown)[]).filter((k) => shown[k]);
@@ -92,30 +90,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
       )}
 
       {shown.builds && (
-      <section className="wrap section" id="builds">
-        <div className="section-head">
-          <div><p className="section-label">{num('builds')} / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
-          <p className="section-note">Builds I designed and wrote, open on GitHub</p>
-        </div>
-        <div className="code-grid">
-          {home.builds?.map((b) => (
-            <article key={b._id} className="code-project">
-              <div className="code-top mono"><span>{b.status} · {b.year}</span>{b.language && <span>{b.language}</span>}</div>
-              <h3>{b.slug ? <Link className="card-link" href={`/builds/${b.slug}`}>{b.title}</Link> : b.title}</h3>
-              <p>{b.summary}</p>
-              {b.stack && <div className="stack mono">{b.stack.join(' · ')}</div>}
-              <div className="code-links">
-                {b.liveUrl && <a className="text-link" href={b.liveUrl} {...externalLink}>Live demo<NewTab /></a>}
-                {b.repositoryUrl && <a className="text-link" href={b.repositoryUrl} {...externalLink}>Repository<NewTab /></a>}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="code-foot">
-          <p>More experiments and source on GitHub</p>
-          {githubUrl && <a className="button" href={`${githubUrl.replace(/\/$/, '')}?tab=repositories`} aria-label="View all repositories on GitHub (opens in a new tab)" {...externalLink}>View all <Icon name="arrow" /></a>}
-        </div>
-      </section>
+      <Builds home={home} settings={settings} n={num('builds')} />
       )}
 
       {shown.showcase && (
