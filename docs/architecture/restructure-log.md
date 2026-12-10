@@ -172,3 +172,10 @@ Compare later runs against these numbers, using the same setup.
 - Switch tests to role-based selectors, then consider CSS Modules (D7).
 - `components/Contact.tsx` fetches from Sanity directly (rule 11).
 - Clinica has no slug, so it has no write-up page. That may be intentional.
+
+## Phase 1: Docs and prototype (2026-12-10)
+- `prd.md`, `userflow.md`, `sitemap.md` → `docs/product/`; `design.md` → `docs/design/`; `technical.md` → `docs/architecture/`.
+- The 8 SEO / AEO / GEO docs → `docs/seo/`; `PERFORMANCE-REPORT.md` → `docs/quality/`.
+- Prototype: `index.html`, `work.html`, `css/`, `js/`, `assets/` → `prototype/current/`; `prototype-v1/`, `prototype-v2/` → `prototype/archive/`; `PROTOTYPE.md` → `prototype/README.md`, with the paths updated and two lines on current/archive.
+- Links updated: root `README.md`, the comment in `web/app/robots.ts`, `prototype/README.md`. Plain filename mentions inside the moved docs (e.g. "`design.md`") were left as they are. The archived prototypes and the historical tree in `technical.md` are left untouched.
+- Checks: lint, typecheck and build pass; behaviour tests 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).

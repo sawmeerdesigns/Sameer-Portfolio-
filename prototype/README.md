@@ -1,13 +1,15 @@
 # Portfolio prototype (Phase 1)
 
-Open `index.html` in a browser (or `python3 -m http.server 8000`).
+Not deployed. `current/` is the visual truth the site in `web/` must match; `archive/` holds earlier versions, kept for reference only.
 
-- `index.html`: layout and copy from `sameer-portfolio-regenerated.html`.
-- `css/styles.css`: the same styles, with all colours from `design.md`. Page colours are CSS variables: dark on `:root`, light on `[data-theme="light"]`. The mock-ups inside project cards keep fixed colours because they are illustrations.
-- `js/main.js`: footer year, theme toggle, contact form.
-- `prototype-v1/`: the earlier data-driven version, kept for reference.
-- `prototype-v2/`: the version before the unslop pass (Inter, uppercase labels, marquee), kept for reference.
-- Type: Manrope + Roboto Mono (from `design.md`), loaded from Google Fonts. Icons: inline lucide sprite at the top of `index.html`.
+Open `current/index.html` in a browser (or `cd current && python3 -m http.server 8000`).
+
+- `current/index.html`: layout and copy from `sameer-portfolio-regenerated.html`.
+- `current/css/styles.css`: the same styles, with all colours from `docs/design/design.md`. Page colours are CSS variables: dark on `:root`, light on `[data-theme="light"]`. The mock-ups inside project cards keep fixed colours because they are illustrations.
+- `current/js/main.js`: footer year, theme toggle, contact form.
+- `archive/prototype-v1/`: the earlier data-driven version, kept for reference.
+- `archive/prototype-v2/`: the version before the unslop pass (Inter, uppercase labels, marquee), kept for reference.
+- Type: Manrope + Roboto Mono (from `docs/design/design.md`), loaded from Google Fonts. Icons: inline lucide sprite at the top of `index.html`.
 - Signature: gold redline marks inside each project mock, each measuring a real gap (`.rl-gap` with `--h`).
 
 ## Behaviour
