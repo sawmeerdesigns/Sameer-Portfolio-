@@ -81,7 +81,7 @@ h1, h2, h3, p { margin: 0 }
 .eyebrow { font-size: 14px; color: var(--muted); margin-bottom: 24px }
 .hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -.03em; font-weight: 500; max-width: 19ch }
 .hero h1 span { color: var(--muted) }
-.intro { max-width: 520px; margin-top: 32px; font-size: 18px; color: var(--text-2) }
+.intro { max-width: 778px; margin-top: 32px; font-size: 18px; color: var(--text-2) }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 40px }
 .hero .hero-actions { gap: 12px }
 
@@ -169,7 +169,7 @@ h1, h2, h3, p { margin: 0 }
 .phone .redline { right: -48px; color: #c9a24b }
 
 /* Process */
-.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line) }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr) }
 .process { padding: 32px 32px 32px 0 }
 .process + .process { padding-left: 32px; border-left: 1px solid var(--line) }
 .process-num { font: 13px var(--mono); color: var(--muted) }

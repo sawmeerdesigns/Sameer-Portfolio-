@@ -1,5 +1,5 @@
 /* Process */
-.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line) }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr) }
 .process { padding: 32px 32px 32px 0 }
 .process + .process { padding-left: 32px; border-left: 1px solid var(--line) }
 .process-num { font: 14px var(--mono); color: var(--muted) }
