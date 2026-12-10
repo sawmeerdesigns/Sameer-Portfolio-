@@ -5,17 +5,17 @@ _What changed in code on 2026-12-08 (branch `sameer`, merged to `dev`). Every fi
 | File | Change |
 |---|---|
 | `lib/site.ts` | `PERSON` constants (name, job title, employer, city, country), the single source for structured data and `llms.txt` |
-| `lib/schema.ts` (new) | JSON-LD builders: `homeGraph` (Person, WebSite, ProfilePage) and `buildGraph` (SoftwareSourceCode or CreativeWork, BreadcrumbList, VideoObject) |
-| `components/JsonLd.tsx` (new) | Renders a JSON-LD script; escapes `<` so CMS text cannot close the tag |
+| `lib/structured-data.ts` (new; was `lib/schema.ts`) | JSON-LD builders: `homeGraph` (Person, WebSite, ProfilePage) and `buildGraph` (SoftwareSourceCode or CreativeWork, BreadcrumbList, VideoObject) |
+| `components/seo/JsonLd.tsx` (new) | Renders a JSON-LD script; escapes `<` so CMS text cannot close the tag |
 | `app/page.tsx` | Renders the home graph from Site settings (description, profiles) and Homepage (services) |
 | `app/builds/[slug]/page.tsx` | Renders the build graph; meta description = `seoDescription` or summary; Twitter title and description; `notFound()` in `generateMetadata` so crawlers get a real 404; the default "Why I built it" heading is only added when a story has no headings |
 | `app/builds/[slug]/opengraph-image.tsx` (new) | 1200×630 share image per build (status · year, title), same layout as the homepage image; served at `/builds/<slug>/opengraph-image/og` |
-| `lib/og.tsx` | Fonts loaded in a `'use cache'` function so share images can be prerendered (the homepage image is now static too) |
+| `lib/share-image.tsx` (was `lib/og.tsx`) | Fonts loaded in a `'use cache'` function so share images can be prerendered (the homepage image is now static too) |
 | `next.config.ts` | 308 redirect from `sawmeeracharya.vercel.app` to `https://sameeracharya.com.np`, keeping path and query; other hosts untouched |
 | `app/llms.txt/route.ts` (new) | `/llms.txt` from Sanity, refreshed hourly |
 | `app/robots.ts` | Adds `Disallow: /api/`; still open to all crawlers |
 | `app/sitemap.ts` | `lastmod` from Sanity `_updatedAt` |
-| `app/layout.tsx`, `components/Footer.tsx` | Copyright year rendered on the server (a daily-cached value); pages now revalidate daily instead of yearly as a result |
+| `app/layout.tsx`, `components/layout/Footer/Footer.tsx` | Copyright year rendered on the server (a daily-cached value); pages now revalidate daily instead of yearly as a result |
 | `app/apple-icon.png`, `app/icon1.png`, `public/icon-192.png`, `public/icon-512.png` (new) | PNG icons rendered from `app/icon.svg` |
 | `app/manifest.ts` (new) | `/manifest.webmanifest`, theme and background `#121110` |
 | `sanity/queries.ts`, `sanity.types.ts` | New fields (`seoDescription`, `_updatedAt`, video `_createdAt`), `SITEMAP_QUERY`, `LLMS_QUERY`; types regenerated |

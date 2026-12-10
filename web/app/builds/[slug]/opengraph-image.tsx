@@ -1,4 +1,4 @@
-import { ogImage, ogSize } from '@/lib/og';
+import { ogImage, ogSize } from '@/lib/share-image';
 import { cachedSanity, PUBLISHED } from '@/sanity/live';
 import { BUILD_META_QUERY } from '@/sanity/queries';
 

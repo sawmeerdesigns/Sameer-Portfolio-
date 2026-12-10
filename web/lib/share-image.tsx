@@ -6,7 +6,7 @@ import { ImageResponse } from 'next/og';
 // Cached so routes that prerender their image (builds) can read the files at build time.
 async function font(weight: 400 | 500) {
   'use cache';
-  const b = await readFile(join(process.cwd(), `assets/Manrope-${weight}.ttf`));
+  const b = await readFile(join(process.cwd(), `assets/fonts/Manrope-${weight}.ttf`));
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 }
 

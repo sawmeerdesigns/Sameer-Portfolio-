@@ -1,6 +1,6 @@
 # Structured data
 
-JSON-LD, one `@graph` per page, built in `web/lib/schema.ts`. Every value comes from Sanity or from `PERSON` in `web/lib/site.ts`, and matches visible page text.
+JSON-LD, one `@graph` per page, built in `web/lib/structured-data.ts`. Every value comes from Sanity or from `PERSON` in `web/lib/site.ts`, and matches visible page text.
 
 ## Entities and links
 ```

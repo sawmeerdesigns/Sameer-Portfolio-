@@ -2,7 +2,7 @@ import { draftMode } from 'next/headers';
 import { Suspense } from 'react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero, visibleSections } from '@/components/sections';
-import { homeGraph } from '@/lib/schema';
+import { homeGraph } from '@/lib/structured-data';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';

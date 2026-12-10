@@ -8,7 +8,7 @@ import Loading from '@/app/loading';
 import { Contact } from '@/components/sections/Contact/Contact';
 import { externalLink, Icon } from '@/components/ui/Icon/Icon';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { buildGraph } from '@/lib/schema';
+import { buildGraph } from '@/lib/structured-data';
 import { OG_BASE } from '@/lib/site';
 import { urlFor } from '@/sanity/image';
 import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';

@@ -1,4 +1,4 @@
-import { ogImage, ogSize } from '@/lib/og';
+import { ogImage, ogSize } from '@/lib/share-image';
 
 export const alt = 'Sameer Acharya, product designer in Kathmandu';
 export const size = ogSize;
