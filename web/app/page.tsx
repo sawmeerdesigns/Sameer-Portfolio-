@@ -1,6 +1,6 @@
 import { draftMode } from 'next/headers';
 import { Suspense } from 'react';
-import { JsonLd } from '@/components/JsonLd';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero, visibleSections } from '@/components/sections';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';

@@ -6,14 +6,15 @@ import { Suspense } from 'react';
 import type { LivePerspective } from 'next-sanity/live';
 import Loading from '@/app/loading';
 import { Contact } from '@/components/sections/Contact/Contact';
-import { externalLink, Icon } from '@/components/Icon';
-import { JsonLd } from '@/components/JsonLd';
+import { externalLink, Icon } from '@/components/ui/Icon/Icon';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { buildGraph } from '@/lib/schema';
 import { OG_BASE } from '@/lib/site';
 import { urlFor } from '@/sanity/image';
 import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';
 import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY } from '@/sanity/queries';
 import type { BUILD_QUERY_RESULT } from '@/sanity.types';
+import './build.css';
 
 export async function generateStaticParams() {
   const { data } = await cachedSanity({ query: BUILD_SLUGS_QUERY, ...PUBLISHED });

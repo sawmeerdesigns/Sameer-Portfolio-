@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { externalLink, Icon, NewTab } from '@/components/Icon';
+import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
 import type { HOME_QUERY_RESULT, SETTINGS_QUERY_RESULT } from '@/sanity.types';
 import './Builds.css';
 

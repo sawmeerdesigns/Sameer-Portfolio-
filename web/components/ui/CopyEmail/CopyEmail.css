@@ -1,0 +1,1 @@
+.button-copy.is-copied:not(:hover) { color: var(--btn-text) }

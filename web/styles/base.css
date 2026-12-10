@@ -26,6 +26,7 @@ h1, h2, h3, p { margin: 0 }
 /* Row of buttons and links: hero, contact and the error pages */
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 40px }
 .text-link { font-size: 15px; color: var(--text-2); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .15s var(--ease) }
+.text-link:hover { color: var(--text) }
 
 /* Live demo / repository links: build cards and the build page */
 .code-links a { position: relative; z-index: 1 }
@@ -37,4 +38,9 @@ h1, h2, h3, p { margin: 0 }
 }
 @media (max-width: 700px) {
   .hero-actions { margin-top: 32px }
+}
+/* Touch screens: a bigger hit area for text links */
+@media (pointer: coarse) {
+  .text-link { position: relative }
+  .text-link::after { content: ""; position: absolute; inset: -12px -4px }
 }

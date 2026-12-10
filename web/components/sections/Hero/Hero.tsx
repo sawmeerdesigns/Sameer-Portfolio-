@@ -1,5 +1,5 @@
-import { CopyEmail } from '@/components/CopyEmail';
-import { externalLink, Icon, NewTab } from '@/components/Icon';
+import { CopyEmail } from '@/components/ui/CopyEmail/CopyEmail';
+import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
 import type { HOME_QUERY_RESULT, SETTINGS_QUERY_RESULT } from '@/sanity.types';
 import './Hero.css';
 

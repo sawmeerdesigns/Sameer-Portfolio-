@@ -1,0 +1,2 @@
+/* Draft preview only. Fixed, small, out of the way. */
+.draft-bar { position: fixed; right: 16px; bottom: 16px; z-index: 50; padding: 8px 12px; border-radius: 8px; background: var(--surface); color: var(--text); font-size: 14px; border: 1px solid var(--line-strong) }

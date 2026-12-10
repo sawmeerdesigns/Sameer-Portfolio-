@@ -3,14 +3,15 @@ import { Analytics } from '@vercel/analytics/next';
 import { Manrope, Roboto_Mono } from 'next/font/google';
 import { draftMode } from 'next/headers';
 import { cacheLife } from 'next/cache';
-import { DraftBar } from '@/components/DraftBar';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { IconSprite } from '@/components/Icon';
+// Global CSS first, so tokens, base and layout come before every component's own CSS.
+import '@/styles/globals.css';
+import { DraftBar } from '@/components/layout/DraftBar/DraftBar';
+import { Header } from '@/components/layout/Header/Header';
+import { Footer } from '@/components/layout/Footer/Footer';
+import { IconSprite } from '@/components/ui/Icon/Icon';
 import { OG_BASE, SITE_URL } from '@/lib/site';
 import { cachedSanity, SanityLive, PUBLISHED } from '@/sanity/live';
 import { NAV_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
-import '@/styles/globals.css';
 
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] });
 const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });

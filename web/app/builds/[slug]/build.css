@@ -1,0 +1,33 @@
+/* Build write-up header */
+.cs-hero { padding: 64px 0 48px }
+.cs-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 48px; font-size: 15px; color: var(--text-2); transition: color .15s var(--ease) }
+.cs-back:hover { color: var(--text) }
+.cs-hero h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.06; letter-spacing: -.03em; font-weight: 500; margin-top: 16px; max-width: 18ch }
+.cs-summary { max-width: 640px; margin-top: 24px; font-size: 22px; line-height: 1.5; color: var(--text-2) }
+.cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line) }
+.cs-meta dt { font: 14px var(--mono); color: var(--muted) }
+.cs-meta dd { margin: 8px 0 0; font-size: 16px }
+.cs-hero .code-links { margin-top: 24px }
+.build-post { max-width: 760px; padding: 16px 0 64px; font-size: 18px; line-height: 1.7; color: var(--text-2) }
+.build-post section { padding-top: 48px }
+.build-post h2 { font-size: 26px; font-weight: 500; line-height: 1.3; color: var(--text); margin: 0 0 16px }
+.build-post p + p, .build-post ul + p, .build-post p + ul { margin-top: 16px }
+.build-post section h2 + p, .build-post section h2 + ul { margin-top: 0 }
+.build-post section p + h2, .build-post section ul + h2 { margin-top: 48px }
+.build-post ul { margin: 0; padding-left: 20px }
+.build-post li + li { margin-top: 8px }
+.build-media { margin: 32px 0 0 }
+.build-media video, .build-media img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--surface) }
+.build-media figcaption { margin-top: 12px; font-size: 14px; color: var(--muted) }
+
+@media (max-width: 700px) {
+  .cs-hero { padding: 32px 0 32px }
+  .cs-back { margin-bottom: 32px }
+  .cs-summary { font-size: 18px }
+  .cs-meta { grid-template-columns: 1fr 1fr; margin-top: 32px }
+}
+/* Touch screens: a bigger hit area for the back link */
+@media (pointer: coarse) {
+  .cs-back { position: relative }
+  .cs-back::after { content: ""; position: absolute; inset: -12px -4px }
+}
