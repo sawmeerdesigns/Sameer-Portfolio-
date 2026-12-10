@@ -1,0 +1,39 @@
+/* Unslopped pass. Colours from design.md (Neutral + Brand ramps), type Manrope + Roboto Mono,
+   spacing on a 4px grid. */
+
+:root {
+  color-scheme: dark;
+  --bg: #121110;
+  --surface: #1e1b19;
+  --text: #faf9f7;
+  --text-2: #c7c0b5;
+  --muted: #aaa195;
+  --line: rgba(250, 249, 247, .08);
+  --line-section: rgba(250, 249, 247, .04);
+  --line-strong: rgba(250, 249, 247, .16);
+  --accent: #e4b64e;
+  --accent-text: #e4b64e;
+  --btn-bg: #faf9f7;
+  --btn-text: #121110;
+  --btn-hover: #ded9d0;
+  --error: #e47a73;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --max: 1200px;
+  --mono: var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9f7;
+  --surface: #ece9e3;
+  --text: #1e1b19;
+  --text-2: #514b44;
+  --muted: #756e66;
+  --line: rgba(30, 27, 25, .1);
+  --line-section: rgba(30, 27, 25, .048);
+  --line-strong: rgba(30, 27, 25, .2);
+  --accent-text: #765a1b;
+  --btn-bg: #1e1b19;
+  --btn-text: #faf9f7;
+  --btn-hover: #35312d;
+  --error: #91302c;
+}

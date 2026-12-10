@@ -10,7 +10,7 @@ import { IconSprite } from '@/components/Icon';
 import { OG_BASE, SITE_URL } from '@/lib/site';
 import { cachedSanity, SanityLive, PUBLISHED } from '@/sanity/live';
 import { NAV_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
-import './globals.css';
+import '@/styles/globals.css';
 
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] });
 const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });

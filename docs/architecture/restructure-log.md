@@ -179,3 +179,14 @@ Compare later runs against these numbers, using the same setup.
 - Prototype: `index.html`, `work.html`, `css/`, `js/`, `assets/` → `prototype/current/`; `prototype-v1/`, `prototype-v2/` → `prototype/archive/`; `PROTOTYPE.md` → `prototype/README.md`, with the paths updated and two lines on current/archive.
 - Links updated: root `README.md`, the comment in `web/app/robots.ts`, `prototype/README.md`. Plain filename mentions inside the moved docs (e.g. "`design.md`") were left as they are. The archived prototypes and the historical tree in `technical.md` are left untouched.
 - Checks: lint, typecheck and build pass; behaviour tests 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
+
+## Phase 2: Styles (2026-12-10)
+- `web/app/globals.css` → `web/styles/globals.css`. The import paths in `app/layout.tsx` and `app/global-error.tsx` now use `@/styles/globals.css`.
+- `styles/tokens.css`: the `:root` and `[data-theme="light"]` variables, unchanged.
+- `styles/base.css`: reset, element defaults, `.mono`, skip link, `.visually-hidden`, focus ring, `.icon`, `.button*`, `.text-link`, and the reduced-motion rules for `html` and `*`.
+- `styles/layout.css`: `.wrap`, `.section*`, the mobile `html`/`body` padding for the fixed bar, and the 700 px container/section rules.
+- `globals.css` now `@import`s the three files, followed by the section and component rules (Phases 3–4).
+- **Cascade check:** every rule that moved out of a late `@media` block was checked for an earlier rule with equal specificity on the same element and property. There were none. The computed-style diff confirms it.
+- **Token reuse:** no replacements. Every colour in base and layout already uses a variable. The remaining raw values (px sizes, `calc(100% - 64px)`, the font stack) match no token. Follow-up: consider spacing and radius tokens (there are none today).
+- `.nav-links a:hover, .text-link:hover, .footer a:hover` and the `pointer: coarse` block mix header, base and footer selectors. They stay in `globals.css` until Phase 4.
+- Checks: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).

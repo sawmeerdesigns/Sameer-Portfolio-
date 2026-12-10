@@ -1,5 +1,5 @@
 'use client';
-import './globals.css';
+import '@/styles/globals.css';
 
 // Only shows if the root layout itself fails, so it renders its own <html> and <body>.
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {

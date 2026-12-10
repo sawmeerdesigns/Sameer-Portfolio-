@@ -1,60 +1,8 @@
-/* Unslopped pass. Colours from design.md (Neutral + Brand ramps), type Manrope + Roboto Mono,
-   spacing on a 4px grid. */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
 
-:root {
-  color-scheme: dark;
-  --bg: #121110;
-  --surface: #1e1b19;
-  --text: #faf9f7;
-  --text-2: #c7c0b5;
-  --muted: #aaa195;
-  --line: rgba(250, 249, 247, .08);
-  --line-section: rgba(250, 249, 247, .04);
-  --line-strong: rgba(250, 249, 247, .16);
-  --accent: #e4b64e;
-  --accent-text: #e4b64e;
-  --btn-bg: #faf9f7;
-  --btn-text: #121110;
-  --btn-hover: #ded9d0;
-  --error: #e47a73;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  --max: 1200px;
-  --mono: var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #faf9f7;
-  --surface: #ece9e3;
-  --text: #1e1b19;
-  --text-2: #514b44;
-  --muted: #756e66;
-  --line: rgba(30, 27, 25, .1);
-  --line-section: rgba(30, 27, 25, .048);
-  --line-strong: rgba(30, 27, 25, .2);
-  --accent-text: #765a1b;
-  --btn-bg: #1e1b19;
-  --btn-text: #faf9f7;
-  --btn-hover: #35312d;
-  --error: #91302c;
-}
-
-* { box-sizing: border-box }
-html { scroll-behavior: smooth; scroll-padding-top: 72px }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 400 17px/1.6 var(--font-sans), Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none }
-button { font: inherit }
-h1, h2, h3, p { margin: 0 }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
-.wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto }
-.skip-link { position: absolute; left: 16px; top: -48px; z-index: 60; padding: 8px 12px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-text) }
-.skip-link:focus { top: 16px }
-.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px }
-.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+/* Section and component rules: they move next to their components in Phases 3 and 4. */
 
 /* Header: stays fixed at the top while scrolling */
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg) }
@@ -73,14 +21,6 @@ h1, h2, h3, p { margin: 0 }
 .theme-toggle { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; color: var(--text-2); font-size: 14px; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease) }
 .theme-toggle:hover { color: var(--text); background: var(--surface) }
 
-/* Buttons */
-.button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--text); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease) }
-.button:hover { background: var(--surface) }
-.button:active { transform: scale(.98) }
-.button-primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text) }
-.button-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover) }
-.text-link { font-size: 15px; color: var(--text-2); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .15s var(--ease) }
-
 /* Hero */
 .hero { padding: 96px 0 80px }
 .eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 24px }
@@ -89,15 +29,6 @@ h1, h2, h3, p { margin: 0 }
 .intro { max-width: 520px; margin-top: 32px; font-size: 20px; color: var(--text-2) }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 40px }
 .hero .hero-actions { gap: 12px }
-
-/* Sections */
-.section { padding: 96px 0; border-top: 1px solid var(--line-section) }
-/* The full-bleed strip's section draws its divider at content width, like the others */
-.section:not(.wrap) { border-top: 0; background: linear-gradient(var(--line-section), var(--line-section)) top center / min(var(--max), calc(100% - 64px)) 1px no-repeat }
-.section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px }
-.section-label { font: 400 14px var(--mono); color: var(--muted) }
-.section-title { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; margin-top: 12px }
-.section-note { max-width: 260px; font-size: 15px; color: var(--muted); text-align: right }
 
 /* Process */
 .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line) }
@@ -206,8 +137,6 @@ h1, h2, h3, p { margin: 0 }
 @media (max-width: 900px) {
   /* Bar: fixed at the top, then at the bottom once scrolled (html.nav-bottom), within thumb reach.
      80px tall, 24px icons in 48px targets, 4px between targets */
-  html { scroll-padding-top: 80px }
-  body { padding: 80px 0 calc(80px + env(safe-area-inset-bottom)) }
   .nav { height: 80px; border-bottom: 0 }
   .header-tools { gap: 4px; margin-right: -4px }
   .site-header { position: fixed; inset: 0 0 auto; border-bottom: 1px solid var(--line) }
@@ -231,15 +160,10 @@ h1, h2, h3, p { margin: 0 }
   .contact { grid-template-columns: 1fr; gap: 48px }
 }
 @media (max-width: 700px) {
-  .wrap { width: calc(100% - 32px) }
-  .section:not(.wrap) { background-size: calc(100% - 32px) 1px }
   .availability { display: none }
   .hero { padding: 80px 0 64px }
   .intro { font-size: 17px; margin-top: 24px }
   .hero-actions { margin-top: 32px }
-  .section { padding: 64px 0 }
-  .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 32px }
-  .section-note { text-align: left }
   .process-grid { grid-template-columns: 1fr }
   .process, .process + .process { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line) }
   .process h3 { margin-top: 16px }
@@ -292,13 +216,11 @@ h1, h2, h3, p { margin: 0 }
   .cs-meta { grid-template-columns: 1fr 1fr; margin-top: 32px }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
   .nav-bottom .site-header { animation: none }
   /* No loop: one set of tiles that scrolls sideways */
   .showcase { overflow-x: auto; scrollbar-width: none; mask-image: none; padding-inline: max(32px, calc((100% - var(--max)) / 2)) }
   .showcase-track { animation: none }
   .showcase-set[aria-hidden] { display: none }
-  * { transition: none !important }
 }
 
 /* Draft preview only. Fixed, small, out of the way. */
