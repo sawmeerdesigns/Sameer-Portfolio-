@@ -32,6 +32,17 @@ test('clicking anywhere on a build card opens its write-up; its own links stay s
   }
 });
 
+test('the name in the header takes you back to the top of the homepage', async ({ page }) => {
+  for (const start of ['/', '/#builds']) {
+    await page.goto(start);
+    await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
+    await page.locator('.brand').click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(page).toHaveURL(/\/$/);
+  }
+});
+
 test('unknown build shows the not-found page', async ({ page }) => {
   // Cache Components streams the shell first, so the status stays 200; Next adds noindex instead.
   await page.goto('/builds/does-not-exist');

@@ -59,7 +59,14 @@ export function Header({ availability, githubUrl, showServices = true, showBuild
   return (
     <header className="site-header" ref={headerRef}>
       <div className="wrap nav">
-        <Link className="brand" href="/">Sameer Acharya <span>Product designer</span></Link>
+        <Link className="brand" href="/" onClick={(e) => {
+          // Already on the homepage: Next won't scroll for the same URL, so go to the top here (smooth unless reduced motion, via CSS).
+          if (location.pathname !== '/') return;
+          e.preventDefault();
+          if (open) setMenu(false, false);
+          history.replaceState(history.state, '', '/');
+          scrollTo({ top: 0 });
+        }}>Sameer Acharya <span>Product designer</span></Link>
         <nav className="nav-links" id="site-menu" aria-label="Main navigation" ref={menuRef}
           onClick={(e) => { if ((e.target as Element).closest('a')) setMenu(false, false); }}>
           {showServices && <Link href="/#services">What I do<Icon name="right" /></Link>}
