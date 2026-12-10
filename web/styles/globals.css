@@ -21,15 +21,6 @@
 .theme-toggle { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; color: var(--text-2); font-size: 14px; cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease) }
 .theme-toggle:hover { color: var(--text); background: var(--surface) }
 
-/* Hero */
-.hero { padding: 96px 0 80px }
-.eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 24px }
-.hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -.03em; font-weight: 500; max-width: 19ch }
-.hero h1 span { color: var(--muted) }
-.intro { max-width: 520px; margin-top: 32px; font-size: 20px; color: var(--text-2) }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 40px }
-.hero .hero-actions { gap: 12px }
-
 /* Process */
 .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line) }
 .process { padding: 32px 32px 32px 0 }
@@ -161,9 +152,6 @@
 }
 @media (max-width: 700px) {
   .availability { display: none }
-  .hero { padding: 80px 0 64px }
-  .intro { font-size: 17px; margin-top: 24px }
-  .hero-actions { margin-top: 32px }
   .process-grid { grid-template-columns: 1fr }
   .process, .process + .process { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line) }
   .process h3 { margin-top: 16px }

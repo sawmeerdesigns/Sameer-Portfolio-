@@ -1,0 +1,12 @@
+/* Hero */
+.hero { padding: 96px 0 80px }
+.eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 24px }
+.hero h1 { font-size: clamp(40px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -.03em; font-weight: 500; max-width: 19ch }
+.hero h1 span { color: var(--muted) }
+.intro { max-width: 520px; margin-top: 32px; font-size: 20px; color: var(--text-2) }
+.hero .hero-actions { gap: 12px }
+
+@media (max-width: 700px) {
+  .hero { padding: 80px 0 64px }
+  .intro { font-size: 17px; margin-top: 24px }
+}

@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { draftMode } from 'next/headers';
 import { Suspense, type CSSProperties } from 'react';
 import { Contact } from '@/components/Contact';
-import { CopyEmail } from '@/components/CopyEmail';
 import { externalLink, Icon, NewTab } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
+import { Hero } from '@/components/sections/Hero/Hero';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
@@ -79,17 +79,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
   return (
     <>
       <JsonLd data={graph} />
-      <section className="wrap hero">
-        {home.heroEyebrow && <p className="eyebrow">{home.heroEyebrow}</p>}
-        <h1>{home.heroHeadline}{home.heroHighlight && <> <span>{home.heroHighlight}</span></>}</h1>
-        <p className="intro">{home.heroIntro}</p>
-        <div className="hero-actions">
-          {settings?.contactEmail && <CopyEmail email={settings.contactEmail} />}
-          {settings?.resumeUrl && (
-            <a className="button" href={settings.resumeUrl} {...externalLink}>Resume <Icon name="arrow" /><NewTab text=" (PDF, opens in a new tab)" /></a>
-          )}
-        </div>
-      </section>
+      <Hero home={home} settings={settings} />
 
       {shown.process && (
       <section className="wrap section" id="process">
