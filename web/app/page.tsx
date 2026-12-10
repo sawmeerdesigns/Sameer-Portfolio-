@@ -5,6 +5,7 @@ import { Contact } from '@/components/Contact';
 import { externalLink, Icon, NewTab } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero } from '@/components/sections/Hero/Hero';
+import { Process } from '@/components/sections/Process/Process';
 import { homeGraph } from '@/lib/schema';
 import { cachedSanity, previewPerspective } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
@@ -82,17 +83,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
       <Hero home={home} settings={settings} />
 
       {shown.process && (
-      <section className="wrap section" id="process">
-        <div className="section-head">
-          <div><p className="section-label">{num('process')} / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
-          <p className="section-note">A process shaped around the problem</p>
-        </div>
-        <div className="process-grid">
-          {home.processSteps?.map((p, i) => (
-            <article key={p._key} className="process"><div className="process-num">{String(i + 1).padStart(2, '0')}</div><h3>{p.title}</h3><p>{p.description}</p></article>
-          ))}
-        </div>
-      </section>
+      <Process home={home} n={num('process')} />
       )}
 
       {shown.services && (
