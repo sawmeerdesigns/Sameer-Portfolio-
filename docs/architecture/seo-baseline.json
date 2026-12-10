@@ -1,0 +1,286 @@
+{
+  "generatedAgainst": "local production build (next start), restructure/folder-structure @ c89cd11",
+  "pages": {
+    "/": {
+      "status": 200,
+      "title": "Sameer Acharya, product designer",
+      "description": "Sameer Acharya, product designer in Kathmandu and UI/UX designer at Futrix. Flows, interfaces and design systems for complex products, prototyped in code.",
+      "canonical": "http://localhost:3000",
+      "robots": null,
+      "og": {
+        "title": "Sameer Acharya, product designer",
+        "description": "Sameer Acharya, product designer in Kathmandu and UI/UX designer at Futrix. Flows, interfaces and design systems for complex products, prototyped in code.",
+        "image": "http://localhost:3000/opengraph-image",
+        "type": "website",
+        "url": null
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "image": "http://localhost:3000/opengraph-image"
+      },
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Person",
+              "@id": "http://localhost:3000/#person",
+              "name": "Sameer Acharya",
+              "url": "http://localhost:3000/",
+              "jobTitle": "Product Designer",
+              "description": "Sameer Acharya, product designer in Kathmandu and UI/UX designer at Futrix. Flows, interfaces and design systems for complex products, prototyped in code.",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "Futrix"
+              },
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Kathmandu",
+                "addressCountry": "NP"
+              },
+              "knowsAbout": [
+                "Product and UX design",
+                "Interface design",
+                "Design systems",
+                "AI product experiences",
+                "Prototyping and validation",
+                "Design collaboration"
+              ],
+              "sameAs": [
+                "https://www.instagram.com/sawmeer_acharya/",
+                "https://www.linkedin.com/in/sameer-acharya-905136217/",
+                "https://github.com/sawmeerdesigns",
+                "https://www.facebook.com/sameer.acharya.94174/"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "http://localhost:3000/#website",
+              "name": "Sameer Acharya",
+              "url": "http://localhost:3000/",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "http://localhost:3000/#person"
+              }
+            },
+            {
+              "@type": "ProfilePage",
+              "@id": "http://localhost:3000/#profilepage",
+              "url": "http://localhost:3000/",
+              "name": "Sameer Acharya, product designer",
+              "description": "Sameer Acharya, product designer in Kathmandu and UI/UX designer at Futrix. Flows, interfaces and design systems for complex products, prototyped in code.",
+              "inLanguage": "en",
+              "isPartOf": {
+                "@id": "http://localhost:3000/#website"
+              },
+              "mainEntity": {
+                "@id": "http://localhost:3000/#person"
+              },
+              "about": {
+                "@id": "http://localhost:3000/#person"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "/builds/figma-contributions": {
+      "status": 200,
+      "title": "Figma Contributions · Sameer Acharya",
+      "description": "Figma Contributions is an open-source, local-first app by Sameer Acharya that turns Figma version history into a GitHub-style contribution heatmap.",
+      "canonical": "http://localhost:3000/builds/figma-contributions",
+      "robots": null,
+      "og": {
+        "title": "Figma Contributions",
+        "description": "Figma Contributions is an open-source, local-first app by Sameer Acharya that turns Figma version history into a GitHub-style contribution heatmap.",
+        "image": "http://localhost:3000/builds/figma-contributions/opengraph-image/og",
+        "type": "article",
+        "url": null
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "image": "http://localhost:3000/builds/figma-contributions/opengraph-image/og"
+      },
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareSourceCode",
+              "@id": "http://localhost:3000/builds/figma-contributions#build",
+              "name": "Figma Contributions",
+              "description": "Figma Contributions is an open-source, local-first app by Sameer Acharya that turns Figma version history into a GitHub-style contribution heatmap.",
+              "url": "http://localhost:3000/builds/figma-contributions",
+              "author": {
+                "@id": "http://localhost:3000/#person"
+              },
+              "creator": {
+                "@id": "http://localhost:3000/#person"
+              },
+              "dateCreated": "2026",
+              "codeRepository": "https://github.com/sawmeerdesigns/Figma-Contributions",
+              "programmingLanguage": "TypeScript",
+              "targetProduct": {
+                "@type": "SoftwareApplication",
+                "name": "Figma Contributions",
+                "url": "https://figma-contributions.vercel.app"
+              },
+              "image": [
+                "http://localhost:3000/builds/figma-contributions/opengraph-image/og",
+                "https://cdn.sanity.io/images/svgtaqnl/production/455005300e84e34eeb6982bab9d81ecca74ae8e0-1960x1850.png?w=1600&auto=format",
+                "https://cdn.sanity.io/images/svgtaqnl/production/6bd0f00293adfeb24721c0aa8978800ce75cb6ba-1960x1850.png?w=1600&auto=format"
+              ],
+              "isPartOf": {
+                "@id": "http://localhost:3000/#website"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "http://localhost:3000/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Builds",
+                  "item": "http://localhost:3000/#builds"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Figma Contributions",
+                  "item": "http://localhost:3000/builds/figma-contributions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "/builds/sameer-design-system": {
+      "status": 200,
+      "title": "Sameer Design System · Sameer Acharya",
+      "description": "Sameer Design System is an open-source design system for a CRM by Sameer Acharya: 133 accessible components and blocks in light and dark, built from Figma.",
+      "canonical": "http://localhost:3000/builds/sameer-design-system",
+      "robots": null,
+      "og": {
+        "title": "Sameer Design System",
+        "description": "Sameer Design System is an open-source design system for a CRM by Sameer Acharya: 133 accessible components and blocks in light and dark, built from Figma.",
+        "image": "http://localhost:3000/builds/sameer-design-system/opengraph-image/og",
+        "type": "article",
+        "url": null
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "image": "http://localhost:3000/builds/sameer-design-system/opengraph-image/og"
+      },
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareSourceCode",
+              "@id": "http://localhost:3000/builds/sameer-design-system#build",
+              "name": "Sameer Design System",
+              "description": "Sameer Design System is an open-source design system for a CRM by Sameer Acharya: 133 accessible components and blocks in light and dark, built from Figma.",
+              "url": "http://localhost:3000/builds/sameer-design-system",
+              "author": {
+                "@id": "http://localhost:3000/#person"
+              },
+              "creator": {
+                "@id": "http://localhost:3000/#person"
+              },
+              "dateCreated": "2026",
+              "codeRepository": "https://github.com/sawmeerdesigns/SameerDesignSystem",
+              "programmingLanguage": "TypeScript",
+              "targetProduct": {
+                "@type": "SoftwareApplication",
+                "name": "Sameer Design System",
+                "url": "https://ds-psi-six.vercel.app"
+              },
+              "image": [
+                "http://localhost:3000/builds/sameer-design-system/opengraph-image/og",
+                "https://cdn.sanity.io/images/svgtaqnl/production/9a92293fbb350abdf579a41e6752961e1f6db290-2880x2000.png?w=1600&auto=format",
+                "https://cdn.sanity.io/images/svgtaqnl/production/8aac1d1fc8c1ea3d99f2dea5097bfb0c80448da0-2336x1380.png?w=1600&auto=format",
+                "https://cdn.sanity.io/images/svgtaqnl/production/8bdc0e86f0022e9ee79e37c84bc09922c132b3f7-2336x1340.png?w=1600&auto=format",
+                "https://cdn.sanity.io/images/svgtaqnl/production/225d68c850dc3ad2d6c8b4bc1f0a780a6d2f5f58-2336x2112.png?w=1600&auto=format",
+                "https://cdn.sanity.io/images/svgtaqnl/production/cc6b132509ee07b6eb4f2bfa5a83f36079f5592b-2336x1300.png?w=1600&auto=format"
+              ],
+              "isPartOf": {
+                "@id": "http://localhost:3000/#website"
+              },
+              "video": {
+                "@id": "http://localhost:3000/builds/sameer-design-system#video"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "http://localhost:3000/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Builds",
+                  "item": "http://localhost:3000/#builds"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Sameer Design System",
+                  "item": "http://localhost:3000/builds/sameer-design-system"
+                }
+              ]
+            },
+            {
+              "@type": "VideoObject",
+              "@id": "http://localhost:3000/builds/sameer-design-system#video",
+              "name": "Sameer Design System demo",
+              "description": "A demo of Sameer Design System. Sameer Design System is an open-source design system for a CRM by Sameer Acharya: 133 accessible components and blocks in light and dark, built from Figma.",
+              "contentUrl": "https://cdn.sanity.io/files/svgtaqnl/production/44877b307615417c733d79aa15206400d33e00aa.mp4",
+              "encodingFormat": "video/mp4",
+              "thumbnailUrl": "http://localhost:3000/builds/sameer-design-system/opengraph-image/og",
+              "uploadDate": "2026-12-08T14:47:22Z",
+              "author": {
+                "@id": "http://localhost:3000/#person"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "files": {
+    "/robots.txt": {
+      "status": 200,
+      "contentType": "text/plain",
+      "body": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: http://localhost:3000/sitemap.xml\n"
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "contentType": "application/xml",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>http://localhost:3000</loc>\n<lastmod>2026-12-09T14:48:06.000Z</lastmod>\n<priority>1</priority>\n</url>\n<url>\n<loc>http://localhost:3000/builds/figma-contributions</loc>\n<lastmod>2026-12-09T03:20:53.000Z</lastmod>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>http://localhost:3000/builds/sameer-design-system</loc>\n<lastmod>2026-12-09T03:20:53.000Z</lastmod>\n<priority>0.7</priority>\n</url>\n</urlset>\n"
+    },
+    "/llms.txt": {
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "# Sameer Acharya\n\n> Sameer Acharya, product designer in Kathmandu and UI/UX designer at Futrix. Flows, interfaces and design systems for complex products, prototyped in code.\n\nI’m Sameer Acharya, a product designer in Kathmandu and a UI/UX designer at Futrix. I shape flows, interfaces and design systems for complex products, and I prototype in code on the real tokens, which cut our design-to-dev handoff time in half.\n\n- Role: Product Designer; UI/UX designer at Futrix\n- Location: Kathmandu, Nepal\n- Website: http://localhost:3000/\n\n## What I do\n\n- Product and UX design: Flows, journeys, wireframes\n- Interface design: Responsive, considered UI\n- Design systems: Tokens, components, governance\n- AI product experiences: Human-centred AI workflows\n- Prototyping and validation: Test ideas before they scale\n- Design collaboration: Clear handoff, shared decisions\n\n## Builds\n\n- [Sameer Design System](http://localhost:3000/builds/sameer-design-system): A warm-neutral, gold-accent design system for a CRM, built from Figma and shipped as source: 133 accessible components and blocks in light and dark, installable with one command. (Open source, 2026) [Repository](https://github.com/sawmeerdesigns/SameerDesignSystem) · [Live demo](https://ds-psi-six.vercel.app)\n- [Figma Contributions](http://localhost:3000/builds/figma-contributions): GitHub’s contribution graph, for Figma. A local-first app that turns your files’ version history into a heatmap with streaks and per-project stats. Your token and data never leave your machine. (Open source, 2026) [Repository](https://github.com/sawmeerdesigns/Figma-Contributions) · [Live demo](https://figma-contributions.vercel.app)\n- [Clinica](https://github.com/sawmeerdesigns/Clinica): A clickable prototype of a patient appointment and hospital management system for City Hospital. One shared day plays out across every role: a visit the doctor completes shows up on the patient’s phone, and a walk-in the front desk registers lands in the doctor’s queue. (Prototype, 2026) [Repository](https://github.com/sawmeerdesigns/Clinica)\n\n## Profiles and contact\n\n- Instagram: https://www.instagram.com/sawmeer_acharya/\n- LinkedIn: https://www.linkedin.com/in/sameer-acharya-905136217/\n- GitHub: https://github.com/sawmeerdesigns\n- Facebook: https://www.facebook.com/sameer.acharya.94174/\n- Email: sawmeeracharya@gmail.com\n"
+    },
+    "/manifest.webmanifest": {
+      "status": 200,
+      "contentType": "application/manifest+json",
+      "body": "{\"name\":\"Sameer Acharya, product designer\",\"short_name\":\"Sameer Acharya\",\"description\":\"Portfolio of Sameer Acharya, product designer in Kathmandu.\",\"start_url\":\"/\",\"display\":\"browser\",\"background_color\":\"#121110\",\"theme_color\":\"#121110\",\"icons\":[{\"src\":\"/icon.svg\",\"sizes\":\"any\",\"type\":\"image/svg+xml\"},{\"src\":\"/icon-192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\"},{\"src\":\"/icon-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}]}"
+    },
+    "/this-page-does-not-exist": {
+      "status": 404
+    }
+  }
+}

@@ -1,0 +1,165 @@
+# Restructure log
+
+Plan: [folder-structure.md](folder-structure.md). Branch: `restructure/folder-structure`, cut from `sameer` @ 8c93db8 (= `main`, live on production).
+
+## Phase 0: Baseline (2026-12-10)
+
+Nothing was moved, renamed or deleted. Added: `web/tests/visual/` (spec + 12 screenshots), `docs/architecture/seo-baseline.json`, this log.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Lint (`pnpm lint` in web/) | Pass, 0 problems |
+| Typecheck (`tsc --noEmit` in web/) | Pass, 0 errors |
+| Production build (`pnpm build`) | Pass |
+| Behaviour tests (`tests/site.spec.ts`) | 31 passed, 3 skipped (34 = 17 tests × desktop + mobile) |
+| Visual tests (`tests/visual/pages.spec.ts`) | 12 screenshots; passed 3 runs in a row with zero difference |
+
+Nothing already fails.
+
+**How the tests were run.** Port 3100 (the one in `playwright.config.ts`) is taken on this machine by another app (known issue K-012), so the tests ran against `next start -p 3160` through a temporary config that was removed afterwards. To run them yourself, free port 3100 and run `pnpm test:e2e`.
+
+### Visual baseline
+- Pages: `/`, `/builds/sameer-design-system`, `/builds/figma-contributions` and a 404 (`/this-page-does-not-exist`), at 375, 768 and 1440 px wide, full page.
+- Settings: dark colour scheme (the site default), reduced motion, animations disabled, fonts and every image loaded, and the clock frozen at 2026-12-10 10:15 Kathmandu time, because the footer shows a live clock.
+- `<video>` elements are masked, because the native controls (buffer bar, time) differ from run to run.
+- The tests run only in the `desktop` project and set each width themselves.
+- **Limits:**
+  - The screenshots come from live Sanity content, so any content edit changes them. Re-baseline in a separate commit.
+  - The files are macOS renders (`*-darwin.png`). CI on Linux needs its own baseline (see the mismatches below).
+
+### SEO baseline
+`docs/architecture/seo-baseline.json`. It covers every sitemap URL (3) plus `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/manifest.webmanifest` and the 404 status. For each page it records the status, title, description, canonical, robots, Open Graph title, description, image, type and URL, the Twitter card and image, and the full JSON-LD. For each file it records the status, content type and body.
+- Captured from the local production build, so absolute URLs use the local `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000`). Later comparisons must use the same setup.
+- 404 returns 404 locally. On Vercel the first request to a new unknown slug can return 200 with noindex (K-009); that is unrelated to the restructure.
+
+### Content baseline (Sanity `production`)
+| Type | Count |
+|---|---|
+| codingProject | 3 (Figma Contributions, Sameer Design System, Clinica; Clinica has no slug, so it has no write-up page) |
+| project | 4 |
+| homePage | 1 |
+| siteSettings | 1 |
+| sanity.imageAsset | 7 |
+| sanity.fileAsset | 2 |
+| Drafts | 0 |
+| **Total** | **18** |
+
+Export: `~/sanity-backups/production-2026-12-10-pre-restructure.tar.gz` (11.6 MB, documents and assets). It is outside the repo.
+
+### Lighthouse (mobile, local production build)
+| Page | Performance | Accessibility | Best Practices | SEO | FCP / LCP / TBT / CLS |
+|---|---|---|---|---|---|
+| `/` | 100 | 100 | 96 | 100 | 0.8 s / 0.8 s / 10 ms / 0 |
+| `/builds/sameer-design-system` | 100 | 100 | 96 | 100 | 0.9 s / 0.9 s / 10 ms / 0 |
+
+Best Practices is 96 only because of console errors that happen locally and not on the live site:
+- Sanity rejects the live-updates connection from `localhost:3160` (CORS).
+- `/_vercel/insights/script.js` exists only on Vercel.
+
+Compare later runs against these numbers, using the same setup.
+
+### Vercel project settings (`vercel project inspect`)
+| Setting | Value |
+|---|---|
+| Root directory | `.` |
+| Framework | Next.js |
+| Build command | default (`next build`) |
+| Install command | default (detects the lockfile, so pnpm) |
+| Output | Next.js default |
+| Node | 26.x |
+| Git integration | **None.** Deploys are made with the CLI from `web/` (`vercel deploy --prod`), so only `web/` is uploaded. |
+
+## File map (current → planned)
+
+`?` = no clear home, or the plan doesn't fit; the owner decides.
+
+### web/
+| Current | Planned |
+|---|---|
+| app/* routes, icons, error/not-found/loading, manifest, robots, sitemap, llms.txt, opengraph-image | unchanged |
+| app/global-error.tsx, app/icon1.png | unchanged (missing from the plan's tree, but Next.js needs them in `app/`) |
+| app/globals.css | split into styles/tokens.css, base.css, layout.css, globals.css + section `.module.css` files |
+| app/page.tsx | stays; markup moves to components/sections/* |
+| components/Header.tsx, Footer.tsx, DraftBar.tsx | components/layout/Header/, Footer/, DraftBar/ |
+| components/Icon.tsx | components/ui/Icon/ |
+| components/CopyEmail.tsx | components/ui/CopyEmail/ (used by the hero and Contact) |
+| components/ContactSection.tsx | components/sections/Contact/ (the form) |
+| components/Contact.tsx | components/sections/Contact/ **?** It fetches from Sanity itself, which conflicts with rule 11 |
+| components/JsonLd.tsx | components/seo/JsonLd.tsx |
+| lib/site.ts | unchanged |
+| lib/schema.ts | lib/structured-data.ts |
+| lib/og.tsx | lib/share-image.tsx |
+| assets/Manrope-400.ttf, Manrope-500.ttf | **?** Fonts read by server code for share images, not served. The plan has `public/fonts/`, which would make them public; `lib/fonts/` or keeping `assets/` fits better |
+| sanity/client.ts, image.ts, live.ts | unchanged |
+| sanity/queries.ts | sanity/queries/{homePage,builds,designs,siteSettings}.ts |
+| sanity.types.ts | sanity/sanity.types.ts |
+| tests/site.spec.ts | tests/e2e/site.spec.ts |
+| tests/visual/* | unchanged |
+| public/icon-192.png, icon-512.png | unchanged |
+| next.config.ts, playwright.config.ts, tsconfig.json, eslint.config.mjs, package.json, .gitignore, .env.example | unchanged |
+| pnpm-lock.yaml, pnpm-workspace.yaml | **?** Depends on the package-manager decision (see the mismatches below) |
+| AGENTS.md, README.md | **?** Keep `web/AGENTS.md` (Next.js agent rules) or merge it into the root file |
+
+### studio/
+| Current | Planned |
+|---|---|
+| schemaTypes/homePage.ts, siteSettings.ts | schemaTypes/documents/ |
+| schemaTypes/codingProject.ts, project.ts | schemaTypes/documents/ (renamed to build.ts and design.ts only if Phase 6 goes ahead) |
+| schemaTypes/objects/titledItem.ts | unchanged |
+| schemaTypes/index.ts, structure.ts, presentation/resolve.ts, sanity.config.ts, sanity.cli.ts, README.md, eslint.config.mjs, tsconfig.json, .gitignore, static/.gitkeep | unchanged |
+| scripts/seed.ts | scripts/2026-11-16-seed.ts |
+| package.json, package-lock.json | **?** Package-manager decision |
+
+## Where the plan doesn't match this codebase
+
+1. **Sections.** The plan lists Hero, Designs, Builds, About, Experience and Contact. The site actually has:
+   - **Hero**
+   - **Process** ("How I work")
+   - **Services**
+   - **Builds**
+   - **Showcase** ("Designed by me": the design work from the `project` type, shown as a scrolling strip)
+   - **Contact**
+
+   There is no About or Experience section. The section folders should follow the site.
+2. **Package managers.** `web/` uses pnpm 11, with `pnpm-lock.yaml`, `packageManager` and `pnpm-workspace.yaml`. `studio/` uses npm (`package-lock.json`). The plan's root npm workspaces would:
+   - replace both lockfiles, which re-resolves every dependency;
+   - drop the security `overrides` in `web/pnpm-workspace.yaml` (patched dompurify, js-yaml, smol-toml, ws, minimatch and tar). npm needs a different syntax for them.
+
+   Alternatives: keep each app self-contained, or use a root **pnpm** workspace.
+3. **Vercel deploys from `web/` with the CLI and has no Git integration.**
+   - A root lockfile isn't uploaded when deploying from `web/`.
+   - Workspaces would mean deploying from the root with Root Directory = `web` (a Vercel setting the owner changes).
+   - CI would only gate merges if the GitHub repo is connected, or if pull requests are actually used. Today branches are merged locally.
+4. **TypeGen already works.** It is configured in `studio/sanity.cli.ts` and writes `web/sanity.types.ts`. All 9 queries already use `defineQuery`. The studio script is `typegen`, not `schema:extract`. A root `sanity-typegen.json` would replace a setup that already works.
+5. **Résumé and videos are already in Sanity.** The résumé is a file field on `siteSettings`, and the videos are file assets on `codingProject`. `public/` holds only 2 icons. That part of Phase 6 is already done.
+6. **Tokens already exist** as CSS variables in `:root` of `globals.css` (`--bg`, `--surface`, `--text`, `--line`, `--ease`, …). Rules 7–8 need a Figma variables source. **Unknown:** whether a Figma file with matching variables exists. Without one, "mirror Figma" can't be checked.
+7. **Root `AGENTS.md` is local-only.** Owner rule: it is never committed, and it's listed in `.git/info/exclude`. The plan wants a committed `AGENTS.md` that contains Parts 3 and 4. Options:
+   - commit a new root `AGENTS.md` and move the private memory protocol into `CLAUDE.md` or `memory/`;
+   - or put the rules in `docs/` and link to them.
+8. **CSS Modules change class names.** `tests/site.spec.ts` selects by class: `.brand`, `.button-copy`, `.code-project`, `.contact-form`, `.menu-toggle`, `.site-header`, `.theme-toggle`. Moving those into modules breaks the tests unless they switch to roles or `data-` attributes, which means editing tests. Some rules also cross components:
+   - `.nav-bottom .site-header` (a class on `<html>` styling the header)
+   - `[data-theme=light]` overrides
+   - the `prefers-reduced-motion` block
+
+   These need `:global(...)` and careful ordering.
+9. **Schema renames** (`codingProject` → `build`, `project` → `design`). Sanity can't change a document's `_type` in place: each document has to be recreated. `homePage` references those documents, so IDs must be kept or references rewritten in the same transaction. The rename has no visible effect for visitors, so I recommend skipping Phase 6 or deciding it separately.
+10. **The visual baseline is macOS-only and depends on content.**
+    - CI on Linux needs its own baseline, generated in the Playwright Docker image.
+    - Any content edit in the Studio fails the visual tests until the baseline is updated.
+11. **The plan's root `test` script** maps to `web`'s `test:e2e`, which builds first. There is no `test` or `test:visual` script yet.
+12. **Port 3100 is busy** on this machine (K-012), so `pnpm test:e2e` reuses the wrong server. Before relying on the tests, either free the port or move the Playwright port.
+
+## Decisions needed before Phase 1
+- Package manager and workspaces: npm workspaces as planned, a pnpm workspace, or no root workspace.
+- Vercel: keep CLI deploys from `web/`, or connect GitHub and set Root Directory = `web`.
+- Section list: follow the real sections (item 1).
+- `AGENTS.md`: what gets committed (item 7).
+- Figma variables: does a source exist (item 6)?
+- Phase 6 (schema renames): do it, skip it, or decide later (item 9).
+- Files marked `?` above.
+
+## Follow-ups found
+- `components/Contact.tsx` fetches from Sanity directly (rule 11).
+- Clinica has no slug, so it has no write-up page. That may be intentional.
