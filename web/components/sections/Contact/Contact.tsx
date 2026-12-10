@@ -1,11 +1,10 @@
-import { cachedSanity, PUBLISHED } from '@/sanity/live';
-import { SETTINGS_QUERY } from '@/sanity/queries';
+import type { SETTINGS_QUERY_RESULT } from '@/sanity.types';
 import { ContactSection } from './ContactSection';
 
-// Server wrapper: reads the email and LinkedIn link from Site settings.
-export async function Contact({ label }: { label: string }) {
-  const { data } = await cachedSanity({ query: SETTINGS_QUERY, ...PUBLISHED });
-  if (!data?.contactEmail) return null;
-  const linkedinUrl = data.socialLinks?.find((s) => s.platform === 'LinkedIn')?.url;
-  return <ContactSection label={label} email={data.contactEmail} linkedinUrl={linkedinUrl} />;
+// Takes the email and LinkedIn link from the *published* Site settings (also in draft preview),
+// which the route fetches with SETTINGS_QUERY and PUBLISHED.
+export function Contact({ label, settings }: { label: string; settings: SETTINGS_QUERY_RESULT }) {
+  if (!settings?.contactEmail) return null;
+  const linkedinUrl = settings.socialLinks?.find((s) => s.platform === 'LinkedIn')?.url;
+  return <ContactSection label={label} email={settings.contactEmail} linkedinUrl={linkedinUrl} />;
 }

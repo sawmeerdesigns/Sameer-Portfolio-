@@ -12,7 +12,7 @@ import { buildGraph } from '@/lib/structured-data';
 import { OG_BASE } from '@/lib/site';
 import { urlFor } from '@/sanity/image';
 import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';
-import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY } from '@/sanity/queries';
+import { BUILD_META_QUERY, BUILD_QUERY, BUILD_SLUGS_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 import type { BUILD_QUERY_RESULT } from '@/sanity.types';
 import './build.css';
 
@@ -70,7 +70,10 @@ async function BuildRoute({ params }: Pick<PageProps<'/builds/[slug]'>, 'params'
 }
 
 async function BuildContent({ slug, perspective }: { slug: string; perspective: LivePerspective }) {
-  const { data: b } = await cachedSanity({ query: BUILD_QUERY, params: { slug }, perspective, stega: false });
+  const [{ data: b }, { data: settings }] = await Promise.all([
+    cachedSanity({ query: BUILD_QUERY, params: { slug }, perspective, stega: false }),
+    cachedSanity({ query: SETTINGS_QUERY, ...PUBLISHED }), // for Contact
+  ]);
   if (!b) notFound();
 
   const meta = [['Status', b.status], ['Year', b.year], ['Language', b.language], ['Stack', b.stack?.join(' · ')]].filter(
@@ -129,7 +132,7 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
           </section>
         )}
       </article>
-      <Contact label="Contact" />
+      <Contact label="Contact" settings={settings} />
     </>
   );
 }

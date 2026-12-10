@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Hero, visibleSections } from '@/components/sections';
 import { homeGraph } from '@/lib/structured-data';
-import { cachedSanity, previewPerspective } from '@/sanity/live';
+import { cachedSanity, previewPerspective, PUBLISHED } from '@/sanity/live';
 import type { LivePerspective } from 'next-sanity/live';
 import { HOME_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 
@@ -19,9 +19,10 @@ async function DraftHome() {
 }
 
 async function HomeContent({ perspective }: { perspective: LivePerspective }) {
-  const [{ data: home }, { data: settings }] = await Promise.all([
+  const [{ data: home }, { data: settings }, { data: publishedSettings }] = await Promise.all([
     cachedSanity({ query: HOME_QUERY, perspective, stega: false }),
     cachedSanity({ query: SETTINGS_QUERY, perspective, stega: false }),
+    cachedSanity({ query: SETTINGS_QUERY, ...PUBLISHED }), // for Contact; the same cached read when not previewing
   ]);
   if (!home) return null;
   const sections = visibleSections(home);
@@ -36,7 +37,7 @@ async function HomeContent({ perspective }: { perspective: LivePerspective }) {
     <>
       <JsonLd data={graph} />
       <Hero home={home} settings={settings} />
-      {sections.map(({ key, Component, n }) => <Component key={key} home={home} settings={settings} n={n} />)}
+      {sections.map(({ key, Component, n }) => <Component key={key} home={home} settings={settings} publishedSettings={publishedSettings} n={n} />)}
     </>
   );
 }

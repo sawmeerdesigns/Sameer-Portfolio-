@@ -204,3 +204,24 @@ One commit per section, each passing every check: Hero (6f5d6eb), Process (70e4f
 - Section props: `{ home, n }`, plus `settings` for Hero and Builds. Contact keeps its `label` prop until Phase 4.
 - **Check tooling fix:** Chrome sometimes reports `auto` horizontal margins as 0 before layout settles (seen on `article.build-post`). The style dump now records each element's box (left, width, top, height) instead of `margin-left/right/inline-*`. The baseline was regenerated with the same script from a clean build of e64502b in a separate worktree, and verified identical on two runs.
 - Checks after every step: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
+
+## Phase 4: Components, lib, fonts and Contact (2026-12-10)
+- **b768f20, regroup.**
+  - `Header`, `Footer` and `DraftBar` → `components/layout/<Name>/`; `Icon` and `CopyEmail` → `components/ui/<Name>/`; `JsonLd` → `components/seo/`. Each component imports its own CSS.
+  - Mixed selector lists were split by owner:
+    - `.nav-links a:hover` → Header; `.text-link:hover` → base; `.footer a:hover` → Footer.
+    - The `pointer: coarse` hit areas went to Header, Footer, base and the build page.
+  - Build-page rules → `app/builds/[slug]/build.css`, imported by that route. The `.cs-missing` status-page rules (404, error, loading) → `layout.css`.
+  - `styles/globals.css` now only imports `tokens.css`, `base.css` and `layout.css`. In `app/layout.tsx` it is imported first, so the global CSS comes before every component's CSS.
+- **8b225b6, renames.**
+  - `lib/schema.ts` → `lib/structured-data.ts`; `lib/og.tsx` → `lib/share-image.tsx`.
+  - `assets/Manrope-*.ttf` → `assets/fonts/`, and the read path was updated.
+  - Path mentions updated in `docs/seo/SEO-IMPLEMENTATION.md` and `STRUCTURED-DATA.md`.
+  - The 3 share images are byte-identical to the Phase 0 build (md5).
+- **Contact data (own commit).**
+  - `Contact` no longer fetches. It takes the Site settings as a prop, and both routes (homepage, build page) fetch them with `SETTINGS_QUERY` and `PUBLISHED`.
+  - Behaviour is unchanged on purpose: Contact always used the *published* settings, even in draft preview, so the homepage passes `publishedSettings` separately from its perspective-following `settings`. When not previewing, both are the same cached read.
+  - No component under `components/` calls Sanity now. `DraftBar` only renders the visual-editing bridge.
+- The build route table (static/dynamic per route and its revalidate times) is identical to Phase 0.
+- Checks after each commit: lint, typecheck and build pass; 31 passed / 3 skipped; visual 12/12 with zero difference; SEO identical; computed styles identical (56 states).
+- **Not covered by automated checks:** hover colours (reasoned through specificity: every moved hover rule wins on specificity, not order) and draft-mode rendering (needs the Studio; part of the owner's preview check).
