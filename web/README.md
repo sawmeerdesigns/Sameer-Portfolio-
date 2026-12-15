@@ -11,7 +11,7 @@ pnpm test:e2e     # build, then Playwright on desktop and mobile: flows, axe (bo
 
 ## Where things live
 Full map and rules: `../docs/architecture/folder-structure.md`.
-- `app/`: routes only. `page.tsx` fetches the homepage content and renders the sections; `builds/[slug]/` is the build write-up (with its `build.css`)
+- `app/`: routes only. `page.tsx` fetches the homepage content and renders the sections; `builds/[slug]/` fetches a build; its markup is `components/build/BuildPost`
 - `components/sections/`: one folder per homepage section (component + its CSS); `index.ts` decides which show and their 01, 02… numbers
 - `components/layout/` (header, footer, draft bar), `components/ui/` (icons), `components/seo/` (JSON-LD)
 - `styles/`: `tokens.css`, `base.css`, `layout.css`; `globals.css` @imports them and every component's co-located CSS (one stylesheet)

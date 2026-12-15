@@ -150,6 +150,7 @@ sameer-portfolio/
 | A section's layout or style | `web/components/sections/<Section>/` |
 | Colours, type scale, spacing | `web/styles/tokens.css` |
 | Header, footer | `web/components/layout/` |
+| Build write-up page layout or style | `web/components/build/` |
 | A new content field | `studio/schemaTypes/` → `web/sanity/queries.ts` → `cd studio && npm run typegen` → component |
 | SEO defaults, structured data | `web/app/layout.tsx`, `web/lib/structured-data.ts` |
 | Security headers, redirects | `web/next.config.ts` |

@@ -19,4 +19,4 @@
 @import '../components/sections/Contact/Contact.css';
 
 /* Build write-up page */
-@import '../app/builds/[slug]/build.css';
+@import '../components/build/BuildPost.css';
