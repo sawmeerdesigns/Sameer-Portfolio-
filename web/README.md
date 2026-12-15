@@ -26,6 +26,7 @@ Full map and rules: `../docs/architecture/folder-structure.md`.
 ## Before deploying
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain. Canonical links, share images and the sitemap use it (defaults to localhost).
 - Set `SANITY_API_READ_TOKEN` (Viewer role) and `NEXT_PUBLIC_SANITY_STUDIO_URL` (the deployed Studio) on the host.
+- Set `SANITY_REVALIDATE_SECRET` on the host and add the Sanity webhook (sanity.io/manage → API → Webhooks): URL `https://sameeracharya.com.np/api/revalidate`, method POST, trigger on create/update/delete, filter empty, projection empty, same secret. Without it, publishing only refreshes the site while a browser has it open.
 - Run `pnpm audit --prod` in `web/` and `studio/`, then `pnpm update` / `npm update` and re-run `pnpm test:e2e`. Repeat monthly and before each release.
 
 Content editing is documented in `../studio/README.md`.
