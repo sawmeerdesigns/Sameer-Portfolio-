@@ -163,7 +163,7 @@ sameer-portfolio/
 | Regenerate types | `cd studio && npm run typegen` |
 | Lint / typecheck | `cd web && pnpm lint` / `cd web && pnpm exec tsc --noEmit` |
 | Build | `cd web && pnpm build` |
-| Behaviour + visual tests | `cd web && pnpm test:e2e` (builds, then runs Playwright on port 3100) |
+| Behaviour + visual tests | `cd web && pnpm test:e2e` (builds, then runs Playwright on port 3160) |
 | Deploy | `cd web && vercel deploy` (preview) / `vercel deploy --prod` (owner approval) |
 
 There is no CI workflow for now (no pull requests). Every check runs locally before merging.

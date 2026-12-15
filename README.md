@@ -34,7 +34,7 @@ After changing a schema or a query, run `cd studio && npm run typegen` (regenera
 ```sh
 cd web
 pnpm lint && pnpm exec tsc --noEmit && pnpm build
-pnpm test:e2e      # builds, then Playwright on port 3100: behaviour tests and the visual baseline (macOS)
+pnpm test:e2e      # builds, then Playwright on port 3160: behaviour tests and the visual baseline (macOS)
 vercel deploy      # preview; production (`vercel deploy --prod`) only with the owner's approval
 ```
 
