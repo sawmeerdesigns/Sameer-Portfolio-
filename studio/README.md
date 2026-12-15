@@ -21,7 +21,7 @@ The schema type `codingProject` holds the **builds** (listed as "Builds"), and t
 
 | Studio item | Where it shows on the site |
 |---|---|
-| **Homepage** | Hero text, the order of selected work and builds, "How I work" steps, "What I do" services, "In the details" images |
+| **Homepage** | Hero text, the order of builds, "How I work" steps, "What I do" services, "In the details" images |
 | **Site settings** | Contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
 | **Case studies** | Not shown on the site at the moment: there is no case study page or card. The documents are kept |
 | **Builds** | A card in the builds section |
@@ -36,14 +36,14 @@ Open **Presentation** in the Studio sidebar. It shows the site with your unpubli
 
 **Homepage → In the details** takes images for the sideways strip. Each needs alt text, and the caption is optional. While it's empty, the site shows the built-in coded tiles.
 
-## Add a case study
+## Add a build
 
-1. **Case studies → +**. Fill in the **Overview** tab: title, slug (press *Generate*), summary, disciplines, year.
-2. Add a **cover image**, or pick a coded **illustration** instead. One of the two is required. Covers are decorative (the card link already names the study), so they need no alt text.
-3. Fill in the **Case study** tab. Context paragraphs are separated by a blank line. Leave **Concept project** on unless the work shipped with real results.
-4. **Publish**, then open **Homepage → Selected work**, add the study, drag it into place and publish the Homepage too. A study that isn't listed there has a page but no card.
+1. **Builds → +**. Fill in title, slug (press *Generate*; without a slug the build gets a card but no write-up page), summary, year, language and stack. **SEO description** is optional and falls back to the summary.
+2. Repository and demo links must start with `https://`. An empty link is hidden rather than shown as a dead button.
+3. For the write-up page, fill in **Why I built it**, and optionally a demo video and **What I built** screenshots (each needs alt text).
+4. **Publish**, then open **Homepage → Builds**, add the build, drag it into place and publish the Homepage too. **Hide from site** takes a build off the site without deleting it.
 
-Builds work the same way. Add them to **Homepage → Builds** to show them. Repository and demo links must start with `https://`, and an empty link is hidden rather than shown as a dead button.
+Case studies can still be edited, but nothing on the site shows them.
 
 ## Writing rules
 
