@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon/Icon';
 
 function legacyCopy(text: string) {
@@ -12,8 +12,10 @@ function legacyCopy(text: string) {
   if (!ok) throw new Error('copy failed');
 }
 
-// Hero "Copy email": Clipboard API, with a legacy fallback for older browsers.
-export function CopyEmail({ email: EMAIL }: { email: string }) {
+// "Copy email": Clipboard API, with a legacy fallback for older browsers. The hero uses the default button;
+// Contact passes its own className and idle content (the address itself).
+type Props = { email: string; className?: string; idle?: ReactNode };
+export function CopyEmail({ email: EMAIL, className = 'button button-primary button-copy', idle }: Props) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [status, setStatus] = useState('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -35,8 +37,8 @@ export function CopyEmail({ email: EMAIL }: { email: string }) {
 
   return (
     <>
-      <button className={`button button-primary button-copy${state === 'copied' ? ' is-copied' : ''}`} type="button" onClick={copy}>
-        {state === 'copied' ? <>Copied <Icon name="check" /></> : state === 'failed' ? EMAIL : <>Copy email <Icon name="copy" /></>}
+      <button className={`${className}${state === 'copied' ? ' is-copied' : ''}`} type="button" onClick={copy}>
+        {state === 'copied' ? <>Copied <Icon name="check" /></> : state === 'failed' ? EMAIL : idle ?? <>Copy email <Icon name="copy" /></>}
       </button>
       <span className="visually-hidden" role="status" aria-live="polite">{status}</span>
     </>

@@ -166,7 +166,6 @@ export type SiteSettings = {
   contactLabel?: string;
   contactHeading?: string;
   contactHighlight?: string;
-  contactIntro?: string;
   resume?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
@@ -340,7 +339,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/sanity/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  contactLabel, contactHeading, contactHighlight, contactIntro,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription,  _updatedAt}
+// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  contactLabel, contactHeading, contactHighlight,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription,  _updatedAt}
 export type SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
@@ -348,7 +347,6 @@ export type SETTINGS_QUERY_RESULT =
       contactLabel: null;
       contactHeading: null;
       contactHighlight: null;
-      contactIntro: null;
       resumeUrl: null;
       socialLinks: null;
       seoDescription: null;
@@ -360,7 +358,6 @@ export type SETTINGS_QUERY_RESULT =
       contactLabel: null;
       contactHeading: null;
       contactHighlight: null;
-      contactIntro: null;
       resumeUrl: null;
       socialLinks: null;
       seoDescription: string | null;
@@ -372,7 +369,6 @@ export type SETTINGS_QUERY_RESULT =
       contactLabel: string | null;
       contactHeading: string | null;
       contactHighlight: string | null;
-      contactIntro: string | null;
       resumeUrl: string | null;
       socialLinks: Array<{
         _key: string;
@@ -603,7 +599,7 @@ export type NAV_QUERY_RESULT =
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  contactLabel, contactHeading, contactHighlight, contactIntro,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  contactLabel, contactHeading, contactHighlight,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  showProcess, showServices, showBuilds, showShowcase, showContact,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  processLabel, processTitle, processNote, servicesLabel, servicesTitle, buildsLabel, buildsTitle, buildsNote,\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption },\n  _updatedAt\n}': HOME_QUERY_RESULT;
     '*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{\n  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType, _createdAt },\n  "videoSeconds": demoVideoSeconds,\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
     '*[_type == "codingProject" && defined(slug.current) && hidden != true]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;

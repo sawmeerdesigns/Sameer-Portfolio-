@@ -77,21 +77,22 @@ test('copy email puts the address on the clipboard', async ({ page, context, bro
   await expect(page.locator('.button-copy')).toHaveText(/Copy email/, { timeout: 4000 });
 });
 
-test('contact form flags empty and invalid fields', async ({ page }) => {
+test('contact: band opens a pre-filled email; the address copies on click', async ({ page, context, browserName }) => {
   await page.goto('/');
-  const form = page.locator('.contact-form');
-  const status = form.getByRole('status');
-  await form.getByRole('button', { name: 'Send message' }).click();
-  await expect(status).toHaveText('Please fill in your name, email and message');
-  await expect(form.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true');
-  await expect(form.getByLabel('Name')).toBeFocused();
+  const band = page.locator('.talk-band');
+  const href = await band.getAttribute('href');
+  expect(href).toMatch(/^mailto:[^?]+@[^?]+\?subject=/);
+  expect(decodeURIComponent(href!)).toContain('Let’s work together');
+  // The repeated copy of the band text is hidden from screen readers.
+  await expect(band.locator('.talk-run').nth(1)).toHaveAttribute('aria-hidden', 'true');
 
-  await form.getByLabel('Name').fill('Test');
-  await expect(form.getByLabel('Name')).toHaveAttribute('aria-invalid', 'false');
-  await form.getByLabel('Email').fill('not-an-email');
-  await form.getByLabel('Message').fill('Hello');
-  await form.getByRole('button', { name: 'Send message' }).click();
-  await expect(status).toHaveText('Please enter a valid email address');
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const email = page.locator('.talk-email');
+  const address = (await email.textContent())!.trim();
+  await email.click();
+  await expect(email).toHaveText(/Copied/);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  await expect(email).toHaveText(address, { timeout: 4000 });
 });
 
 test.describe('mobile menu', () => {

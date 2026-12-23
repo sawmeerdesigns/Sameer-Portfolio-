@@ -54,7 +54,7 @@ sameer-portfolio/
 │   │   │       ├── page.tsx
 │   │   │       └── opengraph-image.tsx
 │   │   ├── api/
-│   │   │   ├── contact/route.ts
+│   │   │   ├── revalidate/route.ts  Sanity publish webhook
 │   │   │   └── draft-mode/           enable / disable
 │   │   ├── sitemap.ts
 │   │   ├── robots.ts
@@ -76,7 +76,7 @@ sameer-portfolio/
 │   │   │   ├── Services/             "What I do"
 │   │   │   ├── Builds/               Coding projects (Sanity: codingProject)
 │   │   │   ├── Showcase/             Design tiles (Sanity: homePage.showcase; designs are type project)
-│   │   │   ├── Contact/              Section + contact form
+│   │   │   ├── Contact/              "Let’s talk" band, copy email, social links (form removed 2026-12-23)
 │   │   │   └── index.ts              Which sections show, in what order, and their 01/02… numbers
 │   │   ├── layout/                 # Site chrome: Header/, Footer/, DraftBar/
 │   │   ├── ui/                     # Small pieces used by 2+ places: Icon/

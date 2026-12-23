@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { Manrope, Roboto_Mono } from 'next/font/google';
+import { Bebas_Neue, Manrope, Roboto_Mono } from 'next/font/google';
 import { draftMode } from 'next/headers';
 import { cacheLife } from 'next/cache';
 // Global CSS first, so tokens, base and layout come before every component's own CSS.
@@ -15,6 +15,7 @@ import { NAV_QUERY, SETTINGS_QUERY } from '@/sanity/queries';
 
 const sans = Manrope({ variable: '--font-sans', subsets: ['latin'] });
 const mono = Roboto_Mono({ variable: '--font-mono', subsets: ['latin'] });
+const display = Bebas_Neue({ variable: '--font-display', subsets: ['latin'], weight: '400' });
 
 // A Sanity outage must not take down every page: header and footer fall back to their empty states.
 const getSettings = async () => {
@@ -62,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const { isEnabled: isDraft } = await draftMode();
   const year = await currentYear();
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

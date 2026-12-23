@@ -1,75 +1,40 @@
-'use client';
-import { useId, useState, type FormEvent } from 'react';
-import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
+import { externalLink } from '@/components/ui/Icon/Icon';
+import { CopyEmail } from '@/components/sections/Hero/CopyEmail';
 
-type Field = HTMLInputElement | HTMLTextAreaElement;
+type Social = { _key: string; platform: string; url: string };
+type Props = { label: string; heading: string; highlight?: string | null; email: string; socials: Social[] };
 
-// Sends through /api/contact; if that fails, falls back to the visitor's mail app.
-type Props = { label: string; heading: string; highlight?: string | null; intro?: string | null; email: string; linkedinUrl?: string };
-export function ContactSection({ label, heading, highlight, intro, email: EMAIL, linkedinUrl }: Props) {
-  const [status, setStatus] = useState('');
-  const [sending, setSending] = useState(false);
-  // Unique ids: Next keeps the previous page mounted (hidden) after navigation, so fixed ids would collide.
-  const id = useId();
+// Contact: one intro line, a big scrolling "Let's talk" band that opens a pre-filled email,
+// the address (click to copy) and the social links. Owner's request 2026-12-23, mixing two references.
+const BAND = ['Building something?', 'Let’s talk', '—', 'Let’s collaborate', '—'];
 
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const fields = [...form.querySelectorAll<Field>('input:not(.hp), textarea')];
-    fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
-    const firstInvalid = fields.find((f) => !f.checkValidity());
-    if (firstInvalid) {
-      setStatus(firstInvalid.type === 'email' && firstInvalid.value
-        ? 'Please enter a valid email address'
-        : 'Please fill in your name, email and message');
-      firstInvalid.focus();
-      return;
-    }
-    const data = new FormData(form);
-    const get = (k: string) => String(data.get(k)).trim();
-    setSending(true);
-    setStatus('Sending…');
-    const ok = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: get('name'), email: get('email'), message: get('message'), website: get('website') }),
-    }).then((r) => r.ok, () => false);
-    setSending(false);
-    if (ok) {
-      form.reset();
-      setStatus('Thanks, your message is on its way. I’ll reply by email.');
-      return;
-    }
-    const subject = `Portfolio enquiry from ${get('name')}`;
-    const body = `${get('message')}\n\n${get('name')}\n${get('email')}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus(`The message couldn’t be sent from here, so your email app should open with it filled in. If it doesn’t, write to ${EMAIL}.`);
-  };
-
-  const clearValid = (e: FormEvent<HTMLFormElement>) => {
-    const t = e.target as Field;
-    if (t.getAttribute('aria-invalid') === 'true' && t.checkValidity()) t.setAttribute('aria-invalid', 'false');
-  };
-
+export function ContactSection({ label, heading, highlight, email, socials }: Props) {
+  const mailto = `mailto:${email}?subject=${encodeURIComponent('Let’s work together')}&body=${encodeURIComponent('Hi Sameer,\n\nI’d like to talk about…')}`;
+  const run = (hidden?: boolean) => (
+    <span className="talk-run" aria-hidden={hidden || undefined}>
+      {BAND.map((w, i) => <span key={i}>{w}</span>)}
+    </span>
+  );
   return (
-    <section className="wrap contact" id="contact">
-      <div className="contact-copy">
+    <section className="contact-talk" id="contact">
+      <div className="wrap talk-top">
         <p className="section-label">{label}</p>
-        <h2>{heading}{highlight && <> <span>{highlight}</span></>}</h2>
-        {intro && <p>{intro}</p>}
-        <div className="hero-actions">
-          <a className="button button-primary" href={`mailto:${EMAIL}`}>Say hello <Icon name="arrow" /></a>
-          {linkedinUrl && <a className="text-link" href={linkedinUrl} {...externalLink}>LinkedIn<NewTab /></a>}
-        </div>
+        <p className="talk-intro">{heading}{highlight && <> <a href={mailto}>{highlight}</a></>}</p>
       </div>
-      <form className="contact-form" noValidate onSubmit={submit} onInput={clearValid}>
-        <div className="field"><label htmlFor={`${id}-name`}>Name</label><input id={`${id}-name`} name="name" type="text" autoComplete="name" required /></div>
-        <div className="field"><label htmlFor={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autoComplete="email" required /></div>
-        <div className="field field-full"><label htmlFor={`${id}-message`}>Message</label><textarea id={`${id}-message`} name="message" maxLength={5000} required /></div>
-        <input className="hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        <p className="form-status" role="status" aria-live="polite">{status}</p>
-        <div className="form-actions"><button className="button" type="submit" disabled={sending}>Send message</button><p className="form-note">Goes straight to my inbox. I’ll reply to the email you give.</p></div>
-      </form>
+
+      {/* The whole band is one link; the run is repeated so the loop has no gap. */}
+      <a className="talk-band" href={mailto} aria-label={`Let’s talk: email ${email}`}>
+        <span className="talk-track">{run()}{run(true)}</span>
+      </a>
+
+      <div className="wrap talk-bottom">
+        <CopyEmail email={email} className="talk-email" idle={email} />
+        {socials.length > 0 && (
+          <ul className="talk-socials">
+            {socials.map((s) => <li key={s._key}><a href={s.url} {...externalLink}>{s.platform}</a></li>)}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

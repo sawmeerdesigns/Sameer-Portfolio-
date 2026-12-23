@@ -6,16 +6,14 @@ import { ContactSection } from './ContactSection';
 // Heading text also comes from Site settings, so the homepage and the build pages match. `n` is the homepage section number.
 export function Contact({ n, settings }: { n?: string; settings: SETTINGS_QUERY_RESULT }) {
   if (!settings?.contactEmail) return null;
-  const linkedinUrl = settings.socialLinks?.find((s) => s.platform === 'LinkedIn')?.url;
   const label = settings.contactLabel ?? 'Contact';
   return (
     <ContactSection
       label={n ? `${n} / ${label}` : label}
-      heading={settings.contactHeading ?? 'Have a good problem?'}
+      heading={settings.contactHeading ?? 'Have a project, a collab or an idea?'}
       highlight={settings.contactHighlight}
-      intro={settings.contactIntro}
       email={settings.contactEmail}
-      linkedinUrl={linkedinUrl}
+      socials={settings.socialLinks ?? []}
     />
   );
 }

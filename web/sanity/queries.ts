@@ -3,7 +3,7 @@ import { defineQuery } from 'next-sanity';
 export const SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
   contactEmail,
   availability,
-  contactLabel, contactHeading, contactHighlight, contactIntro,
+  contactLabel, contactHeading, contactHighlight,
   "resumeUrl": resume.asset->url,
   socialLinks[]{ _key, platform, url },
   seoDescription,

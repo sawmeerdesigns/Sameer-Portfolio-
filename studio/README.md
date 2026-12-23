@@ -22,7 +22,7 @@ The schema type `codingProject` holds the **builds** (listed as "Builds"). The n
 | Studio item | Where it shows on the site |
 |---|---|
 | **Homepage** | Hero text, each section's label, heading and note, the order of builds, "How I work" steps, "What I do" services, "In the details" images |
-| **Site settings** | Contact section label, heading and intro (homepage and build pages), contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
+| **Site settings** | Contact section label and intro line (homepage and build pages), contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
 | **Builds** | A card in the builds section |
 
 Homepage and Site settings exist once each. Builds are a list.
