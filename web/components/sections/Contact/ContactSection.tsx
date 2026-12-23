@@ -5,7 +5,8 @@ import { externalLink, Icon, NewTab } from '@/components/ui/Icon/Icon';
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 // Sends through /api/contact; if that fails, falls back to the visitor's mail app.
-export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: string; email: string; linkedinUrl?: string }) {
+type Props = { label: string; heading: string; highlight?: string | null; intro?: string | null; email: string; linkedinUrl?: string };
+export function ContactSection({ label, heading, highlight, intro, email: EMAIL, linkedinUrl }: Props) {
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
   // Unique ids: Next keeps the previous page mounted (hidden) after navigation, so fixed ids would collide.
@@ -54,8 +55,8 @@ export function ContactSection({ label, email: EMAIL, linkedinUrl }: { label: st
     <section className="wrap contact" id="contact">
       <div className="contact-copy">
         <p className="section-label">{label}</p>
-        <h2>Have a good problem? <span>Let’s make it clearer</span></h2>
-        <p>I’m interested in thoughtful teams, ambitious products and conversations about making digital products easier to use.</p>
+        <h2>{heading}{highlight && <> <span>{highlight}</span></>}</h2>
+        {intro && <p>{intro}</p>}
         <div className="hero-actions">
           <a className="button button-primary" href={`mailto:${EMAIL}`}>Say hello <Icon name="arrow" /></a>
           {linkedinUrl && <a className="text-link" href={linkedinUrl} {...externalLink}>LinkedIn<NewTab /></a>}

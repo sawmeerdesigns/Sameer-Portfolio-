@@ -5,8 +5,8 @@ export function Process({ home, n }: { home: NonNullable<HOME_QUERY_RESULT>; n: 
   return (
     <section className="wrap section" id="process">
       <div className="section-head">
-        <div><p className="section-label">{n} / How I work</p><h2 className="section-title">Understand, simplify, refine</h2></div>
-        <p className="section-note">A process shaped around the problem</p>
+        <div><p className="section-label">{n} / {home.processLabel ?? 'How I work'}</p><h2 className="section-title">{home.processTitle ?? 'Understand, simplify, refine'}</h2></div>
+        {home.processNote && <p className="section-note">{home.processNote}</p>}
       </div>
       <div className="process-grid">
         {home.processSteps?.map((p, i) => (

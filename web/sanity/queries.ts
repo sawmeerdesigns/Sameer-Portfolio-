@@ -3,6 +3,7 @@ import { defineQuery } from 'next-sanity';
 export const SETTINGS_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
   contactEmail,
   availability,
+  contactLabel, contactHeading, contactHighlight, contactIntro,
   "resumeUrl": resume.asset->url,
   socialLinks[]{ _key, platform, url },
   seoDescription,
@@ -15,6 +16,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   processSteps[]{ _key, title, description },
   services[]{ _key, title, description },
   "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },
+  processLabel, processTitle, processNote, servicesLabel, servicesTitle, buildsLabel, buildsTitle, buildsNote,
   showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,
   showcase[]{ _key, asset, hotspot, crop, alt, caption },
   _updatedAt

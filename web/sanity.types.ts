@@ -173,16 +173,24 @@ export type HomePage = {
       _key: string;
     } & ProjectReference
   >;
+  processLabel?: string;
+  processTitle?: string;
+  processNote?: string;
   processSteps?: Array<
     {
       _key: string;
     } & TitledItem
   >;
+  servicesLabel?: string;
+  servicesTitle?: string;
   services?: Array<
     {
       _key: string;
     } & TitledItem
   >;
+  buildsLabel?: string;
+  buildsTitle?: string;
+  buildsNote?: string;
   builds?: Array<
     {
       _key: string;
@@ -212,6 +220,10 @@ export type SiteSettings = {
   _rev: string;
   contactEmail: string;
   availability?: string;
+  contactLabel?: string;
+  contactHeading?: string;
+  contactHighlight?: string;
+  contactIntro?: string;
   resume?: {
     asset?: SanityFileAssetReference;
     media?: unknown;
@@ -347,11 +359,15 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/sanity/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription,  _updatedAt}
+// Query: *[_id == "siteSettings"][0]{  contactEmail,  availability,  contactLabel, contactHeading, contactHighlight, contactIntro,  "resumeUrl": resume.asset->url,  socialLinks[]{ _key, platform, url },  seoDescription,  _updatedAt}
 export type SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
       availability: null;
+      contactLabel: null;
+      contactHeading: null;
+      contactHighlight: null;
+      contactIntro: null;
       resumeUrl: null;
       socialLinks: null;
       seoDescription: null;
@@ -360,6 +376,10 @@ export type SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
       availability: null;
+      contactLabel: null;
+      contactHeading: null;
+      contactHighlight: null;
+      contactIntro: null;
       resumeUrl: null;
       socialLinks: null;
       seoDescription: string | null;
@@ -368,6 +388,10 @@ export type SETTINGS_QUERY_RESULT =
   | {
       contactEmail: string;
       availability: string | null;
+      contactLabel: string | null;
+      contactHeading: string | null;
+      contactHighlight: string | null;
+      contactIntro: string | null;
       resumeUrl: string | null;
       socialLinks: Array<{
         _key: string;
@@ -381,7 +405,7 @@ export type SETTINGS_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  showProcess, showServices, showBuilds, showShowcase, showContact,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,  showcase[]{ _key, asset, hotspot, crop, alt, caption },  _updatedAt}
+// Query: *[_id == "homePage"][0]{  heroEyebrow, heroHeadline, heroHighlight, heroIntro,  showProcess, showServices, showBuilds, showShowcase, showContact,  processSteps[]{ _key, title, description },  services[]{ _key, title, description },  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },  processLabel, processTitle, processNote, servicesLabel, servicesTitle, buildsLabel, buildsTitle, buildsNote,  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,  showcase[]{ _key, asset, hotspot, crop, alt, caption },  _updatedAt}
 export type HOME_QUERY_RESULT =
   | {
       heroEyebrow: null;
@@ -396,6 +420,14 @@ export type HOME_QUERY_RESULT =
       processSteps: null;
       services: null;
       builds: null;
+      processLabel: null;
+      processTitle: null;
+      processNote: null;
+      servicesLabel: null;
+      servicesTitle: null;
+      buildsLabel: null;
+      buildsTitle: null;
+      buildsNote: null;
       showcaseLabel: null;
       showcaseTitle: null;
       showcaseNote: null;
@@ -435,6 +467,14 @@ export type HOME_QUERY_RESULT =
         repositoryUrl: string | null;
         liveUrl: string | null;
       }> | null;
+      processLabel: string | null;
+      processTitle: string | null;
+      processNote: string | null;
+      servicesLabel: string | null;
+      servicesTitle: string | null;
+      buildsLabel: string | null;
+      buildsTitle: string | null;
+      buildsNote: string | null;
       showcaseLabel: string | null;
       showcaseTitle: string | null;
       showcaseNote: string | null;
@@ -581,8 +621,8 @@ export type NAV_QUERY_RESULT =
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
-    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  showProcess, showServices, showBuilds, showShowcase, showContact,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption },\n  _updatedAt\n}': HOME_QUERY_RESULT;
+    '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  contactLabel, contactHeading, contactHighlight, contactIntro,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  showProcess, showServices, showBuilds, showShowcase, showContact,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  processLabel, processTitle, processNote, servicesLabel, servicesTitle, buildsLabel, buildsTitle, buildsNote,\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption },\n  _updatedAt\n}': HOME_QUERY_RESULT;
     '*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{\n  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType, _createdAt },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
     '*[_type == "codingProject" && defined(slug.current) && hidden != true]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;
     '{\n  "home": *[_id in ["homePage", "siteSettings"] || _id in *[_id == "homePage"][0].builds[]._ref]._updatedAt,\n  "builds": *[_type == "codingProject" && defined(slug.current) && hidden != true]{ "slug": slug.current, _updatedAt }\n}': SITEMAP_QUERY_RESULT;

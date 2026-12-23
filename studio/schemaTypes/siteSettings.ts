@@ -18,6 +18,10 @@ export const siteSettings = defineType({
       type: 'string',
       description: 'Short status in the header, e.g. //Open to Problems. Leave empty to hide it.',
     }),
+    defineField({name: 'contactLabel', title: 'Contact: label', type: 'string', description: 'Small label above the contact heading (the homepage adds the section number)', initialValue: 'Contact'}),
+    defineField({name: 'contactHeading', title: 'Contact: heading', type: 'string', initialValue: 'Have a good problem?'}),
+    defineField({name: 'contactHighlight', title: 'Contact: heading, muted end', type: 'string', description: 'Continues the heading in the muted colour', initialValue: 'Let’s make it clearer'}),
+    defineField({name: 'contactIntro', title: 'Contact: intro', type: 'text', rows: 3, initialValue: 'I’m interested in thoughtful teams, ambitious products and conversations about making digital products easier to use.'}),
     defineField({name: 'resume', type: 'file', options: {accept: 'application/pdf'}}),
     defineField({
       name: 'socialLinks',

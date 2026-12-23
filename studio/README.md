@@ -21,8 +21,8 @@ The schema type `codingProject` holds the **builds** (listed as "Builds"), and t
 
 | Studio item | Where it shows on the site |
 |---|---|
-| **Homepage** | Hero text, the order of builds, "How I work" steps, "What I do" services, "In the details" images |
-| **Site settings** | Contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
+| **Homepage** | Hero text, each section's label, heading and note, the order of builds, "How I work" steps, "What I do" services, "In the details" images |
+| **Site settings** | Contact section label, heading and intro (homepage and build pages), contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
 | **Case studies** | Not shown on the site at the moment: there is no case study page or card. The documents are kept |
 | **Builds** | A card in the builds section |
 

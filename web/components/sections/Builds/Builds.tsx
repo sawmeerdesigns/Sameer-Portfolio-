@@ -8,8 +8,8 @@ export function Builds({ home, settings, n }: { home: NonNullable<HOME_QUERY_RES
   return (
     <section className="wrap section" id="builds">
       <div className="section-head">
-        <div><p className="section-label">{n} / Design meets code</p><h2 className="section-title">I design it, and I understand how it ships</h2></div>
-        <p className="section-note">Builds I designed and wrote, open on GitHub</p>
+        <div><p className="section-label">{n} / {home.buildsLabel ?? 'Design meets code'}</p><h2 className="section-title">{home.buildsTitle ?? 'I design it, and I understand how it ships'}</h2></div>
+        {home.buildsNote && <p className="section-note">{home.buildsNote}</p>}
       </div>
       <div className="code-grid">
         {home.builds?.map((b) => (

@@ -20,7 +20,7 @@ const SECTIONS: { key: string; show: (home: Home) => boolean | null; Component: 
   { key: 'services', show: (h) => h.showServices, Component: Services },
   { key: 'builds', show: (h) => h.showBuilds, Component: Builds },
   { key: 'showcase', show: (h) => h.showShowcase, Component: Showcase },
-  { key: 'contact', show: (h) => h.showContact, Component: ({ n, publishedSettings }) => createElement(Contact, { label: `${n} / Contact`, settings: publishedSettings }) },
+  { key: 'contact', show: (h) => h.showContact, Component: ({ n, publishedSettings }) => createElement(Contact, { n, settings: publishedSettings }) },
 ];
 
 export function visibleSections(home: Home) {

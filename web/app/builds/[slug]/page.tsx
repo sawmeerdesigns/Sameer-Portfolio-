@@ -68,7 +68,7 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
     <>
       <JsonLd data={graph} />
       <BuildPost b={b} />
-      <Contact label="Contact" settings={settings} />
+      <Contact settings={settings} />
     </>
   );
 }
