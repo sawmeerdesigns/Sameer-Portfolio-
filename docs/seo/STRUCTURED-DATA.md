@@ -7,8 +7,10 @@ JSON-LD, one `@graph` per page, built in `web/lib/structured-data.ts`. Every val
 Person  (https://sameeracharya.com.np/#person)
   ▲ mainEntity, about             ▲ publisher          ▲ author, creator
 ProfilePage (/#profilepage) ─isPartOf→ WebSite (/#website) ◀─isPartOf─ SoftwareSourceCode (/builds/<slug>#build)
-                                                                         ├─ video → VideoObject (/builds/<slug>#video)
-                                                                         └─ targetProduct → SoftwareApplication (live demo)
+                                                                         └─ video → VideoObject (/builds/<slug>#video)
+```
+No SoftwareApplication for the live demo (removed 2026-12-23): Google's Rich Results Test marks any SoftwareApplication invalid without `offers` and ratings, which free open-source builds don't have.
+```
 BreadcrumbList on each build: Home › Builds (/#builds) › <build>
 ```
 

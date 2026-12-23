@@ -79,8 +79,8 @@ export function buildGraph(b: Build) {
         ...(b.year && { dateCreated: b.year }),
         ...(b.repositoryUrl && { codeRepository: b.repositoryUrl }),
         ...(b.language && b.repositoryUrl && { programmingLanguage: b.language }),
-        // The running app the source builds (its live demo), not the same thing as the code, so not sameAs.
-        ...(b.liveUrl && { targetProduct: { '@type': 'SoftwareApplication', name: b.title, url: b.liveUrl } }),
+        // No targetProduct/SoftwareApplication for the live demo: Google treats any SoftwareApplication as an
+        // app listing and flags it invalid without a price and ratings, which a free open-source build doesn't have.
         image: [image, ...b.images],
         isPartOf: { '@id': ids.website },
         ...(b.video && { video: { '@id': `${url}#video` } }),
