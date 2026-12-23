@@ -18,10 +18,10 @@
     tick();
   }
 
-  // Hero "Copy email": Clipboard API, with a legacy fallback for older browsers.
-  const copyButton = document.querySelector('[data-copy-email]');
-  const copyStatus = document.querySelector('[data-copy-status]');
-  if (copyButton) {
+  // "Copy email" (hero button and the contact address): Clipboard API, with a legacy fallback for older browsers.
+  // Each button reports to the status element in its own container.
+  document.querySelectorAll('[data-copy-email]').forEach((copyButton) => {
+    const copyStatus = copyButton.parentElement.querySelector('[data-copy-status]');
     const email = copyButton.dataset.copyEmail;
     const label = copyButton.innerHTML;
     let resetTimer = 0;
@@ -54,7 +54,7 @@
         copyButton.classList.remove('is-copied');
       }, 2000);
     });
-  }
+  });
 
   // Mobile menu: panel slides in from the right.
   const menuToggle = document.querySelector('.menu-toggle');
@@ -91,37 +91,6 @@
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       applyTheme(next);
       try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: theme still applies for this visit */ }
-    });
-  }
-
-  // No backend yet: the form validates, then hands off to the visitor's mail app.
-  // ponytail: mailto handoff; replace with the Phase 2 server route (validation, spam protection).
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('cf-status');
-  const CONTACT_EMAIL = 'sawmeeracharya@gmail.com';
-  if (form && status) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const fields = [...form.querySelectorAll('input, textarea')];
-      fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
-      const firstInvalid = fields.find((f) => !f.checkValidity());
-      if (firstInvalid) {
-        status.textContent = firstInvalid.type === 'email' && firstInvalid.value
-          ? 'Please enter a valid email address.'
-          : 'Please fill in your name, email and message.';
-        firstInvalid.focus();
-        return;
-      }
-      const data = new FormData(form);
-      const subject = `Portfolio enquiry from ${data.get('name').trim()}`;
-      const body = `${data.get('message').trim()}\n\n${data.get('name').trim()}\n${data.get('email').trim()}`;
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = `Your email app should open with the message ready to send. If it doesn’t, write to ${CONTACT_EMAIL}.`;
-    });
-    form.addEventListener('input', (event) => {
-      if (event.target.getAttribute('aria-invalid') === 'true' && event.target.checkValidity()) {
-        event.target.setAttribute('aria-invalid', 'false');
-      }
     });
   }
 })();
