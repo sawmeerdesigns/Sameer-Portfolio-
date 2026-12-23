@@ -16,6 +16,5 @@ export const structure: StructureResolver = (S) =>
         .icon(CogIcon)
         .child(S.document().schemaType('siteSettings').documentId('siteSettings').title('Site settings')),
       S.divider(),
-      S.documentTypeListItem('project').title('Case studies'),
       S.documentTypeListItem('codingProject').title('Builds'),
     ])

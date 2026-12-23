@@ -93,59 +93,6 @@ export type Slug = {
   source?: string;
 };
 
-export type Project = {
-  _id: string;
-  _type: "project";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title: string;
-  slug: Slug;
-  summary: string;
-  disciplines: Array<string>;
-  year: string;
-  role?: string;
-  projectType?: string;
-  platform?: string;
-  coverImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  illustration?: "payroll" | "ai" | "music" | "phone";
-  context?: string;
-  goals?: Array<string>;
-  constraints?: Array<string>;
-  process?: Array<
-    {
-      _key: string;
-    } & TitledItem
-  >;
-  decisions?: Array<
-    {
-      _key: string;
-    } & TitledItem
-  >;
-  detailCaption?: string;
-  solution?: Array<
-    {
-      _key: string;
-    } & TitledItem
-  >;
-  measures?: Array<string>;
-  learnings?: string;
-  isConcept?: boolean;
-};
-
-export type ProjectReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "project";
-};
-
 export type CodingProjectReference = {
   _ref: string;
   _type: "reference";
@@ -168,11 +115,6 @@ export type HomePage = {
   heroHeadline: string;
   heroHighlight?: string;
   heroIntro: string;
-  selectedWork?: Array<
-    {
-      _key: string;
-    } & ProjectReference
-  >;
   processLabel?: string;
   processTitle?: string;
   processNote?: string;
@@ -343,8 +285,6 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
-  | Project
-  | ProjectReference
   | CodingProjectReference
   | HomePage
   | SiteSettings

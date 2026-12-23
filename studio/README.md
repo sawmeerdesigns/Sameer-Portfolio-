@@ -15,7 +15,7 @@ npm run dev      # http://localhost:3333, sign in with your Sanity account
 
 ## Naming
 
-The schema type `codingProject` holds the **builds** (listed as "Builds"), and the schema type `project` holds the **designs** (listed as "Case studies"). The type names stay as they are: renaming a type would mean recreating every document (see `../docs/decisions/0001-folder-structure.md`).
+The schema type `codingProject` holds the **builds** (listed as "Builds"). The name stays: renaming a type would mean recreating every document (see `../docs/decisions/0001-folder-structure.md`). Case studies (`project`) were removed on 2026-12-23; a dataset export from before is in the owner's `~/sanity-backups/`.
 
 ## What's in the Studio
 
@@ -23,10 +23,9 @@ The schema type `codingProject` holds the **builds** (listed as "Builds"), and t
 |---|---|
 | **Homepage** | Hero text, each section's label, heading and note, the order of builds, "How I work" steps, "What I do" services, "In the details" images |
 | **Site settings** | Contact section label, heading and intro (homepage and build pages), contact email (contact section, copy button, footer), header status, résumé PDF, footer social icons, default search description |
-| **Case studies** | Not shown on the site at the moment: there is no case study page or card. The documents are kept |
 | **Builds** | A card in the builds section |
 
-Homepage and Site settings exist once each. Case studies and builds are lists.
+Homepage and Site settings exist once each. Builds are a list.
 
 ## Preview drafts
 
@@ -42,8 +41,6 @@ Open **Presentation** in the Studio sidebar. It shows the site with your unpubli
 2. Repository and demo links must start with `https://`. An empty link is hidden rather than shown as a dead button.
 3. For the write-up page, fill in **Why I built it**, and optionally a demo video and **What I built** screenshots (each needs alt text).
 4. **Publish**, then open **Homepage → Builds**, add the build, drag it into place and publish the Homepage too. **Hide from site** takes a build off the site without deleting it.
-
-Case studies can still be edited, but nothing on the site shows them.
 
 ## Writing rules
 

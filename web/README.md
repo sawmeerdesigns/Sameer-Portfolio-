@@ -30,6 +30,3 @@ Full map and rules: `../docs/architecture/folder-structure.md`.
 - Run `pnpm audit --prod` in `web/` and `studio/`, then `pnpm update` / `npm update` and re-run `pnpm test:e2e`. Repeat monthly and before each release.
 
 Content editing is documented in `../studio/README.md`.
-
-## Not done yet
-- Real case study text and images (edit in the Studio; a cover image replaces the coded mock).

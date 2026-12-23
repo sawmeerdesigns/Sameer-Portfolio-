@@ -29,13 +29,6 @@ export const homePage = defineType({
       description: 'Continues the headline in the muted colour',
     }),
     defineField({name: 'heroIntro', title: 'Hero intro', type: 'text', rows: 3, validation: (rule) => rule.required()}),
-    defineField({
-      name: 'selectedWork',
-      type: 'array',
-      description: 'Case studies in the order they appear',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'project'}]})],
-      validation: (rule) => rule.unique(),
-    }),
     defineField({name: 'processLabel', title: 'How I work: label', type: 'string', description: 'Small label above the heading (the section number is added)', initialValue: 'How I work'}),
     defineField({name: 'processTitle', title: 'How I work: heading', type: 'string', initialValue: 'Understand, simplify, refine'}),
     defineField({name: 'processNote', title: 'How I work: note', type: 'string', description: 'Short line beside the heading. Leave empty to hide it', initialValue: 'A process shaped around the problem'}),

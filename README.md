@@ -25,7 +25,7 @@ There is no root workspace: each app has its own package manager and lockfile.
 | SEO defaults, structured data | `web/app/layout.tsx`, `web/lib/structured-data.ts` |
 | Security headers, redirects | `web/next.config.ts` |
 
-**Sanity naming:** the schema type `codingProject` holds the **builds** (Studio: "Builds"), and `project` holds the **designs** (Studio: "Case studies"). They keep these names; see `docs/decisions/0001-folder-structure.md`.
+**Sanity naming:** the schema type `codingProject` holds the **builds** (Studio: "Builds"). It keeps that name; see `docs/decisions/0001-folder-structure.md`. The old `project` type (Case studies) was removed on 2026-12-23.
 
 After changing a schema or a query, run `cd studio && npm run typegen` (regenerates `web/sanity.types.ts`) and `npx sanity schemas deploy`.
 

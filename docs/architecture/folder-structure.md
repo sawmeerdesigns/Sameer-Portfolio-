@@ -6,7 +6,7 @@ This file is the committed source of the rules (Parts 3 and 4). The owner's loca
 
 _Amended 2026-12-10 after Phase 0. The decisions are recorded in [restructure-log.md](restructure-log.md)._
 
-**Sanity naming:** the schema type `codingProject` holds the **builds**, and the schema type `project` holds the **designs** (the Showcase tiles). The types are not renamed (see D4 in the log).
+**Sanity naming:** the schema type `codingProject` holds the **builds** and is not renamed (see D4 in the log). The `project` type (Case studies, never shown on the site) was removed on 2026-12-23 after a dataset export.
 
 ---
 
@@ -193,7 +193,7 @@ There is no CI workflow for now (no pull requests). Every check runs locally bef
 10. Content lives in Sanity. Never hard-code text, project details, links or files that an editor should be able to change.
 11. Only `web/sanity/` defines queries and talks to Sanity; routes in `app/` call it. Components receive typed data as props.
 12. `sanity.types.ts` is generated. Run `cd studio && npm run typegen` after any schema or query change, and never edit it by hand.
-13. Never rename or delete a Sanity schema type or field without a migration and a dataset export taken first. `codingProject` = builds and `project` = designs stay as they are.
+13. Never rename or delete a Sanity schema type or field without a migration and a dataset export taken first. `codingProject` = builds keeps its name.
 
 ### SEO and quality
 
