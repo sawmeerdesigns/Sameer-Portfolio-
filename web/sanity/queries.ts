@@ -25,6 +25,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
 export const BUILD_QUERY = defineQuery(`*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{
   title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,
   "video": demoVideo.asset->{ url, mimeType, _createdAt },
+  "videoSeconds": demoVideoSeconds,
   screenshots[]{ _key, asset, hotspot, crop, alt, caption }
 }`);
 

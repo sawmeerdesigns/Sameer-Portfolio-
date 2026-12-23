@@ -62,7 +62,7 @@ async function BuildContent({ slug, perspective }: { slug: string; perspective: 
     repositoryUrl: b.repositoryUrl,
     liveUrl: b.liveUrl,
     images: shots.map((s) => urlFor(s).width(1600).url()),
-    video: b.video?.url ? { url: b.video.url, mimeType: b.video.mimeType, uploadDate: b.video._createdAt } : null,
+    video: b.video?.url ? { url: b.video.url, mimeType: b.video.mimeType, uploadDate: b.video._createdAt, seconds: b.videoSeconds } : null,
   });
   return (
     <>

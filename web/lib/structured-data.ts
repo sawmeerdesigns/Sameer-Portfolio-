@@ -58,7 +58,7 @@ type Build = {
   repositoryUrl?: string | null;
   liveUrl?: string | null;
   images: string[];
-  video?: { url: string; mimeType?: string | null; uploadDate?: string | null } | null;
+  video?: { url: string; mimeType?: string | null; uploadDate?: string | null; seconds?: number | null } | null;
 };
 
 export function buildGraph(b: Build) {
@@ -105,6 +105,7 @@ export function buildGraph(b: Build) {
             ...(b.video.mimeType && { encodingFormat: b.video.mimeType }),
             thumbnailUrl: image,
             ...(b.video.uploadDate && { uploadDate: b.video.uploadDate }),
+            ...(b.video.seconds && { duration: `PT${Math.round(b.video.seconds)}S` }), // ISO 8601, e.g. PT55S
             author: person,
           }]
         : []),

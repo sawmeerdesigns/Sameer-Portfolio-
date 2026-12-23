@@ -59,6 +59,7 @@ export type CodingProject = {
     media?: unknown;
     _type: "file";
   };
+  demoVideoSeconds?: number;
   screenshots?: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -180,6 +181,44 @@ export type SiteSettings = {
   seoDescription?: string;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -288,6 +327,8 @@ export type AllSanitySchemaTypes =
   | CodingProjectReference
   | HomePage
   | SiteSettings
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -433,7 +474,7 @@ export type HOME_QUERY_RESULT =
 
 // Source: ../web/sanity/queries.ts
 // Variable: BUILD_QUERY
-// Query: *[_type == "codingProject" && slug.current == $slug && hidden != true][0]{  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,  "video": demoVideo.asset->{ url, mimeType, _createdAt },  screenshots[]{ _key, asset, hotspot, crop, alt, caption }}
+// Query: *[_type == "codingProject" && slug.current == $slug && hidden != true][0]{  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,  "video": demoVideo.asset->{ url, mimeType, _createdAt },  "videoSeconds": demoVideoSeconds,  screenshots[]{ _key, asset, hotspot, crop, alt, caption }}
 export type BUILD_QUERY_RESULT = {
   title: string;
   summary: string;
@@ -450,6 +491,7 @@ export type BUILD_QUERY_RESULT = {
     mimeType: string;
     _createdAt: string;
   } | null;
+  videoSeconds: number | null;
   screenshots: Array<{
     _key: string;
     asset: SanityImageAssetReference | null;
@@ -563,7 +605,7 @@ declare global {
   interface SanityQueries {
     '*[_id == "siteSettings"][0]{\n  contactEmail,\n  availability,\n  contactLabel, contactHeading, contactHighlight, contactIntro,\n  "resumeUrl": resume.asset->url,\n  socialLinks[]{ _key, platform, url },\n  seoDescription,\n  _updatedAt\n}': SETTINGS_QUERY_RESULT;
     '*[_id == "homePage"][0]{\n  heroEyebrow, heroHeadline, heroHighlight, heroIntro,\n  showProcess, showServices, showBuilds, showShowcase, showContact,\n  processSteps[]{ _key, title, description },\n  services[]{ _key, title, description },\n  "builds": builds[@->hidden != true]->{ _id, title, "slug": slug.current, summary, status, year, language, stack, repositoryUrl, liveUrl },\n  processLabel, processTitle, processNote, servicesLabel, servicesTitle, buildsLabel, buildsTitle, buildsNote,\n  showcaseLabel, showcaseTitle, showcaseNote, showcaseCaption,\n  showcase[]{ _key, asset, hotspot, crop, alt, caption },\n  _updatedAt\n}': HOME_QUERY_RESULT;
-    '*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{\n  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType, _createdAt },\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
+    '*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{\n  title, summary, seoDescription, status, year, language, stack, repositoryUrl, liveUrl, story,\n  "video": demoVideo.asset->{ url, mimeType, _createdAt },\n  "videoSeconds": demoVideoSeconds,\n  screenshots[]{ _key, asset, hotspot, crop, alt, caption }\n}': BUILD_QUERY_RESULT;
     '*[_type == "codingProject" && defined(slug.current) && hidden != true]{ "slug": slug.current }': BUILD_SLUGS_QUERY_RESULT;
     '{\n  "home": *[_id in ["homePage", "siteSettings"] || _id in *[_id == "homePage"][0].builds[]._ref]._updatedAt,\n  "builds": *[_type == "codingProject" && defined(slug.current) && hidden != true]{ "slug": slug.current, _updatedAt }\n}': SITEMAP_QUERY_RESULT;
     '*[_type == "codingProject" && slug.current == $slug && hidden != true][0]{ title, summary, seoDescription, status, year }': BUILD_META_QUERY_RESULT;

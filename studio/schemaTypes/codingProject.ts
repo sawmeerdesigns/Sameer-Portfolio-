@@ -73,6 +73,14 @@ export const codingProject = defineType({
       options: {accept: 'video/mp4,video/webm'},
     }),
     defineField({
+      name: 'demoVideoSeconds',
+      title: 'Demo video length (seconds)',
+      type: 'number',
+      description: 'Optional. Tells search engines how long the demo is, e.g. 55',
+      hidden: ({document}) => !document?.demoVideo,
+      validation: (rule) => rule.positive(),
+    }),
+    defineField({
       name: 'screenshots',
       title: 'What I built',
       type: 'array',
