@@ -64,6 +64,8 @@ type Build = {
 export function buildGraph(b: Build) {
   const url = `${SITE_URL}/builds/${b.slug}`;
   const image = `${url}/opengraph-image/og`; // the id set in app/builds/[slug]/opengraph-image.tsx
+  // The Person node lives on the homepage; Google validates each page alone, so a bare @id reads as "Thing". Type and name it here.
+  const person = { '@type': 'Person', '@id': ids.person, name: PERSON.name, url: `${SITE_URL}/` };
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -74,8 +76,8 @@ export function buildGraph(b: Build) {
         name: b.title,
         description: b.description,
         url,
-        author: { '@id': ids.person },
-        creator: { '@id': ids.person },
+        author: person,
+        creator: person,
         ...(b.year && { dateCreated: b.year }),
         ...(b.repositoryUrl && { codeRepository: b.repositoryUrl }),
         ...(b.language && b.repositoryUrl && { programmingLanguage: b.language }),
@@ -103,7 +105,7 @@ export function buildGraph(b: Build) {
             ...(b.video.mimeType && { encodingFormat: b.video.mimeType }),
             thumbnailUrl: image,
             ...(b.video.uploadDate && { uploadDate: b.video.uploadDate }),
-            author: { '@id': ids.person },
+            author: person,
           }]
         : []),
     ],
